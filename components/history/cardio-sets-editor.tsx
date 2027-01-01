@@ -359,7 +359,7 @@ export function CardioSetsEditor({ sets, disabled = false, onAdd, onSave, onDele
             );
           })}
           <div className={`${GRID} bg-primary/5 px-2 py-2 text-sm tabular-nums`}>
-            <span className="text-center font-semibold text-primary">{nextNumber}</span>
+            <span className="text-center font-semibold text-brand">{nextNumber}</span>
             {fields(nextNumber, newDraft, setNewDraft, busyId != null)}
             <span className="flex items-center justify-end">
               <Button

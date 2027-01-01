@@ -87,6 +87,14 @@ export const common = {
     incline: '{value} incline',
     level: 'level {value}',
   },
+  palette: {
+    label: 'Colour theme',
+    gold: 'Gold',
+    blue: 'Blue',
+    green: 'Green',
+    purple: 'Purple',
+    mono: 'Black and white',
+  },
   theme: {
     dark: 'Dark',
     light: 'Light',

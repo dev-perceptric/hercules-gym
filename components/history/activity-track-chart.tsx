@@ -62,7 +62,7 @@ export function ActivityTrackChart({ track }: { track: TrackPoint[] }) {
             <Line
               type="monotone"
               dataKey="hr"
-              stroke="hsl(var(--primary))"
+              stroke="hsl(var(--brand))"
               dot={false}
               strokeWidth={2}
               isAnimationActive={false}

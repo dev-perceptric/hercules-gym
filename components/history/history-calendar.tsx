@@ -232,7 +232,7 @@ export function HistoryCalendar({
                   onClick={() => selectDay(cell.dateKey!)}
                   className={cn(
                     'relative flex aspect-square min-h-11 flex-col items-center justify-center rounded-lg border border-transparent text-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    isToday && 'border-primary font-semibold',
+                    isToday && 'border-brand font-semibold',
                     isSelected && 'bg-primary text-primary-foreground hover:bg-primary/90',
                   )}
                 >

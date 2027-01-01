@@ -63,7 +63,7 @@ export function ConsistencyCard({ weeks, currentStreak, weeklyFrequency }: Props
                   <div
                     className={`w-full rounded-sm ${
                       w.onStreak ? 'bg-primary' : 'bg-muted'
-                    } ${w.isCurrent ? 'ring-2 ring-primary/40' : ''}`}
+                    } ${w.isCurrent ? 'ring-2 ring-brand/40' : ''}`}
                     style={{ height: `${Math.max(heightPct, w.trainedDays > 0 ? 8 : 4)}%` }}
                   />
                 </div>

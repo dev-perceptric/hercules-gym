@@ -93,6 +93,14 @@ export const common = {
     incline: 'уклон {value}',
     level: 'уровень {value}',
   },
+  palette: {
+    label: 'Цветовая тема',
+    gold: 'Золотой',
+    blue: 'Синий',
+    green: 'Зелёный',
+    purple: 'Фиолетовый',
+    mono: 'Чёрно-белый',
+  },
   theme: {
     dark: 'Тёмная',
     light: 'Светлая',

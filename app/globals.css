@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Variables Shadcn/UI (palette zinc, mode sombre par défaut). */
+/* Shadcn/UI variables: zinc greys, recoloured by the themes below. */
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -24,6 +24,7 @@
     --border: 240 5.9% 90%;
     --input: 240 5.9% 90%;
     --ring: 240 5.9% 10%;
+    --brand: 240 5.9% 10%;
     --radius: 0.5rem;
   }
 
@@ -47,6 +48,76 @@
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
     --ring: 240 4.9% 83.9%;
+    --brand: 0 0% 98%;
+  }
+
+  /* Colour themes (lib/palette.ts). --primary fills buttons; --brand is the
+     same colour made readable as text, icons and lines on the page: bright
+     yellow on white is not. */
+  [data-palette='gold'] {
+    --primary: 45 97% 54%;
+    --primary-foreground: 240 5.9% 10%;
+    --brand: 36 95% 29%;
+    --ring: 36 95% 29%;
+  }
+  .dark[data-palette='gold'],
+  .dark [data-palette='gold'] {
+    --primary: 45 97% 54%;
+    --primary-foreground: 240 5.9% 10%;
+    --brand: 45 97% 60%;
+    --ring: 45 97% 60%;
+  }
+  [data-palette='blue'] {
+    --primary: 217 91% 45%;
+    --primary-foreground: 0 0% 100%;
+    --brand: 217 91% 42%;
+    --ring: 217 91% 42%;
+  }
+  .dark[data-palette='blue'],
+  .dark [data-palette='blue'] {
+    --primary: 213 94% 68%;
+    --primary-foreground: 240 5.9% 10%;
+    --brand: 213 94% 70%;
+    --ring: 213 94% 70%;
+  }
+  [data-palette='green'] {
+    --primary: 150 75% 26%;
+    --primary-foreground: 0 0% 100%;
+    --brand: 150 75% 25%;
+    --ring: 150 75% 25%;
+  }
+  .dark[data-palette='green'],
+  .dark [data-palette='green'] {
+    --primary: 145 60% 52%;
+    --primary-foreground: 240 5.9% 10%;
+    --brand: 145 60% 55%;
+    --ring: 145 60% 55%;
+  }
+  [data-palette='purple'] {
+    --primary: 262 65% 50%;
+    --primary-foreground: 0 0% 100%;
+    --brand: 262 65% 48%;
+    --ring: 262 65% 48%;
+  }
+  .dark[data-palette='purple'],
+  .dark [data-palette='purple'] {
+    --primary: 260 90% 76%;
+    --primary-foreground: 240 5.9% 10%;
+    --brand: 260 90% 78%;
+    --ring: 260 90% 78%;
+  }
+  [data-palette='mono'] {
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --brand: 240 5.9% 10%;
+    --ring: 240 5.9% 10%;
+  }
+  .dark[data-palette='mono'],
+  .dark [data-palette='mono'] {
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --brand: 0 0% 98%;
+    --ring: 0 0% 98%;
   }
 }
 

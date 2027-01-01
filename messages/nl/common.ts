@@ -89,6 +89,14 @@ export const common = {
     incline: '{value} helling',
     level: 'niveau {value}',
   },
+  palette: {
+    label: 'Kleurthema',
+    gold: 'Goud',
+    blue: 'Blauw',
+    green: 'Groen',
+    purple: 'Paars',
+    mono: 'Zwart-wit',
+  },
   theme: {
     dark: 'Donker',
     light: 'Licht',

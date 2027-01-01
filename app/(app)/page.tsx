@@ -63,10 +63,10 @@ export default async function DashboardPage() {
 
         {insight && (
           <Link href={insight.href} className="block">
-            <Card className="border-primary/30 bg-primary/5 transition-colors hover:bg-primary/10">
+            <Card className="border-brand/30 bg-primary/5 transition-colors hover:bg-primary/10">
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <Lightbulb className="size-4 text-primary" />
+                  <Lightbulb className="size-4 text-brand" />
                   {insight.title}
                 </CardTitle>
                 <CardDescription>{insight.detail}</CardDescription>
@@ -76,7 +76,7 @@ export default async function DashboardPage() {
         )}
 
         {inProgressSession ? (
-          <Card className="border-primary/40 bg-primary/5">
+          <Card className="border-brand/40 bg-primary/5">
             <CardHeader className="pb-3">
               <CardTitle className="text-base">{t('activeSession')}</CardTitle>
               <CardDescription>

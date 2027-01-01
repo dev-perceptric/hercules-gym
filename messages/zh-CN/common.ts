@@ -89,6 +89,14 @@ export const common = {
     incline: '坡度 {value}',
     level: '{value} 档',
   },
+  palette: {
+    label: '主题颜色',
+    gold: '金色',
+    blue: '蓝色',
+    green: '绿色',
+    purple: '紫色',
+    mono: '黑白',
+  },
   theme: {
     dark: '深色',
     light: '浅色',

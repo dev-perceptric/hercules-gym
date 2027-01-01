@@ -99,7 +99,7 @@ export function RestTimer({
         )}
 
         {recommendation && (
-          <div className="w-full max-w-sm rounded-md border border-primary/30 bg-primary/5 p-3 text-center">
+          <div className="w-full max-w-sm rounded-md border border-brand/30 bg-primary/5 p-3 text-center">
             <p className="text-xs font-medium uppercase text-muted-foreground">
               {autoT('nextSet')}
             </p>

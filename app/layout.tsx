@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from 'next';
+import { cookies } from 'next/headers';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import { Toaster } from '@/components/ui/sonner';
 import { ThemeProvider } from '@/components/shared/theme-provider';
+import { BrowserBarColor } from '@/components/shared/browser-bar-color';
 import { PwaUpdateManager } from '@/components/shared/pwa-update-manager';
+import { PALETTE_COOKIE, parsePalette } from '@/lib/palette';
 import './globals.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     manifest: '/manifest.json',
     appleWebApp: {
       capable: true,
-      statusBarStyle: 'black-translucent',
+      statusBarStyle: 'default',
       title: 'Hercules Gym',
     },
     icons: {
@@ -30,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
+  themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
@@ -40,14 +43,16 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
   const messages = await getMessages();
+  const palette = parsePalette((await cookies()).get(PALETTE_COOKIE)?.value);
 
-  // Dark mode by default (locker rooms), togglable via next-themes (/settings page
-  // or button in the header).
+  // Light by default, togglable via next-themes (/settings page or button in the
+  // header). The colour theme is separate and works in both.
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} data-palette={palette} suppressHydrationWarning>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
+            <BrowserBarColor />
             <PwaUpdateManager />
             {children}
             <Toaster richColors position="top-center" />

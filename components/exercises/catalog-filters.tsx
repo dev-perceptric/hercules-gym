@@ -161,7 +161,7 @@ export function GymFilter({
     return (
       <p className="text-sm text-muted-foreground">
         {t('noGym')}{' '}
-        <Link href="/settings" className="font-medium text-primary underline-offset-4 hover:underline">
+        <Link href="/settings" className="font-medium text-brand underline-offset-4 hover:underline">
           {t('manageGyms')}
         </Link>
       </p>
@@ -205,7 +205,7 @@ export function GymFilter({
           {t(isInventoryEmpty(gym) ? 'gymEmpty' : 'gymRule', { gym: gym.name })}{' '}
           <Link
             href="/settings"
-            className="font-medium text-primary underline-offset-4 hover:underline"
+            className="font-medium text-brand underline-offset-4 hover:underline"
           >
             {t('manageGyms')}
           </Link>

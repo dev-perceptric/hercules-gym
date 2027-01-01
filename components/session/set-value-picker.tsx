@@ -302,7 +302,7 @@ export function SetValuePicker({
                   onClick={(event) => selectOption(option, event.currentTarget)}
                   className={`mx-auto flex h-16 w-full max-w-[15rem] items-center justify-center rounded-md border text-xl font-semibold tabular-nums ${
                     kind === 'weight' ? 'snap-center' : ''
-                  } ${selected ? 'border-primary bg-primary/10' : 'border-border bg-muted/40'}`}
+                  } ${selected ? 'border-brand bg-primary/10' : 'border-border bg-muted/40'}`}
                 >
                   {option.label ?? option.value}{' '}
                   {kind === 'weight' ? unit.toLowerCase() : t('repsShort')}
@@ -315,7 +315,7 @@ export function SetValuePicker({
             <div
               data-testid="weight-picker-pointer"
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-between text-primary"
+              className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-between text-brand"
             >
               <ChevronRight className="size-8" />
               <ChevronLeft className="size-8" />

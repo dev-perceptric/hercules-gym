@@ -834,7 +834,7 @@ export function EditableSetsTable({
                 disabled={disabled || !canApplyRecommendation}
                 aria-label={t('applyRecommendation', { number: currentNumber })}
                 title={t('applyRecommendation', { number: currentNumber })}
-                className="relative mx-auto flex size-7 items-center justify-center rounded-md text-sm font-semibold text-primary hover:bg-primary/10 disabled:cursor-default disabled:opacity-100"
+                className="relative mx-auto flex size-7 items-center justify-center rounded-md text-sm font-semibold text-brand hover:bg-primary/10 disabled:cursor-default disabled:opacity-100"
               >
                 {currentNumber}
                 {canApplyRecommendation && (
@@ -846,7 +846,7 @@ export function EditableSetsTable({
                 )}
               </button>
             ) : (
-              <span className="text-center text-sm font-semibold text-primary">
+              <span className="text-center text-sm font-semibold text-brand">
                 {currentNumber}
               </span>
             )}

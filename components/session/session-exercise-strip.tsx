@@ -127,8 +127,8 @@ export function SessionExerciseStrip({
               <span
                 className={`relative block h-14 w-[4.5rem] overflow-hidden rounded-md border bg-muted transition-colors sm:h-16 sm:w-20 ${
                   isCurrent
-                    ? 'border-primary ring-2 ring-primary/35'
-                    : 'border-border group-hover:border-primary/50'
+                    ? 'border-brand ring-2 ring-brand/35'
+                    : 'border-border group-hover:border-brand/50'
                 }`}
               >
                 {media && !brokenImages.has(media.frames[0]) ? (

@@ -65,7 +65,7 @@ export function ConditioningCard({ weeks, distanceUnit = 'km' }: Props) {
     <Card>
       <CardHeader className="pb-3">
         <div className="flex items-center gap-2">
-          <HeartPulse className="size-4 text-primary" />
+          <HeartPulse className="size-4 text-brand" />
           <h2 className="text-base font-semibold">{t('title')}</h2>
         </div>
         <p className="text-xs text-muted-foreground">
@@ -109,13 +109,13 @@ export function ConditioningCard({ weeks, distanceUnit = 'km' }: Props) {
               />
               <ReferenceLine
                 y={WEEKLY_CONDITIONING_TARGET_MIN}
-                stroke="hsl(var(--primary))"
+                stroke="hsl(var(--brand))"
                 strokeDasharray="4 4"
                 label={{
                   value: history('minutes', { count: WEEKLY_CONDITIONING_TARGET_MIN }),
                   position: 'insideTopRight',
                   fontSize: 11,
-                  fill: 'hsl(var(--primary))',
+                  fill: 'hsl(var(--brand))',
                 }}
               />
               <Bar dataKey="minutes" fill="#10b981" name="minutes" />

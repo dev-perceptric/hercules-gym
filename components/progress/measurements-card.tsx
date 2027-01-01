@@ -229,7 +229,7 @@ export function MeasurementsCard({ entries, unit, listLimit = 5 }: Props) {
                   type="monotone"
                   dataKey="value"
                   name={`${siteLabel(site)} (${unitSuffix})`}
-                  stroke="hsl(var(--primary))"
+                  stroke="hsl(var(--brand))"
                   strokeWidth={2}
                   dot={{ r: 3 }}
                 />

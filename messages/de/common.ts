@@ -88,6 +88,14 @@ export const common = {
     incline: '{value} Steigung',
     level: 'Stufe {value}',
   },
+  palette: {
+    label: 'Farbthema',
+    gold: 'Gold',
+    blue: 'Blau',
+    green: 'Grün',
+    purple: 'Lila',
+    mono: 'Schwarz-Weiß',
+  },
   theme: {
     dark: 'Dunkel',
     light: 'Hell',

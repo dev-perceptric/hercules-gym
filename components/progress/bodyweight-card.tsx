@@ -301,7 +301,7 @@ export function BodyweightCard({ entries, unit, goalKg = null, listLimit = 5 }: 
                   type="monotone"
                   dataKey="weight"
                   name={`Bodyweight (${unitSuffix})`}
-                  stroke="hsl(var(--primary))"
+                  stroke="hsl(var(--brand))"
                   strokeWidth={2}
                   dot={{ r: 3 }}
                 />

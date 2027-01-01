@@ -169,7 +169,7 @@ export function CoachClient({
                     onClick={() => setActiveId(h.id)}
                     className={`block w-full rounded-md border p-3 text-left text-sm transition-colors ${
                       isActive
-                        ? 'border-primary/40 bg-primary/5'
+                        ? 'border-brand/40 bg-primary/5'
                         : 'border-border hover:bg-accent/40'
                     }`}
                   >

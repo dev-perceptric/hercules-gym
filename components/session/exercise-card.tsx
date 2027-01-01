@@ -278,12 +278,12 @@ export function ExerciseCard({
         )}
 
         {!isCardio && suggestion.weight != null && (
-          <div className="rounded-md border border-primary/30 bg-primary/5 p-3 text-sm">
+          <div className="rounded-md border border-brand/30 bg-primary/5 p-3 text-sm">
             <div className="flex items-center gap-2">
               {suggestion.reason === 'progression' ? (
-                <TrendingUp className="size-4 text-primary" />
+                <TrendingUp className="size-4 text-brand" />
               ) : (
-                <Lightbulb className="size-4 text-primary" />
+                <Lightbulb className="size-4 text-brand" />
               )}
               <span className="flex-1">
                 {t('suggestion')}{' '}
@@ -297,7 +297,7 @@ export function ExerciseCard({
                       })}
                 </span>
                 {suggestion.reason === 'progression' && suggestion.delta && (
-                  <span className="ml-1 text-xs text-primary">
+                  <span className="ml-1 text-xs text-brand">
                     (+
                     {formatWeight(suggestion.delta, unit, {
                       decimals: 2,

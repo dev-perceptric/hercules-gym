@@ -23,6 +23,7 @@ import {
   type UserPreferences,
 } from '@/lib/preferences';
 import { BackupSection } from './backup-section';
+import { PalettePicker } from './palette-picker';
 import { PlateFallbackSection } from './plate-fallback-section';
 import { LanguageSelector } from '@/components/shared/language-selector';
 
@@ -32,6 +33,9 @@ export function SettingsClient() {
   const { theme, setTheme } = useTheme();
   const [prefs, setPrefs] = useState<UserPreferences>(DEFAULT_PREFERENCES);
   const [hydrated, setHydrated] = useState(false);
+  // The server cannot know the theme. Marking a choice during hydration would
+  // leave it looking unselected, so wait for the mount.
+  const shownTheme = hydrated ? theme : undefined;
 
   useEffect(() => {
     setPrefs(loadPreferences());
@@ -66,24 +70,25 @@ export function SettingsClient() {
         <CardHeader className="pb-3">
           <h2 className="text-base font-semibold">{t('appearance')}</h2>
         </CardHeader>
-        <CardContent>
-          <div className="flex flex-wrap gap-2">
+        <CardContent className="flex flex-col gap-4">
+          <PalettePicker />
+          <div className="grid grid-cols-3 gap-2">
             <ThemeChoice
-              current={theme}
+              current={shownTheme}
               value="dark"
               icon={<Moon className="size-4" />}
               label={common('theme.dark')}
               onClick={() => setTheme('dark')}
             />
             <ThemeChoice
-              current={theme}
+              current={shownTheme}
               value="light"
               icon={<Sun className="size-4" />}
               label={common('theme.light')}
               onClick={() => setTheme('light')}
             />
             <ThemeChoice
-              current={theme}
+              current={shownTheme}
               value="system"
               icon={<Monitor className="size-4" />}
               label={common('theme.system')}
@@ -159,11 +164,12 @@ function ThemeChoice({
     <Button
       type="button"
       variant={active ? 'default' : 'outline'}
+      aria-pressed={active}
       onClick={onClick}
-      className="min-h-tap"
+      className="min-h-tap min-w-0 flex-col gap-1 px-2"
     >
       {icon}
-      <span className="ml-2">{label}</span>
+      <span>{label}</span>
     </Button>
   );
 }

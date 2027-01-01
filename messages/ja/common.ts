@@ -85,6 +85,14 @@ export const common = {
     incline: '傾斜 {value}',
     level: 'レベル {value}',
   },
+  palette: {
+    label: 'テーマカラー',
+    gold: 'ゴールド',
+    blue: 'ブルー',
+    green: 'グリーン',
+    purple: 'パープル',
+    mono: 'モノクロ',
+  },
   theme: {
     dark: 'ダーク',
     light: 'ライト',

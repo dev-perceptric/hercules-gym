@@ -194,8 +194,8 @@ export function ChatClient({
       )}
 
       {sessionId && (
-        <div className="flex items-center gap-2 rounded-md border border-primary/30 bg-primary/5 p-3 text-sm">
-          <Dumbbell className="size-4 shrink-0 text-primary" />
+        <div className="flex items-center gap-2 rounded-md border border-brand/30 bg-primary/5 p-3 text-sm">
+          <Dumbbell className="size-4 shrink-0 text-brand" />
           <p className="text-xs text-muted-foreground">
             <span className="font-medium text-foreground">{t('liveSession')}</span>{' '}
             {t('liveSessionDescription')}
@@ -222,7 +222,7 @@ export function ChatClient({
             className={cn(
               'shrink-0 rounded-full border px-3 py-1.5 text-xs transition-colors',
               c.id === activeId
-                ? 'border-primary/40 bg-primary/10 text-foreground'
+                ? 'border-brand/40 bg-primary/10 text-foreground'
                 : 'border-border text-muted-foreground hover:bg-accent/40',
             )}
           >

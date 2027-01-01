@@ -297,7 +297,7 @@ export function ProgressDashboard({
                     type="monotone"
                     dataKey="maxWeight"
                     name={t('maxLoadSeries', { unit: unitSuffix })}
-                    stroke="hsl(var(--primary))"
+                    stroke="hsl(var(--brand))"
                     strokeWidth={2}
                     dot={{ r: 3 }}
                   />

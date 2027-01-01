@@ -183,7 +183,7 @@ export function CoachAdjustments({
             <li
               key={i}
               className={`rounded-md border p-3 transition-colors ${
-                row.selected ? 'border-primary/40 bg-primary/5' : 'border-border'
+                row.selected ? 'border-brand/40 bg-primary/5' : 'border-border'
               }`}
             >
               <div className="flex items-start justify-between gap-3">

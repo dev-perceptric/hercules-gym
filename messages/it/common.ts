@@ -88,6 +88,14 @@ export const common = {
     incline: 'pendenza {value}',
     level: 'livello {value}',
   },
+  palette: {
+    label: 'Tema colore',
+    gold: 'Oro',
+    blue: 'Blu',
+    green: 'Verde',
+    purple: 'Viola',
+    mono: 'Bianco e nero',
+  },
   theme: {
     dark: 'Scuro',
     light: 'Chiaro',
