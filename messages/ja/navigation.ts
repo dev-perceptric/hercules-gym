@@ -7,4 +7,6 @@ export const navigation = {
   programs: 'プログラム',
   catalog: '種目',
   settings: '設定',
+  food: '食事',
+  more: 'その他',
 };

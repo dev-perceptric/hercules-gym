@@ -1,7 +1,7 @@
 {
-  "name": "GymCoach",
-  "short_name": "GymCoach",
-  "description": "Strength training tracker and personal AI coach.",
+  "name": "Hercules Gym",
+  "short_name": "Hercules",
+  "description": "Training tracker, food camera and personal AI coach.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

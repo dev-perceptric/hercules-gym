@@ -105,7 +105,15 @@ export class CodexLbProvider implements LlmProvider {
       input: req.messages.map((message) => ({
         type: 'message' as const,
         role: message.role,
-        content: message.content,
+        content: message.images?.length
+          ? [
+              { type: 'input_text' as const, text: message.content },
+              ...message.images.map((image) => ({
+                type: 'input_image' as const,
+                image_url: `data:${image.mimeType};base64,${image.base64}`,
+              })),
+            ]
+          : message.content,
       })),
       max_output_tokens: req.maxTokens ?? DEFAULT_MAX_TOKENS,
       stream,

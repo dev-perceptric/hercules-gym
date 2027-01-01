@@ -1,6 +1,6 @@
 import { Dumbbell } from 'lucide-react';
 import { LogoutButton } from '@/components/auth/logout-button';
-import { NavLinks } from '@/components/shared/nav-links';
+import { BottomNav, NavLinks } from '@/components/shared/nav-links';
 import { OfflineIndicator } from '@/components/shared/offline-indicator';
 import { SyncBootstrap } from '@/components/shared/sync-bootstrap';
 import { UnsentSetsNotice } from '@/components/shared/unsent-sets-notice';
@@ -21,7 +21,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <div className="flex items-center justify-between px-4 py-3">
           <Link href="/" className="flex items-center gap-2">
             <Dumbbell className="size-5" />
-            <span className="text-base font-semibold">GymCoach</span>
+            <span className="text-base font-semibold">Hercules Gym</span>
           </Link>
           <div className="flex items-center gap-2">
             <OfflineIndicator userId={userId} />
@@ -34,6 +34,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <NavLinks />
       </header>
       {children}
+      <BottomNav />
     </div>
   );
 }

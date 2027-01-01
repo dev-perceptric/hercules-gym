@@ -63,6 +63,7 @@ model User {
   bodyMeasurements  BodyMeasurement[]
   volumeTargets     VolumeTarget[]
   progressPhotos    ProgressPhoto[]
+  meals             Meal[]
   gyms              Gym[]              @relation("GymOwner")
   mcpAccessTokens   McpAccessToken[]
   mcpBackfillAudits McpHistoricalEquipmentBackfillAudit[]
@@ -752,4 +753,27 @@ model ReadinessCheckin {
   createdAt    DateTime @default(now())
 
   @@index([userId, createdAt])
+}
+
+// One logged meal. The photo it may have been read from is never stored: only
+// the numbers the user confirmed are.
+model Meal {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // The eater's own calendar day (YYYY-MM-DD), sent by the client, so a late
+  // dinner never lands on the wrong day because of the server time zone.
+  day       String
+  name      String
+  // [{ name, portion?, calories, proteinG, carbsG, fatG }], validated by
+  // mealInputSchema on every write.
+  items     Json
+  // Sums of the items, computed by the server when the meal is written.
+  calories  Int
+  proteinG  Int
+  carbsG    Int
+  fatG      Int
+  createdAt DateTime @default(now())
+
+  @@index([userId, day])
 }

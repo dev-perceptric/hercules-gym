@@ -10,7 +10,7 @@ import { formatWeight } from '@/lib/units';
 // and is unit-testable without a translator or a canvas. Drawing lives in
 // lib/share-card-canvas.ts.
 
-export const SHARE_CARD_APP_NAME = 'GymCoach';
+export const SHARE_CARD_APP_NAME = 'Hercules Gym';
 
 // A social portrait card (4:5).
 export const SHARE_CARD_WIDTH = 1080;

@@ -586,7 +586,7 @@ describe('OpenRouterProvider on the shared Chat Completions client', () => {
     for await (const delta of new OpenRouterProvider().stream(ASK)) deltas.push(delta);
     expect(deltas).toEqual(['Hi']);
     const init = fetchFn.mock.calls[0]![1];
-    expect((init.headers as Record<string, string>)['X-Title']).toBe('GymCoach');
+    expect((init.headers as Record<string, string>)['X-Title']).toBe('Hercules Gym');
     expect(JSON.parse(init.body as string).stream).toBe(true);
   });
 });

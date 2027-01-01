@@ -10,14 +10,14 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('common.metadata');
 
   return {
-    title: 'GymCoach',
+    title: 'Hercules Gym',
     description: t('description'),
-    applicationName: 'GymCoach',
+    applicationName: 'Hercules Gym',
     manifest: '/manifest.json',
     appleWebApp: {
       capable: true,
       statusBarStyle: 'black-translucent',
-      title: 'GymCoach',
+      title: 'Hercules Gym',
     },
     icons: {
       icon: [

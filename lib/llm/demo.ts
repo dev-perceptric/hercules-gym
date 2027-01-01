@@ -156,6 +156,16 @@ const DEMO_SET_PARSE_CARDIO = JSON.stringify({
   distanceM: 5000,
 });
 
+// Photo of a meal: one canned plate, so the food camera works with no key.
+const DEMO_MEAL = JSON.stringify({
+  name: 'Chicken, rice and avocado',
+  items: [
+    { name: 'Grilled chicken breast', portion: 'about 150 g', calories: 250, proteinG: 46, carbsG: 0, fatG: 6 },
+    { name: 'White rice', portion: 'about 1 cup', calories: 205, proteinG: 4, carbsG: 45, fatG: 0 },
+    { name: 'Avocado', portion: 'half', calories: 160, proteinG: 2, carbsG: 9, fatG: 15 },
+  ],
+});
+
 // Detect the use case from a phrase unique to each *system prompt* (not the
 // payload: the chat context also contains "workouts", which fooled an earlier
 // heuristic). The set-parse prompt also reads the user message to pick the
@@ -193,6 +203,7 @@ function lastUserText(req: LlmCompletionRequest): string {
 export function demoAnswer(req: LlmCompletionRequest): string {
   const userText = lastUserText(req);
   // "Plan today for me" (issue #539): a draft built from the context sent.
+  if (req.task === 'meal-photo') return DEMO_MEAL;
   if (req.task === 'today-workout') return demoTodayWorkout(userText);
   return cannedResponse(req.system, userText);
 }

@@ -10,4 +10,6 @@ export const navigation = {
   programs: "Programma's",
   catalog: 'Catalogus',
   settings: 'Instellingen',
+  food: 'Eten',
+  more: 'Meer',
 } satisfies MessageShape<typeof english>;

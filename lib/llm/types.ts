@@ -10,6 +10,15 @@ import type { LlmFailureClass } from './error-codes';
 export interface LlmMessage {
   role: 'user' | 'assistant';
   content: string;
+  // Pictures sent with the text, for the calls that read one (meal photos).
+  // The configured model must accept images.
+  images?: LlmImage[];
+}
+
+export interface LlmImage {
+  mimeType: 'image/jpeg' | 'image/png' | 'image/webp';
+  // Plain base64, without a data URL prefix.
+  base64: string;
 }
 
 export interface LlmCompletionRequest {
@@ -31,7 +40,7 @@ export interface LlmCompletionRequest {
 
 // The calls the demo provider routes on an explicit marker. Others are still
 // told apart by markers in their system prompt (lib/llm/demo.ts).
-export type LlmTask = 'today-workout';
+export type LlmTask = 'today-workout' | 'meal-photo';
 
 export interface LlmCompletionResult {
   text: string;

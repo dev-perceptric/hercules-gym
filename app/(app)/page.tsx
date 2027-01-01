@@ -56,7 +56,7 @@ export default async function DashboardPage() {
         <div className="flex items-center gap-3">
           <Dumbbell className="size-8" />
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">GymCoach</h1>
+            <h1 className="text-2xl font-bold tracking-tight">Hercules Gym</h1>
             <p className="text-xs text-muted-foreground">{session.email}</p>
           </div>
         </div>

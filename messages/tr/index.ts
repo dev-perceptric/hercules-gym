@@ -3,6 +3,8 @@ import { common } from './common';
 import { coach } from './coach';
 import { dashboard } from './dashboard';
 import { exercises } from './exercises';
+// Not translated yet: the Food page reads in English in every language.
+import { food } from '../en/food';
 import { history } from './history';
 import { navigation } from './navigation';
 import { programs } from './programs';
@@ -16,6 +18,7 @@ const messages = {
   coach,
   dashboard,
   exercises,
+  food,
   history,
   navigation,
   programs,

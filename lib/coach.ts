@@ -1,3 +1,4 @@
+import { nutritionSummary, type NutritionSummary } from '@/lib/food-plan';
 import { db } from '@/lib/db';
 import {
   applyBodyweight,
@@ -89,6 +90,9 @@ export interface CoachPayload {
   // trained exercises (see COACH_RECORDS_CAP). Input signal only; the output
   // contract (the <adjustments> block) is unchanged.
   records: RecordSummary[];
+  // The food log of the last days next to each day's target. Absent when
+  // nothing was logged lately. Input signal only.
+  nutrition?: NutritionSummary;
   // For each program exercise: the progression over the last 8 weeks
   // (max loads + 1RM per session, effective values with bodyweight included).
   recentProgress: Array<{
@@ -348,6 +352,7 @@ export async function buildCoachPayload(userId: string): Promise<CoachPayload> {
     goals,
     fatigue,
     records,
+    nutrition,
     recentSets,
   ] = await Promise.all([
     weekSummary(userId, currentWeekStart, addDays(currentWeekStart, 7), bodyweight),
@@ -357,6 +362,7 @@ export async function buildCoachPayload(userId: string): Promise<CoachPayload> {
     fetchGoalsSummary(userId, bodyweight),
     fetchFatigueSummary(userId, bodyweight, now),
     fetchRecordsSummary(userId, bodyweight),
+    nutritionSummary(userId, now),
     db.set.findMany({
       where: {
         isWarmup: false,
@@ -519,6 +525,7 @@ export async function buildCoachPayload(userId: string): Promise<CoachPayload> {
     },
     conditioning,
     records,
+    ...(nutrition ? { nutrition } : {}),
     recentProgress: recentProgress.sort((a, b) =>
       a.exerciseName.localeCompare(b.exerciseName),
     ),

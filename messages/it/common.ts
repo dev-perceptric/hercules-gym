@@ -68,7 +68,7 @@ export const common = {
   language: {
     label: 'Lingua',
     change: 'Cambia lingua',
-    description: 'Scegli la lingua dell’interfaccia di GymCoach.',
+    description: 'Scegli la lingua dell’interfaccia di Hercules Gym.',
     english: 'Inglese',
     french: 'Francese',
     russian: 'Russo',
@@ -103,7 +103,7 @@ export const common = {
     // Legacy sets the sync stopped sending for this account (issue #496).
     unsentTitle: 'Serie che non è stato possibile inviare',
     unsentDescription:
-      'Alcune serie salvate su questo dispositivo non sono state inviate ({count}): il loro allenamento non è stato trovato nel tuo account. Se qualcun altro usa GymCoach su questo dispositivo, potrebbero essere sue e verranno inviate quando accederà. Eliminale solo se non servono a nessuno.',
+      'Alcune serie salvate su questo dispositivo non sono state inviate ({count}): il loro allenamento non è stato trovato nel tuo account. Se qualcun altro usa Hercules Gym su questo dispositivo, potrebbero essere sue e verranno inviate quando accederà. Eliminale solo se non servono a nessuno.',
     unsentKeep: 'Conserva',
     unsentDiscard: 'Elimina',
     unsentDiscardError: 'Impossibile eliminare le serie. Riprova.',

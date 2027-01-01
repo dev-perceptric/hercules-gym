@@ -65,7 +65,7 @@ function input(overrides: Partial<ShareCardInput> = {}): ShareCardInput {
 describe('buildShareCard (issue #576)', () => {
   it('carries the app name, the title, the date and a dated file name', () => {
     const card = buildShareCard(input(), options());
-    expect(card.appName).toBe('GymCoach');
+    expect(card.appName).toBe('Hercules Gym');
     expect(card.title).toBe('Leg day');
     expect(card.date).toBe('November 17, 2026');
     expect(card.fileName).toBe('gymcoach-2026-11-17.png');

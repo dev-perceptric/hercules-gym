@@ -1,6 +1,11 @@
 import { classifyProviderFailure } from './errors';
 import { MAX_REQUEST_TIMEOUT_MS } from './timeout';
-import { LlmError, type LlmCompletionRequest, type LlmCompletionResult } from './types';
+import {
+  LlmError,
+  type LlmCompletionRequest,
+  type LlmCompletionResult,
+  type LlmMessage,
+} from './types';
 import type { LlmFailureClass } from './error-codes';
 
 // A fetch that rejects never got an HTTP answer, so when the error shape is
@@ -103,6 +108,19 @@ function redact(text: string, secrets: ChatCompletionsEndpoint['secrets']): stri
   return out;
 }
 
+// A plain string unless the message carries images, so servers that only know
+// text keep receiving the shape they always did.
+function chatContent(m: LlmMessage) {
+  if (!m.images?.length) return m.content;
+  return [
+    { type: 'text', text: m.content },
+    ...m.images.map((image) => ({
+      type: 'image_url',
+      image_url: { url: `data:${image.mimeType};base64,${image.base64}` },
+    })),
+  ];
+}
+
 async function post(
   endpoint: ChatCompletionsEndpoint,
   req: LlmCompletionRequest,
@@ -112,7 +130,7 @@ async function post(
     model: endpoint.model,
     messages: [
       { role: 'system', content: req.system },
-      ...req.messages.map((m) => ({ role: m.role, content: m.content })),
+      ...req.messages.map((m) => ({ role: m.role, content: chatContent(m) })),
     ],
     ...(req.temperature != null ? { temperature: req.temperature } : {}),
     max_tokens: endpoint.resolveMaxTokens(req.maxTokens),

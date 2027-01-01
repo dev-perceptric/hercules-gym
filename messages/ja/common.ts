@@ -65,7 +65,7 @@ export const common = {
   language: {
     label: '言語',
     change: '言語を変更',
-    description: 'GymCoachの表示言語を選んでください。',
+    description: 'Hercules Gymの表示言語を選んでください。',
     english: '英語',
     french: 'フランス語',
     russian: 'ロシア語',

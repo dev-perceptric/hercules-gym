@@ -7,4 +7,6 @@ export const navigation = {
   programs: 'Programs',
   catalog: 'Catalog',
   settings: 'Settings',
+  food: 'Food',
+  more: 'More',
 };

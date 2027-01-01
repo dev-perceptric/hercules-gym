@@ -4,6 +4,7 @@ import {
   LlmError,
   type LlmCompletionRequest,
   type LlmCompletionResult,
+  type LlmMessage,
   type LlmProvider,
 } from './types';
 
@@ -11,6 +12,24 @@ import {
 // claude-sonnet-4-6 or claude-haiku-4-5) to trade intelligence for cost.
 const DEFAULT_MODEL = 'claude-opus-4-7';
 const DEFAULT_MAX_TOKENS = 8000;
+
+function toAnthropicMessage(m: LlmMessage): Anthropic.MessageParam {
+  if (!m.images?.length) return { role: m.role, content: m.content };
+  return {
+    role: m.role,
+    content: [
+      ...m.images.map((image) => ({
+        type: 'image' as const,
+        source: {
+          type: 'base64' as const,
+          media_type: image.mimeType,
+          data: image.base64,
+        },
+      })),
+      { type: 'text' as const, text: m.content },
+    ],
+  };
+}
 
 export class AnthropicProvider implements LlmProvider {
   readonly id = 'anthropic' as const;
@@ -49,7 +68,7 @@ export class AnthropicProvider implements LlmProvider {
             cache_control: { type: 'ephemeral' },
           },
         ],
-        messages: req.messages.map((m) => ({ role: m.role, content: m.content })),
+        messages: req.messages.map(toAnthropicMessage),
       });
 
       const text = response.content
@@ -97,7 +116,7 @@ export class AnthropicProvider implements LlmProvider {
             cache_control: { type: 'ephemeral' },
           },
         ],
-        messages: req.messages.map((m) => ({ role: m.role, content: m.content })),
+        messages: req.messages.map(toAnthropicMessage),
       });
 
       for await (const event of stream) {

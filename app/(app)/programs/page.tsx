@@ -26,21 +26,21 @@ export default async function ProgramsPage() {
   return (
     <main className="flex-1 px-4 py-6">
       <div className="mx-auto flex max-w-3xl flex-col gap-6">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
             <p className="text-sm text-muted-foreground">
               {t('count', { count: programs.length })}
             </p>
           </div>
-          <div className="flex gap-2">
-            <Button asChild variant="outline" className="min-h-tap">
+          <div className="flex flex-col gap-2 min-[400px]:flex-row">
+            <Button asChild variant="outline" className="min-h-tap flex-1">
               <Link href="/programs/generate">
                 <Wand2 className="size-4" />
                 <span className="ml-2">{t('generateWithAi')}</span>
               </Link>
             </Button>
-            <Button asChild className="min-h-tap">
+            <Button asChild className="min-h-tap flex-1">
               <Link href="/programs/new">
                 <Plus className="size-4" />
                 <span className="ml-2">{t('create')}</span>

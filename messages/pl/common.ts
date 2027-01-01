@@ -72,7 +72,7 @@ export const common = {
   language: {
     label: 'Język',
     change: 'Zmień język',
-    description: 'Wybierz język interfejsu GymCoach.',
+    description: 'Wybierz język interfejsu Hercules Gym.',
     english: 'Angielski',
     french: 'Francuski',
     russian: 'Rosyjski',
@@ -109,7 +109,7 @@ export const common = {
     // Legacy sets the sync stopped sending for this account (issue #496).
     unsentTitle: 'Serie, których nie udało się wysłać',
     unsentDescription:
-      'Serii zapisanych na tym urządzeniu nie udało się wysłać ({count}): ich treningu nie znaleziono na Twoim koncie. Jeśli ktoś inny korzysta z GymCoach na tym urządzeniu, mogą należeć do tej osoby i zostaną wysłane, gdy się zaloguje. Odrzuć je tylko wtedy, gdy nikt ich nie potrzebuje.',
+      'Serii zapisanych na tym urządzeniu nie udało się wysłać ({count}): ich treningu nie znaleziono na Twoim koncie. Jeśli ktoś inny korzysta z Hercules Gym na tym urządzeniu, mogą należeć do tej osoby i zostaną wysłane, gdy się zaloguje. Odrzuć je tylko wtedy, gdy nikt ich nie potrzebuje.',
     unsentKeep: 'Zachowaj',
     unsentDiscard: 'Odrzuć',
     unsentDiscardError: 'Nie udało się odrzucić serii. Spróbuj ponownie.',

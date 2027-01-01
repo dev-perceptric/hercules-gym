@@ -183,7 +183,7 @@ export const settings = {
         'Traga seus treinos de cardio do Apple Saúde: {hint}. Confira a prévia aqui e confirme.',
       chooseFile: 'Escolher export.zip',
       privacy:
-        'A exportação é lida neste dispositivo, seja qual for o tamanho: apenas os resumos dos treinos (tipo, data, duração, distância, frequência cardíaca) e os registros de peso corporal são enviados ao seu servidor GymCoach. Os treinos de força são ignorados, e os que já estão no seu histórico não são importados duas vezes.',
+        'A exportação é lida neste dispositivo, seja qual for o tamanho: apenas os resumos dos treinos (tipo, data, duração, distância, frequência cardíaca) e os registros de peso corporal são enviados ao seu servidor Hercules Gym. Os treinos de força são ignorados, e os que já estão no seu histórico não são importados duas vezes.',
       reading: 'Lendo a exportação: {read} de {total} MB',
       sending: 'Enviando o lote {done} de {total}',
       waiting: 'Limite de importação atingido, continuando em {seconds} s',
@@ -218,7 +218,7 @@ export const settings = {
         'Traga suas atividades do Strava: {hint}. Confira a prévia aqui e depois confirme.',
       chooseFile: 'Escolher o arquivo do Strava',
       privacy:
-        'O arquivo é descompactado neste dispositivo: apenas os arquivos de atividade (FIT, GPX, TCX) são enviados ao seu servidor GymCoach; as fotos e todo o resto nunca são lidos. As importações são limitadas a 10 solicitações por minuto, então um histórico longo leva um tempo: mantenha esta aba aberta. As atividades que já estão no seu histórico não são importadas duas vezes.',
+        'O arquivo é descompactado neste dispositivo: apenas os arquivos de atividade (FIT, GPX, TCX) são enviados ao seu servidor Hercules Gym; as fotos e todo o resto nunca são lidos. As importações são limitadas a 10 solicitações por minuto, então um histórico longo leva um tempo: mantenha esta aba aberta. As atividades que já estão no seu histórico não são importadas duas vezes.',
       checking:
         'Verificando o arquivo: {read} de {total} MB, {count, plural, one {# atividade verificada} other {# atividades verificadas}}',
       importing:
@@ -241,7 +241,7 @@ export const settings = {
       withoutFile:
         '{count, plural, one {# atividade sem arquivo (inserida à mão no Strava) será ignorada} other {# atividades sem arquivo (inseridas à mão no Strava) serão ignoradas}}',
       unsupported:
-        '{count, plural, one {# arquivo em um formato que o GymCoach não lê será ignorado} other {# arquivos em um formato que o GymCoach não lê serão ignorados}}',
+        '{count, plural, one {# arquivo em um formato que o Hercules Gym não lê será ignorado} other {# arquivos em um formato que o Hercules Gym não lê serão ignorados}}',
       tooLarge:
         '{count, plural, one {# arquivo com mais de 5 MB será ignorado} other {# arquivos com mais de 5 MB serão ignorados}}',
       unreadableFiles:
@@ -254,7 +254,7 @@ export const settings = {
   mcp: {
     title: 'ChatGPT e MCP',
     description:
-      'Conecte um agente de IA externo aos seus dados do GymCoach. Os tokens podem ser revogados a qualquer momento.',
+      'Conecte um agente de IA externo aos seus dados do Hercules Gym. Os tokens podem ser revogados a qualquer momento.',
     keyName: 'Nome da conexão',
     create: 'Criar conexão',
     created: 'Conexão MCP criada.',

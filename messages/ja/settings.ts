@@ -171,7 +171,7 @@ export const settings = {
         'Appleヘルスケアの有酸素運動を取り込みます。{hint}。内容を確認してから確定してください。',
       chooseFile: 'export.zipを選ぶ',
       privacy:
-        '書き出したファイルは端末内で読み取ります。GymCoachのサーバーに送信するのは運動の概要（種別、日時、所要時間、距離、心拍数）と体重の記録のみです。筋力トレーニングと、すでに履歴にある運動は取り込みません。',
+        '書き出したファイルは端末内で読み取ります。Hercules Gymのサーバーに送信するのは運動の概要（種別、日時、所要時間、距離、心拍数）と体重の記録のみです。筋力トレーニングと、すでに履歴にある運動は取り込みません。',
       reading: 'データを読み込み中：{read}/{total} MB',
       sending: '送信中：{done}/{total}件',
       waiting: '取り込み頻度の上限に達しました。{seconds}秒後に続行します。',
@@ -197,7 +197,7 @@ export const settings = {
         'Stravaのアクティビティを取り込みます。{hint}。内容を確認してから確定してください。',
       chooseFile: 'Stravaのアーカイブを選ぶ',
       privacy:
-        'アーカイブは端末で展開し、運動ファイル（FIT、GPX、TCX）のみをGymCoachのサーバーに送信します。写真などは読み取りません。取り込みは毎分10回のため、履歴が多いと時間がかかります。完了までこのタブを開いたままにしてください。履歴と重複する運動は除外します。',
+        'アーカイブは端末で展開し、運動ファイル（FIT、GPX、TCX）のみをHercules Gymのサーバーに送信します。写真などは読み取りません。取り込みは毎分10回のため、履歴が多いと時間がかかります。完了までこのタブを開いたままにしてください。履歴と重複する運動は除外します。',
       checking: 'アーカイブを確認中：{read}/{total} MB、{count, plural, other {#件}}確認済み',
       importing: '取り込み中：{read}/{total} MB、{count, plural, other {#件}}送信済み',
       waiting: '取り込み頻度の上限に達しました。{seconds}秒後に続行します。',
@@ -213,7 +213,7 @@ export const settings = {
       duplicates: '記録済みのアクティビティ{count, plural, other {#件}}を除外します',
       withoutFile:
         'ファイルがないアクティビティ（Stravaで手入力）{count, plural, other {#件}}を除外します',
-      unsupported: 'GymCoachが対応していない形式のファイル{count, plural, other {#件}}を除外します',
+      unsupported: 'Hercules Gymが対応していない形式のファイル{count, plural, other {#件}}を除外します',
       tooLarge: '5 MBを超えるファイル{count, plural, other {#件}}を除外します',
       unreadableFiles: '読み取れなかったファイル{count, plural, other {#件}}を除外します',
       skippedFiles: '取り込み対象外のファイル',
@@ -223,7 +223,7 @@ export const settings = {
   mcp: {
     title: 'ChatGPTとMCP',
     description:
-      '外部のAIエージェントからGymCoachのデータを利用できます。接続はいつでも無効にできます。',
+      '外部のAIエージェントからHercules Gymのデータを利用できます。接続はいつでも無効にできます。',
     keyName: '接続名',
     create: '接続を作成',
     created: 'MCP接続を作成しました。',

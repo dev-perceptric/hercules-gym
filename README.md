@@ -1,3 +1,25 @@
+# Hercules Gym
+
+Your training, your food and an AI coach that sees both. Snap a meal, fix the
+numbers, and get daily targets that follow your workouts.
+
+Hercules Gym is a fork of [GymCoach](https://github.com/gymcoach-app/gymcoach)
+(MIT, see [LICENSE](LICENSE)). What this fork adds so far:
+
+- **Food camera**: AI reads a meal photo into foods, calories and macros. You
+  check them before they are saved. The app sends the photo to your AI provider
+  and never stores it.
+- **Targets that follow the plan**: more carbs around long cardio, steady
+  protein, a calorie floor. Fixed formulas in `lib/nutrition.ts`, no AI.
+- **Coach link**: the AI coach reads the last days of food next to the training.
+- **Phone menu**: a bottom bar on small screens.
+
+To try it with no AI key, set `LLM_PROVIDER=demo`: every photo then returns the
+same sample meal. The original GymCoach documentation follows; its links, demo
+and Docker image are the original project's, without the features above.
+
+---
+
 <div align="center">
 
 # GymCoach
