@@ -1,8 +1,8 @@
 'use client';
 
+import { Disc } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -11,6 +11,7 @@ import {
   savePreferences,
   type UserPreferences,
 } from '@/lib/preferences';
+import { Fold } from '@/components/shared/headings';
 import { formatPlateList, parsePlateList } from '@/lib/plate-list';
 
 // Editor for the plate-calculator fallback inventory (issue #285). When a
@@ -20,7 +21,7 @@ import { formatPlateList, parsePlateList } from '@/lib/plate-list';
 // settings UI for them was removed with the gym profiles (#274); this
 // restores it.
 export function PlateFallbackSection() {
-  const t = useTranslations('settings');
+  const headings = useTranslations('headings');
   const [prefs, setPrefs] = useState<UserPreferences>(DEFAULT_PREFERENCES);
   const [hydrated, setHydrated] = useState(false);
 
@@ -39,30 +40,24 @@ export function PlateFallbackSection() {
   }
 
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <h2 className="text-base font-semibold">{t('plateCalculator')}</h2>
-        <p className="text-xs text-muted-foreground">{t('plateCalculatorDescription')}</p>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <BarPlatesRow
-          unitLabel="kg"
-          barWeight={prefs.barWeightKg}
-          plates={prefs.platesKg}
-          onBarChange={(v) => update('barWeightKg', v)}
-          onPlatesChange={(v) => update('platesKg', v)}
-          disabled={!hydrated}
-        />
-        <BarPlatesRow
-          unitLabel="lb"
-          barWeight={prefs.barWeightLb}
-          plates={prefs.platesLb}
-          onBarChange={(v) => update('barWeightLb', v)}
-          onPlatesChange={(v) => update('platesLb', v)}
-          disabled={!hydrated}
-        />
-      </CardContent>
-    </Card>
+    <Fold icon={Disc} title={headings('plates')}>
+      <BarPlatesRow
+        unitLabel="kg"
+        barWeight={prefs.barWeightKg}
+        plates={prefs.platesKg}
+        onBarChange={(v) => update('barWeightKg', v)}
+        onPlatesChange={(v) => update('platesKg', v)}
+        disabled={!hydrated}
+      />
+      <BarPlatesRow
+        unitLabel="lb"
+        barWeight={prefs.barWeightLb}
+        plates={prefs.platesLb}
+        onBarChange={(v) => update('barWeightLb', v)}
+        onPlatesChange={(v) => update('platesLb', v)}
+        disabled={!hydrated}
+      />
+    </Fold>
   );
 }
 
@@ -86,7 +81,6 @@ function BarPlatesRow({
   // Edit plates as text; commit a cleaned, descending list on blur. Empty or
   // invalid entries are dropped so the calculator stays sane. The text uses the
   // locale's decimal mark, so "2,5" is one plate in French (issue #514).
-  const hintId = `plates-${unitLabel}-hint`;
   // The text is controlled and re-synced from the saved list, so the values
   // hydrated from localStorage after mount actually show up (the pre-#274
   // editor used defaultValue and silently displayed the defaults).
@@ -103,16 +97,11 @@ function BarPlatesRow({
   }
 
   return (
-    <div className="rounded-md border border-border/40 p-3">
-      <p className="mb-2 text-sm font-medium">{t('equipment', { unit: unitLabel })}</p>
+    <div>
+      <p className="mb-3 text-base font-semibold">{t('equipment', { unit: unitLabel })}</p>
       <div className="flex flex-col gap-3">
-        <div className="space-y-1">
-          <Label
-            htmlFor={`bar-${unitLabel}`}
-            className="text-xs uppercase tracking-wide text-muted-foreground"
-          >
-            {t('barWeight', { unit: unitLabel })}
-          </Label>
+        <div className="space-y-2">
+          <Label htmlFor={`bar-${unitLabel}`}>{t('barWeight', { unit: unitLabel })}</Label>
           <Input
             id={`bar-${unitLabel}`}
             type="number"
@@ -123,13 +112,8 @@ function BarPlatesRow({
             onChange={(e) => onBarChange(parseFloat(e.target.value) || 0)}
           />
         </div>
-        <div className="space-y-1">
-          <Label
-            htmlFor={`plates-${unitLabel}`}
-            className="text-xs uppercase tracking-wide text-muted-foreground"
-          >
-            {t('platesPerSide', { unit: unitLabel })}
-          </Label>
+        <div className="space-y-2">
+          <Label htmlFor={`plates-${unitLabel}`}>{t('platesPerSide', { unit: unitLabel })}</Label>
           <Input
             id={`plates-${unitLabel}`}
             type="text"
@@ -139,11 +123,7 @@ function BarPlatesRow({
             onChange={(e) => setPlatesText(e.target.value)}
             onBlur={(e) => commitPlates(e.target.value)}
             placeholder={t('platesPlaceholder')}
-            aria-describedby={hintId}
           />
-          <p id={hintId} className="text-xs text-muted-foreground">
-            {t('platesHint')}
-          </p>
         </div>
       </div>
     </div>

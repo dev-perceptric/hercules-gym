@@ -2,10 +2,7 @@ export const history = {
   title: 'History',
   noFiltered: 'No finished session matches these filters.',
   emptyTitle: 'No sessions logged yet',
-  emptyDescription:
-    'Finish your first workout and it will appear here with volume, sets and duration.',
-  firstSession: 'Log your first session',
-  freeSession: 'Free session',
+  freeSession: 'Free workout',
   cardio: 'Cardio',
   loggedByAgent: 'Logged by an AI agent',
   volumeShort: '{weight} vol.',

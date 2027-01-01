@@ -105,9 +105,8 @@ export function LogPastWorkoutButton({ workouts, gyms, activeGymId }: Props) {
 
   return (
     <>
-      <Button variant="outline" size="sm" onClick={openDialog}>
-        <CalendarPlus className="size-4" />
-        <span className="ml-1">{t('button')}</span>
+      <Button size="icon" onClick={openDialog} aria-label={t('button')} title={t('button')}>
+        <CalendarPlus aria-hidden />
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>

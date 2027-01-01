@@ -63,7 +63,8 @@ test('the print route renders a seeded program as fillable sheets', async ({ pag
 
   // The program page offers the sheet.
   await page.goto(`/programs/${program.id}`);
-  await page.getByRole('link', { name: 'Print sheet' }).click();
+  await page.getByRole('button', { name: 'More' }).click();
+  await page.getByRole('menuitem', { name: 'Print sheet' }).click();
   await expect(page).toHaveURL(`/programs/${program.id}/print`);
 
   // Whole program: one sheet per workout, every exercise with 3 sets x 3 cells.

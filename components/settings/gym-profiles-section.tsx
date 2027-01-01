@@ -7,7 +7,6 @@ import { Building2, Check, Plus, Save, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Exercise, Gym, GymExerciseConfig } from '@/lib/prisma-client';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -31,6 +30,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useExerciseName } from '@/components/shared/use-exercise-name';
 import { formatPlateList, parseWeightList } from '@/lib/plate-list';
+import { Fold } from '@/components/shared/headings';
 import { matchesSearch } from '@/lib/search-fold';
 
 type GymWithConfigs = Gym & { exerciseConfigs: GymExerciseConfig[] };
@@ -52,6 +52,7 @@ interface Draft {
 
 export function GymProfilesSection({ initialGyms, activeGymId: initialActive, exercises }: Props) {
   const t = useTranslations('settings.gyms');
+  const headings = useTranslations('headings');
   const common = useTranslations('common');
   const exerciseName = useExerciseName();
   const locale = useLocale();
@@ -155,173 +156,157 @@ export function GymProfilesSection({ initialGyms, activeGymId: initialActive, ex
   }
 
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <h2 className="flex items-center gap-2 text-base font-semibold">
-          <Building2 className="size-4" />
-          {t('title')}
-        </h2>
-        <p className="text-xs text-muted-foreground">{t('description')}</p>
-      </CardHeader>
-      <CardContent className="space-y-5">
-        <div className="flex items-end gap-2">
-          <div className="min-w-0 flex-1 space-y-1">
-            <Label>{t('savedGyms')}</Label>
-            <Select value={selectedId} onValueChange={selectGym}>
-              <SelectTrigger>
-                <SelectValue placeholder={t('newGym')} />
-              </SelectTrigger>
-              <SelectContent>
-                {gyms.map((gym) => (
-                  <SelectItem key={gym.id} value={gym.id}>
-                    {gym.name}
-                    {gym.id === activeGymId ? ` (${t('active')})` : ''}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            onClick={() => selectGym('new')}
-            title={t('newGym')}
-          >
-            <Plus className="size-4" />
+    <Fold icon={Building2} title={headings('gyms')}>
+      <div className="flex items-end gap-2">
+        <div className="min-w-0 flex-1 space-y-1">
+          <Label>{t('savedGyms')}</Label>
+          <Select value={selectedId} onValueChange={selectGym}>
+            <SelectTrigger>
+              <SelectValue placeholder={t('newGym')} />
+            </SelectTrigger>
+            <SelectContent>
+              {gyms.map((gym) => (
+                <SelectItem key={gym.id} value={gym.id}>
+                  {gym.name}
+                  {gym.id === activeGymId ? ` (${t('active')})` : ''}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          onClick={() => selectGym('new')}
+          aria-label={t('newGym')}
+          title={t('newGym')}
+        >
+          <Plus className="size-4" />
+        </Button>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="gym-name">{t('name')}</Label>
+        <Input
+          id="gym-name"
+          value={draft.name}
+          onChange={(event) => setDraft((current) => ({ ...current, name: event.target.value }))}
+        />
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        <WeightListField
+          id="gym-dumbbells"
+          label={t('dumbbells')}
+          values={draft.dumbbellWeights}
+          placeholder={[10, 12, 14, 15, 16, 19]}
+          onChange={(values) => setDraft((current) => ({ ...current, dumbbellWeights: values }))}
+        />
+        <WeightListField
+          id="gym-plates"
+          label={t('plates')}
+          values={draft.plateWeights}
+          placeholder={[1.25, 2.5, 5, 10, 15, 20]}
+          onChange={(values) => setDraft((current) => ({ ...current, plateWeights: values }))}
+        />
+        <WeightListField
+          id="gym-bars"
+          label={t('bars')}
+          values={draft.barWeights}
+          placeholder={[20]}
+          onChange={(values) => setDraft((current) => ({ ...current, barWeights: values }))}
+        />
+      </div>
+
+      <div className="space-y-3 pt-4">
+        <div>
+          <h3 className="text-lg font-semibold">{headings('exercises')}</h3>
+        </div>
+        <Input
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder={t('searchExercises')}
+        />
+        <div className="max-h-96 divide-y divide-border overflow-y-auto pr-1">
+          {filteredExercises.map((exercise) => {
+            const config = draft.configs.get(exercise.id) ?? {
+              isAvailable: true,
+              weightOptions: [],
+            };
+            const hasStack =
+              exercise.equipmentType === 'MACHINE' || exercise.equipmentType === 'CABLE';
+            return (
+              <div key={exercise.id} className="py-4">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="min-w-0 truncate font-medium">
+                    {exerciseName(exercise.name)}
+                  </span>
+                  <label className="flex shrink-0 items-center gap-3 text-sm">
+                    {t('available')}
+                    <Switch
+                      checked={config.isAvailable}
+                      onCheckedChange={(isAvailable) => updateConfig(exercise.id, { isAvailable })}
+                    />
+                  </label>
+                </div>
+                {hasStack && config.isAvailable && (
+                  <div className="mt-2">
+                    <WeightListField
+                      id={`weights-${exercise.id}`}
+                      label={t('machineWeights')}
+                      values={config.weightOptions}
+                      placeholder={[5, 10, 15, 20, 25]}
+                      onChange={(weightOptions) => updateConfig(exercise.id, { weightOptions })}
+                    />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="flex flex-wrap justify-between gap-2">
+        <div>
+          {draft.id && (
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button type="button" variant="outline" className="text-destructive">
+                  <Trash2 className="size-4" />
+                  <span>{common('actions.delete')}</span>
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>{t('deleteTitle')}</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    {t('deleteDescription', { name: draft.name })}
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>{common('actions.cancel')}</AlertDialogCancel>
+                  <AlertDialogAction onClick={remove}>{common('actions.delete')}</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          )}
+        </div>
+        <div className="flex gap-2">
+          {draft.id && draft.id !== activeGymId && (
+            <Button type="button" variant="outline" onClick={activate}>
+              <Check className="size-4" />
+              <span>{t('makeActive')}</span>
+            </Button>
+          )}
+          <Button type="button" onClick={save} disabled={!draft.name.trim() || saving}>
+            <Save className="size-4" />
+            <span>{saving ? common('actions.saving') : common('actions.save')}</span>
           </Button>
         </div>
-
-        <div className="space-y-1">
-          <Label htmlFor="gym-name">{t('name')}</Label>
-          <Input
-            id="gym-name"
-            value={draft.name}
-            onChange={(event) => setDraft((current) => ({ ...current, name: event.target.value }))}
-            placeholder={t('namePlaceholder')}
-          />
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-3">
-          <WeightListField
-            id="gym-dumbbells"
-            label={t('dumbbells')}
-            values={draft.dumbbellWeights}
-            placeholder={[10, 12, 14, 15, 16, 19]}
-            onChange={(values) => setDraft((current) => ({ ...current, dumbbellWeights: values }))}
-          />
-          <WeightListField
-            id="gym-plates"
-            label={t('plates')}
-            values={draft.plateWeights}
-            placeholder={[1.25, 2.5, 5, 10, 15, 20]}
-            onChange={(values) => setDraft((current) => ({ ...current, plateWeights: values }))}
-          />
-          <WeightListField
-            id="gym-bars"
-            label={t('bars')}
-            values={draft.barWeights}
-            placeholder={[20]}
-            onChange={(values) => setDraft((current) => ({ ...current, barWeights: values }))}
-          />
-        </div>
-
-        <div className="space-y-3 border-t pt-4">
-          <div>
-            <h3 className="text-sm font-semibold">{t('exerciseAvailability')}</h3>
-            <p className="text-xs text-muted-foreground">{t('exerciseAvailabilityDescription')}</p>
-          </div>
-          <Input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder={t('searchExercises')}
-          />
-          <div className="max-h-96 space-y-2 overflow-y-auto pr-1">
-            {filteredExercises.map((exercise) => {
-              const config = draft.configs.get(exercise.id) ?? {
-                isAvailable: true,
-                weightOptions: [],
-              };
-              const hasStack =
-                exercise.equipmentType === 'MACHINE' || exercise.equipmentType === 'CABLE';
-              return (
-                <div key={exercise.id} className="rounded-md border p-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="min-w-0 truncate text-sm font-medium">
-                      {exerciseName(exercise.name)}
-                    </span>
-                    <label className="flex shrink-0 items-center gap-2 text-xs">
-                      {t('available')}
-                      <Switch
-                        checked={config.isAvailable}
-                        onCheckedChange={(isAvailable) =>
-                          updateConfig(exercise.id, { isAvailable })
-                        }
-                      />
-                    </label>
-                  </div>
-                  {hasStack && config.isAvailable && (
-                    <div className="mt-2">
-                      <WeightListField
-                        id={`weights-${exercise.id}`}
-                        label={t('machineWeights')}
-                        values={config.weightOptions}
-                        placeholder={[5, 10, 15, 20, 25]}
-                        onChange={(weightOptions) => updateConfig(exercise.id, { weightOptions })}
-                      />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="flex flex-wrap justify-between gap-2">
-          <div>
-            {draft.id && (
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button type="button" variant="outline" className="text-destructive">
-                    <Trash2 className="size-4" />
-                    <span className="ml-2">{common('actions.delete')}</span>
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>{t('deleteTitle')}</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      {t('deleteDescription', { name: draft.name })}
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>{common('actions.cancel')}</AlertDialogCancel>
-                    <AlertDialogAction onClick={remove}>
-                      {common('actions.delete')}
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            )}
-          </div>
-          <div className="flex gap-2">
-            {draft.id && draft.id !== activeGymId && (
-              <Button type="button" variant="outline" onClick={activate}>
-                <Check className="size-4" />
-                <span className="ml-2">{t('makeActive')}</span>
-              </Button>
-            )}
-            <Button type="button" onClick={save} disabled={!draft.name.trim() || saving}>
-              <Save className="size-4" />
-              <span className="ml-2">
-                {saving ? common('actions.saving') : common('actions.save')}
-              </span>
-            </Button>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+      </div>
+    </Fold>
   );
 }
 
@@ -343,10 +328,8 @@ function WeightListField({
   const locale = useLocale();
   const text = formatPlateList(values, locale);
   return (
-    <div className="space-y-1">
-      <Label htmlFor={id} className="text-xs text-muted-foreground">
-        {label}
-      </Label>
+    <div className="space-y-2">
+      <Label htmlFor={id}>{label}</Label>
       <Input
         key={`${id}-${text}`}
         id={id}

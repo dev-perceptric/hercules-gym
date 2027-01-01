@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { openSetsTable } from './helpers';
 
 async function seedWeightPickerSession(page: Page): Promise<string> {
   const exerciseRes = await page.request.post('/api/exercises', {
@@ -71,6 +72,7 @@ test('weight picker recenters an off-center option before Apply confirms it', as
   const sessionId = await seedWeightPickerSession(page);
   await page.goto(`/session/${sessionId}`);
 
+  await openSetsTable(page);
   const weightButton = page.getByRole('button', { name: /weight.*set 1|set 1.*weight/i });
   await weightButton.click();
 

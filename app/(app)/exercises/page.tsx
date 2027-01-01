@@ -31,12 +31,10 @@ export default async function ExercisesPage() {
   ]);
 
   return (
-    <main className="flex-1 px-4 py-6">
-      <ExercisesView
-        exercises={exercises}
-        gyms={gyms.map(buildGymInventory)}
-        activeGymId={user?.activeGymId ?? null}
-      />
-    </main>
+    <ExercisesView
+      exercises={exercises}
+      gyms={gyms.map(buildGymInventory)}
+      activeGymId={user?.activeGymId ?? null}
+    />
   );
 }

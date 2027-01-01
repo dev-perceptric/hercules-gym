@@ -4,27 +4,15 @@ import type { MessageShape } from '@/i18n/message-types';
 export const settings = {
   title: 'Ayarlar',
   account: 'Hesap',
-  appearance: 'Görünüm',
   session: 'Seans',
-  deviceOnly: 'Bu tercihler yalnızca bu cihazda kaydedilir.',
   vibration: 'Titreşim',
-  vibrationDescription: 'Set kaydedilince ve sayaç bitince.',
   timerSound: 'Sayaç sonu sesi',
-  timerSoundDescription: 'Dinlenme bitince kısa bir 880 Hz bip sesi çalar.',
   restFlash: 'Dinlenme bitince ekranı yakıp söndür',
-  restFlashDescription:
-    'Gürültülü salonlar için dinlenme sonunda ekran yanıp söner. Hareketi azalt ayarı açıkken ekran yanıp sönmeden renk değiştirir.',
   readiness: 'Hazırlık ve kas ağrısı önerilen ağırlıklarımı değiştirebilsin',
-  readinessDescription:
-    "Açıkken, yakın tarihli bir hazırlık check-in'i önerilen ağırlığı sabit tutabilir ya da düşürebilir. Kapalıyken öneriler yalnızca programlanan ilerlemeyi izler.",
-  plateCalculator: 'Plaka hesaplayıcı',
-  plateCalculatorDescription:
-    'Bar ağırlığı ve taraf başına mevcut plakalar; kayıtlı bir salon aktif değilken antrenman içindeki plaka hesaplayıcı tarafından kullanılır. Değerleri antrenman yaptığın birimde gir.',
   equipment: 'Ekipman ({unit})',
   barWeight: 'Bar ağırlığı ({unit})',
   platesPerSide: 'Taraf başına plaka ({unit})',
   platesPlaceholder: 'örn. 25, 20, 15, 10, 5, 2,5, 1,25',
-  platesHint: 'Plakaları virgül ve boşlukla ayır.',
   gyms: {
     title: 'Salonlar ve ekipman',
     description:
@@ -37,9 +25,6 @@ export const settings = {
     dumbbells: 'Dambıllar (kg)',
     plates: 'Plaka ağırlıkları (kg, taraf başına)',
     bars: 'Bar ağırlıkları (kg)',
-    exerciseAvailability: 'Egzersizler ve makineler',
-    exerciseAvailabilityDescription:
-      'Eksik ekipmanı işaretle. Makineler ve kablolar için istersen seçilebilen her ağırlık kademesini gir.',
     searchExercises: 'Egzersiz ara',
     available: 'Mevcut',
     machineWeights: 'Seçilebilen ağırlıklar (kg)',
@@ -71,11 +56,7 @@ export const settings = {
     weeklyFrequencyLabel: 'Seans / hafta',
     weeklyFrequencyRange: '1 ile 14 arası.',
     unit: 'Ağırlık birimi',
-    unitDescription:
-      'Ağırlıkların nasıl gösterilip girildiğini değiştirir. Verilerin her zaman kg olarak saklanır, bu yüzden birim değiştirmek geçmiş seansları asla etkilemez.',
     effortScale: 'Efor ölçeği',
-    effortScaleDescription:
-      'Eforun nasıl gösterilip girildiğini değiştirir. Setler her zaman yedekteki tekrarı saklar (RPE = 10 - RIR), bu yüzden ölçek değiştirmek geçmiş seansları asla etkilemez.',
     effortRir: 'RIR (yedekteki tekrar)',
     effortRpe: 'RPE (algılanan efor)',
     notSet: 'Belirlenmedi',
@@ -93,8 +74,6 @@ export const settings = {
     kilograms: 'Kilogram (kg)',
     pounds: 'Libre (lb)',
     distanceUnit: 'Mesafe birimi',
-    distanceUnitDescription:
-      'Kardiyoda mesafenin, temponun ve hızın nasıl gösterilip girildiğini değiştirir. Mesafeler her zaman metre olarak saklanır, bu yüzden birim değiştirmek geçmiş seansları asla etkilemez. Otomatik seçenek ağırlık birimini izler: libre ile mil, kilogram ile kilometre.',
     distanceAuto: 'Otomatik (ağırlık birimini izler)',
     kilometers: 'Kilometre (km)',
     miles: 'Mil (mi)',
@@ -127,11 +106,6 @@ export const settings = {
     importFailed: 'İçe aktarım başarısız oldu.',
     confirm: 'İçe aktarımı onayla',
     previewOf: 'Önizleme: {file}',
-    cardioTitle: '{kind} aktivitesi içe aktar',
-    appTitle: 'İçe aktar: {app}',
-    cardioDescription: 'Bir kardiyo antrenmanı ekle: {hint}. Burada önizle, sonra onayla.',
-    appDescription:
-      'Antrenman geçmişini {app} uygulamasından getir: {hint}. Burada önizle, sonra onayla.',
     activitiesSummary:
       'İçe aktarılacak: {count, plural, one {# aktivite} other {# aktivite}}{skipped, plural, =0 {} other { · # atlandı}}',
     possibleDuplicate: 'olası kopya',
@@ -208,8 +182,7 @@ export const settings = {
         '{count, plural, one {# vücut ağırlığı kaydını da içe aktar} other {# vücut ağırlığı kaydını da içe aktar}}',
       bodyMassDuplicates:
         '{count, plural, one {Zaten kayıt bulunan bir güne ait # vücut ağırlığı kaydı atlanacak} other {Zaten kayıt bulunan günlere ait # vücut ağırlığı kaydı atlanacak}}',
-      done:
-        'İçe aktarıldı: {sessions, plural, one {# antrenman} other {# antrenman}}{weights, plural, =0 {} one {, # vücut ağırlığı kaydı} other {, # vücut ağırlığı kaydı}}{skipped, plural, =0 {.} other { (# atlandı).}}',
+      done: 'İçe aktarıldı: {sessions, plural, one {# antrenman} other {# antrenman}}{weights, plural, =0 {} one {, # vücut ağırlığı kaydı} other {, # vücut ağırlığı kaydı}}{skipped, plural, =0 {.} other { (# atlandı).}}',
     },
     strava: {
       description:
@@ -245,8 +218,7 @@ export const settings = {
       unreadableFiles:
         '{count, plural, one {Okunamayan # dosya atlanacak} other {Okunamayan # dosya atlanacak}}',
       skippedFiles: 'Atlanacak dosyalar',
-      done:
-        'İçe aktarıldı: {sessions, plural, one {# etkinlik} other {# etkinlik}}{skipped, plural, =0 {.} other { (# atlandı).}}',
+      done: 'İçe aktarıldı: {sessions, plural, one {# etkinlik} other {# etkinlik}}{skipped, plural, =0 {.} other { (# atlandı).}}',
     },
   },
   mcp: {
@@ -258,8 +230,6 @@ export const settings = {
     created: 'MCP bağlantısı oluşturuldu.',
     createError: 'MCP bağlantısı oluşturulamadı.',
     permissions: 'Kayıtlı verileri değiştirme izinleri',
-    permissionsDescription:
-      'Okumaya her zaman izin verilir. Yalnızca bu bağlantının değiştirebileceği alanları aç; ajan her değişikliği yine önce onayına sunar. İzinler sonradan düzenlenemez: bunun yerine yeni bir bağlantı oluştur.',
     scopes: {
       programsWrite: {
         name: 'Programlar',
@@ -273,8 +243,7 @@ export const settings = {
       },
       profileWrite: {
         name: 'Profil',
-        description:
-          'Güncel vücut ağırlığın gibi profil özelliklerini güncelleme.',
+        description: 'Güncel vücut ağırlığın gibi profil özelliklerini güncelleme.',
       },
       sessionsWrite: {
         name: 'Antrenman geçmişi',
@@ -288,7 +257,6 @@ export const settings = {
     copied: "Bağlayıcı URL'si kopyalandı.",
     copy: "Bağlayıcı URL'sini kopyala",
     activeKeys: 'Aktif bağlantılar',
-    noKeys: 'Henüz MCP bağlantısı yok.',
     grants: 'Değiştirebilir: {scopes}',
     readOnly: 'Yalnızca okuma',
     lastUsed: 'son kullanım: {date}',

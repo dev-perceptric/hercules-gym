@@ -85,11 +85,7 @@ export function OfflineIndicator({ userId }: { userId: string | null }) {
       className="h-7 gap-1.5 px-2 text-xs"
       aria-label={t('syncNow')}
     >
-      {flushing ? (
-        <RotateCw className="size-3.5 animate-spin" />
-      ) : (
-        <Wifi className="size-3.5" />
-      )}
+      {flushing ? <RotateCw className="size-3.5 animate-spin" /> : <Wifi className="size-3.5" />}
       <span>{t('syncing', { count: pendingCount })}</span>
     </Button>
   );

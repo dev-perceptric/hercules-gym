@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openFold } from './helpers';
 
 // Colour themes: gold on white first, and a choice that survives a reload.
 test('a user picks a colour theme and it sticks, in light and dark', async ({ page }) => {
@@ -16,6 +17,7 @@ test('a user picks a colour theme and it sticks, in light and dark', async ({ pa
   await page.goto('/settings');
   await expect(html).toHaveAttribute('data-palette', 'gold');
   await expect(html).toHaveClass(/light/);
+  await openFold(page, 'Theme');
   await expect(page.getByRole('button', { name: 'Gold' })).toHaveAttribute('aria-pressed', 'true');
 
   await page.getByRole('button', { name: 'Blue' }).click();
@@ -25,6 +27,7 @@ test('a user picks a colour theme and it sticks, in light and dark', async ({ pa
   await page.reload();
   await expect(html).toHaveAttribute('data-palette', 'blue');
   await expect(html).toHaveClass(/dark/);
+  await openFold(page, 'Theme');
   await expect(page.getByRole('button', { name: 'Blue' })).toHaveAttribute('aria-pressed', 'true');
   const dark = page.getByRole('button', { name: 'Dark', exact: true });
   await expect(dark).toHaveAttribute('aria-pressed', 'true');

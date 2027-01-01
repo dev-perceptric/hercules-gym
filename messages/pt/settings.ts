@@ -4,27 +4,15 @@ import type { MessageShape } from '@/i18n/message-types';
 export const settings = {
   title: 'Configurações',
   account: 'Conta',
-  appearance: 'Aparência',
   session: 'Sessão',
-  deviceOnly: 'Estas preferências são salvas apenas neste dispositivo.',
   vibration: 'Vibração',
-  vibrationDescription: 'Ao registrar uma série e no fim do cronômetro.',
   timerSound: 'Bipe no fim do cronômetro',
-  timerSoundDescription: 'Toca um bipe curto de 880 Hz no fim do descanso.',
   restFlash: 'Piscar a tela quando o descanso acabar',
-  restFlashDescription:
-    'A tela pisca no fim do descanso, útil em uma academia barulhenta. Com a redução de movimento ativada, a tela muda de cor sem piscar.',
   readiness: 'Deixar a prontidão e a dor muscular ajustarem minhas cargas sugeridas',
-  readinessDescription:
-    'Quando ativado, um registro de prontidão recente pode manter ou reduzir a carga sugerida. Quando desativado, as sugestões seguem apenas a progressão programada.',
-  plateCalculator: 'Calculadora de anilhas',
-  plateCalculatorDescription:
-    'Peso da barra e anilhas disponíveis por lado, usados pela calculadora de anilhas durante o treino quando nenhuma academia salva está ativa. Defina os valores na unidade em que você treina.',
   equipment: 'Equipamento ({unit})',
   barWeight: 'Peso da barra ({unit})',
   platesPerSide: 'Anilhas por lado ({unit})',
   platesPlaceholder: 'ex.: 25, 20, 15, 10, 5, 2,5, 1,25',
-  platesHint: 'Separe as anilhas com vírgula e espaço.',
   gyms: {
     title: 'Academias e equipamentos',
     description:
@@ -37,9 +25,6 @@ export const settings = {
     dumbbells: 'Halteres (kg)',
     plates: 'Anilhas disponíveis (kg, por lado)',
     bars: 'Pesos de barra (kg)',
-    exerciseAvailability: 'Exercícios e máquinas',
-    exerciseAvailabilityDescription:
-      'Marque os equipamentos que faltam. Para máquinas e polias, você pode informar cada peso selecionável da torre.',
     searchExercises: 'Buscar exercícios',
     available: 'Disponível',
     machineWeights: 'Pesos selecionáveis (kg)',
@@ -72,11 +57,7 @@ export const settings = {
     weeklyFrequencyLabel: 'Sessões / semana',
     weeklyFrequencyRange: 'Entre 1 e 14.',
     unit: 'Unidade de peso',
-    unitDescription:
-      'Muda como os pesos são exibidos e informados. Seus dados são sempre salvos em kg, então trocar de unidade nunca altera sessões anteriores.',
     effortScale: 'Escala de esforço',
-    effortScaleDescription:
-      'Muda como o esforço é exibido e informado. As séries sempre salvam as repetições em reserva (RPE = 10 - RIR), então trocar de escala nunca altera sessões anteriores.',
     effortRir: 'RIR (repetições em reserva)',
     effortRpe: 'RPE (esforço percebido)',
     notSet: 'Não definido',
@@ -94,8 +75,6 @@ export const settings = {
     kilograms: 'Quilogramas (kg)',
     pounds: 'Libras (lb)',
     distanceUnit: 'Unidade de distância',
-    distanceUnitDescription:
-      'Muda como a distância, o ritmo e a velocidade do cardio são exibidos e informados. As distâncias são sempre salvas em metros, então trocar de unidade nunca altera sessões anteriores. Automática segue a unidade de peso: milhas com libras, quilômetros com quilogramas.',
     distanceAuto: 'Automática (segue a unidade de peso)',
     kilometers: 'Quilômetros (km)',
     miles: 'Milhas (mi)',
@@ -128,12 +107,6 @@ export const settings = {
     importFailed: 'A importação falhou.',
     confirm: 'Confirmar a importação',
     previewOf: 'Pré-visualização de {file}',
-    cardioTitle: 'Importar uma atividade {kind}',
-    appTitle: 'Importar de {app}',
-    cardioDescription:
-      'Traga um treino de cardio: {hint}. Confira a pré-visualização aqui e depois confirme.',
-    appDescription:
-      'Traga seu histórico de treino do app {app}: {hint}, confira a pré-visualização aqui e depois confirme.',
     activitiesSummary:
       '{count, plural, one {# atividade} other {# atividades}} para importar{skipped, plural, =0 {} one { · # ignorada} other { · # ignoradas}}',
     possibleDuplicate: 'possível duplicata',
@@ -210,8 +183,7 @@ export const settings = {
         'Importar também {count, plural, one {# registro de peso corporal} other {# registros de peso corporal}}',
       bodyMassDuplicates:
         '{count, plural, one {# registro de peso corporal de um dia já preenchido será ignorado} other {# registros de peso corporal de dias já preenchidos serão ignorados}}',
-      done:
-        '{sessions, plural, one {# treino importado} other {# treinos importados}}{weights, plural, =0 {} one {, # registro de peso corporal} other {, # registros de peso corporal}}{skipped, plural, =0 {.} one { (# ignorado).} other { (# ignorados).}}',
+      done: '{sessions, plural, one {# treino importado} other {# treinos importados}}{weights, plural, =0 {} one {, # registro de peso corporal} other {, # registros de peso corporal}}{skipped, plural, =0 {.} one { (# ignorado).} other { (# ignorados).}}',
     },
     strava: {
       description:
@@ -247,8 +219,7 @@ export const settings = {
       unreadableFiles:
         '{count, plural, one {# arquivo que não pôde ser lido será ignorado} other {# arquivos que não puderam ser lidos serão ignorados}}',
       skippedFiles: 'Arquivos que serão ignorados',
-      done:
-        '{sessions, plural, one {# atividade importada} other {# atividades importadas}}{skipped, plural, =0 {.} one { (# ignorada).} other { (# ignoradas).}}',
+      done: '{sessions, plural, one {# atividade importada} other {# atividades importadas}}{skipped, plural, =0 {.} one { (# ignorada).} other { (# ignoradas).}}',
     },
   },
   mcp: {
@@ -260,13 +231,10 @@ export const settings = {
     created: 'Conexão MCP criada.',
     createError: 'Não foi possível criar a conexão MCP.',
     permissions: 'Permissões para alterar os dados salvos',
-    permissionsDescription:
-      'A leitura é sempre permitida. Ative apenas o que esta conexão pode alterar; o agente ainda mostra cada alteração para você confirmar. As permissões não podem ser editadas depois: crie uma nova conexão.',
     scopes: {
       programsWrite: {
         name: 'Programas',
-        description:
-          'Criar e editar programas, seus treinos e exercícios, e ativar um programa.',
+        description: 'Criar e editar programas, seus treinos e exercícios, e ativar um programa.',
       },
       equipmentWrite: {
         name: 'Equipamentos da academia',
@@ -275,8 +243,7 @@ export const settings = {
       },
       profileWrite: {
         name: 'Perfil',
-        description:
-          'Atualizar propriedades do perfil, como o seu peso corporal atual.',
+        description: 'Atualizar propriedades do perfil, como o seu peso corporal atual.',
       },
       sessionsWrite: {
         name: 'Histórico de treinos',
@@ -290,7 +257,6 @@ export const settings = {
     copied: 'URL do conector copiada.',
     copy: 'Copiar a URL do conector',
     activeKeys: 'Conexões ativas',
-    noKeys: 'Nenhuma conexão MCP ainda.',
     grants: 'Pode alterar: {scopes}',
     readOnly: 'Somente leitura',
     lastUsed: 'usada em {date}',

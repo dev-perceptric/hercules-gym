@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Plus, X } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -59,7 +60,6 @@ interface Props {
 // Nothing is saved before the user has seen and confirmed the numbers here.
 export function MealDialog({ mode, initial, previewUrl, onClose, onSave }: Props) {
   const t = useTranslations('food');
-  const common = useTranslations('common');
   const [name, setName] = useState(initial?.name ?? '');
   const [rows, setRows] = useState<Row[]>(() => initial?.items.map(toRow) ?? [toRow()]);
   const [busy, setBusy] = useState(false);
@@ -98,13 +98,16 @@ export function MealDialog({ mode, initial, previewUrl, onClose, onSave }: Props
         }}
       >
         <DialogHeader>
-          <DialogTitle>{t(`dialog.${mode}Title`)}</DialogTitle>
+          <DialogTitle className="flex items-center gap-3 text-xl">
+            {t('dialog.title')}
+            {mode === 'check' && <Badge variant="secondary">{t('dialog.estimate')}</Badge>}
+          </DialogTitle>
           <DialogDescription>
             {t(mode === 'check' ? 'dialog.checkDescription' : 'dialog.manualDescription')}
           </DialogDescription>
         </DialogHeader>
         <form
-          className="flex flex-col gap-4"
+          className="flex flex-col gap-6"
           onSubmit={(e) => {
             e.preventDefault();
             void submit();
@@ -113,9 +116,9 @@ export function MealDialog({ mode, initial, previewUrl, onClose, onSave }: Props
           {previewUrl && (
             // A local blob URL: next/image has nothing to optimise here.
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={previewUrl} alt="" className="h-36 w-full rounded-md object-cover" />
+            <img src={previewUrl} alt="" className="h-44 w-full rounded-2xl object-cover" />
           )}
-          <div className="space-y-1">
+          <div className="space-y-2">
             <Label htmlFor="meal-name">{t('dialog.mealName')}</Label>
             <Input
               id="meal-name"
@@ -125,9 +128,9 @@ export function MealDialog({ mode, initial, previewUrl, onClose, onSave }: Props
               onChange={(e) => setName(e.target.value)}
             />
           </div>
-          <ul className="flex flex-col gap-4">
+          <ul className="flex flex-col gap-6">
             {rows.map((row) => (
-              <li key={row.id} className="flex flex-col gap-2 border-t border-border pt-4">
+              <li key={row.id} className="flex flex-col gap-3 border-t border-border pt-6">
                 <div className="flex items-center gap-2">
                   <Input
                     aria-label={t('dialog.foodName')}
@@ -150,12 +153,13 @@ export function MealDialog({ mode, initial, previewUrl, onClose, onSave }: Props
                     </Button>
                   )}
                 </div>
-                {row.portion && (
-                  <p className="text-sm text-muted-foreground">{row.portion}</p>
-                )}
+                {row.portion && <p className="text-sm text-muted-foreground">{row.portion}</p>}
                 <div className="grid grid-cols-4 gap-2">
                   {FIELDS.map((field) => (
-                    <label key={field.key} className="flex min-w-0 flex-col gap-1 text-xs text-muted-foreground">
+                    <label
+                      key={field.key}
+                      className="flex min-w-0 flex-col gap-1 text-xs text-muted-foreground"
+                    >
                       <span className="truncate">{t(field.label)}</span>
                       <Input
                         type="number"
@@ -176,11 +180,10 @@ export function MealDialog({ mode, initial, previewUrl, onClose, onSave }: Props
           {rows.length < MAX_ITEMS && (
             <Button
               type="button"
-              variant="outline"
-              className="h-11"
+              variant="secondary"
               onClick={() => setRows((current) => [...current, toRow()])}
             >
-              <Plus className="mr-2 size-4" />
+              <Plus aria-hidden />
               {t('dialog.addFood')}
             </Button>
           )}
@@ -188,10 +191,11 @@ export function MealDialog({ mode, initial, previewUrl, onClose, onSave }: Props
             {t('dialog.total', { calories: total })}
           </p>
           <div className="flex gap-2">
-            <Button type="button" variant="outline" className="h-12 flex-1" disabled={busy} onClick={onClose}>
-              {common('actions.cancel')}
-            </Button>
-            <Button type="submit" className="h-12 flex-[2]" disabled={busy}>
+            <Button
+              type="submit"
+              className="min-h-tap flex-1 text-lg font-semibold"
+              disabled={busy}
+            >
               {t('dialog.save')}
             </Button>
           </div>

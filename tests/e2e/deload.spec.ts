@@ -74,17 +74,16 @@ test('a lifter can start a planned deload week from the banner and end it early'
 
   // The recommendation banner shows with the one-tap action.
   await page.goto('/progress');
-  await expect(page.getByText('A deload week looks due')).toBeVisible();
-  await page.getByRole('button', { name: 'Start a deload week' }).click();
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
 
   // Active state: end date copy and the early-exit button.
-  await expect(page.getByText('Deload week in progress')).toBeVisible();
-  await expect(page.getByText(/Until /)).toBeVisible();
-  await expect(page.getByText('A deload week looks due')).not.toBeVisible();
+  await expect(page.getByRole('button', { name: 'Finish', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).not.toBeVisible();
 
   // End it early: the banner falls back to the recommendation (the low
   // readiness signals are still present).
-  await page.getByRole('button', { name: 'End deload now' }).click();
-  await expect(page.getByText('A deload week looks due')).toBeVisible();
-  await expect(page.getByText('Deload week in progress')).not.toBeVisible();
+  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Finish', exact: true })).not.toBeVisible();
 });

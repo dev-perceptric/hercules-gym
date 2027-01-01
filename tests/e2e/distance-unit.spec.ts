@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openFold } from './helpers';
 
 // Distance unit setting (issue #582): a runner prescribes "30 min, 5 km",
 // switches the distance unit to miles in the settings, and reads miles in the
@@ -55,6 +56,7 @@ test('the distance unit setting switches cardio to miles without touching stored
 
   // The setting starts on automatic; switch to miles and save.
   await page.goto('/settings');
+  await openFold(page, 'Profile');
   await expect(page.locator('#distanceUnit')).toContainText('Automatic');
   await page.locator('#distanceUnit').click();
   await page.getByRole('option', { name: 'Miles (mi)' }).click();
@@ -66,6 +68,7 @@ test('the distance unit setting switches cardio to miles without touching stored
   expect(savedRes.ok()).toBeTruthy();
   expect((await savedRes.json()).distanceUnit).toBe('MI');
   await page.reload();
+  await openFold(page, 'Profile');
   await expect(page.locator('#distanceUnit')).toContainText('Miles (mi)');
 
   // The program editor reads miles.
@@ -101,7 +104,7 @@ test('the distance unit setting switches cardio to miles without touching stored
   expect(sessionRes.ok()).toBeTruthy();
   const session = await sessionRes.json();
   await page.goto(`/session/${session.id}`);
-  await expect(page.getByText('Target: 35 min · 3.11 mi')).toBeVisible();
+  await expect(page.getByText('35 min · 3.11 mi')).toBeVisible();
   await expect(page.getByLabel('Distance (mi, optional)')).toHaveValue('3.11');
   await expect(page.locator('#cardio-duration')).toHaveValue('35:00');
 
@@ -109,9 +112,11 @@ test('the distance unit setting switches cardio to miles without touching stored
   await page.getByRole('button', { name: /log the set/i }).click();
   await expect(page.getByText('35:00 · 3.11 mi')).toBeVisible();
   await page.getByRole('button', { name: 'Finish' }).click();
-  await expect(page.getByText('Session summary')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Summary' })).toBeVisible();
   // Distance, pace and speed share the unit.
-  await expect(page.getByText(/1\/1 sets · 35:00 · 3\.11 mi · 11:16 \/mi · 5\.3 mph/)).toBeVisible();
+  await expect(
+    page.getByText(/1\/1 sets · 35:00 · 3\.11 mi · 11:16 \/mi · 5\.3 mph/),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Finish the session' }).click();
   await expect(page).toHaveURL('/');
 

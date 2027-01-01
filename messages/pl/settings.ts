@@ -4,27 +4,15 @@ import type { MessageShape } from '@/i18n/message-types';
 export const settings = {
   title: 'Ustawienia',
   account: 'Konto',
-  appearance: 'Wygląd',
   session: 'Sesja',
-  deviceOnly: 'Te preferencje są zapisywane tylko na tym urządzeniu.',
   vibration: 'Wibracje',
-  vibrationDescription: 'Przy zapisie serii i na koniec odliczania.',
   timerSound: 'Sygnał na koniec odliczania',
-  timerSoundDescription: 'Krótki sygnał 880 Hz na koniec przerwy.',
   restFlash: 'Mignij ekranem po zakończeniu przerwy',
-  restFlashDescription:
-    'Ekran miga na koniec przerwy, przydatne na głośnej siłowni. Przy włączonym ograniczeniu ruchu ekran zmienia kolor bez migania.',
   readiness: 'Pozwól, by gotowość i zakwasy zmieniały proponowane ciężary',
-  readinessDescription:
-    'Gdy włączone, niedawny check-in gotowości może utrzymać albo obniżyć proponowany ciężar. Gdy wyłączone, propozycje wynikają wyłącznie z zaplanowanej progresji.',
-  plateCalculator: 'Kalkulator talerzy',
-  plateCalculatorDescription:
-    'Ciężar gryfu i dostępne talerze na stronę, używane przez kalkulator talerzy w trakcie treningu, gdy nie jest aktywna żadna zapisana siłownia. Podaj wartości w jednostce, w której trenujesz.',
   equipment: 'Sprzęt ({unit})',
   barWeight: 'Ciężar gryfu ({unit})',
   platesPerSide: 'Talerze na stronę ({unit})',
   platesPlaceholder: 'np. 25, 20, 15, 10, 5, 2,5, 1,25',
-  platesHint: 'Oddziel talerze przecinkiem i spacją.',
   gyms: {
     title: 'Siłownie i sprzęt',
     description:
@@ -37,9 +25,6 @@ export const settings = {
     dumbbells: 'Hantle (kg)',
     plates: 'Dostępne talerze (kg, na stronę)',
     bars: 'Ciężary gryfów (kg)',
-    exerciseAvailability: 'Ćwiczenia i maszyny',
-    exerciseAvailabilityDescription:
-      'Oznacz brakujący sprzęt. Dla maszyn i wyciągów możesz podać każdy dostępny ciężar stosu.',
     searchExercises: 'Szukaj ćwiczeń',
     available: 'Dostępne',
     machineWeights: 'Dostępne ciężary (kg)',
@@ -72,11 +57,7 @@ export const settings = {
     weeklyFrequencyLabel: 'Sesje / tydzień',
     weeklyFrequencyRange: 'Od 1 do 14.',
     unit: 'Jednostka ciężaru',
-    unitDescription:
-      'Zmienia sposób wyświetlania i wpisywania ciężarów. Dane są zawsze zapisywane w kg, więc zmiana nigdy nie wpływa na wcześniejsze sesje.',
     effortScale: 'Skala wysiłku',
-    effortScaleDescription:
-      'Zmienia sposób wyświetlania i wpisywania wysiłku. Serie zawsze zapisują powtórzenia w zapasie (RPE = 10 - RIR), więc zmiana nigdy nie wpływa na wcześniejsze sesje.',
     effortRir: 'RIR (powtórzenia w zapasie)',
     effortRpe: 'RPE (odczuwany wysiłek)',
     notSet: 'Nie ustawiono',
@@ -94,8 +75,6 @@ export const settings = {
     kilograms: 'Kilogramy (kg)',
     pounds: 'Funty (lb)',
     distanceUnit: 'Jednostka dystansu',
-    distanceUnitDescription:
-      'Zmienia sposób wyświetlania i wpisywania dystansu, tempa i prędkości w cardio. Dystanse są zawsze zapisywane w metrach, więc zmiana nigdy nie wpływa na wcześniejsze sesje. Tryb automatyczny podąża za jednostką ciężaru: mile przy funtach, kilometry przy kilogramach.',
     distanceAuto: 'Automatycznie (zgodnie z jednostką ciężaru)',
     kilometers: 'Kilometry (km)',
     miles: 'Mile (mi)',
@@ -129,11 +108,6 @@ export const settings = {
     importFailed: 'Import nie powiódł się.',
     confirm: 'Potwierdź import',
     previewOf: 'Podgląd pliku {file}',
-    cardioTitle: 'Importuj aktywność {kind}',
-    appTitle: 'Importuj z {app}',
-    cardioDescription: 'Dodaj trening cardio: {hint}. Sprawdź podgląd tutaj, a potem potwierdź.',
-    appDescription:
-      'Przenieś historię treningów z aplikacji {app}: {hint}. Sprawdź podgląd tutaj, a potem potwierdź.',
     activitiesSummary:
       '{count, plural, one {# aktywność} few {# aktywności} many {# aktywności} other {# aktywności}} do importu{skipped, plural, =0 {} other { · pominięte: #}}',
     possibleDuplicate: 'możliwy duplikat',
@@ -193,7 +167,8 @@ export const settings = {
       noExportXml:
         'To archiwum nie zawiera pliku export.xml. Wybierz plik export.zip utworzony przez aplikację Zdrowie.',
       unreadable: 'Nie udało się odczytać tego pliku.',
-      tooManyFiles: 'To archiwum zawiera ponad {limit, number} plików i nie można go tutaj odczytać.',
+      tooManyFiles:
+        'To archiwum zawiera ponad {limit, number} plików i nie można go tutaj odczytać.',
       tooLarge:
         'Ten eksport jest zbyt duży, aby go tutaj odczytać: po rozpakowaniu jego dane zajmują ponad {limit} GB.',
       workouts:
@@ -211,8 +186,7 @@ export const settings = {
         'Zaimportuj też {count, plural, one {# pomiar masy ciała} few {# pomiary masy ciała} many {# pomiarów masy ciała} other {# pomiaru masy ciała}}',
       bodyMassDuplicates:
         '{count, plural, one {# pomiar masy ciała z dnia, który ma już wpis, zostanie pominięty} few {# pomiary masy ciała z dni, które mają już wpis, zostaną pominięte} many {# pomiarów masy ciała z dni, które mają już wpis, zostanie pominiętych} other {# pomiaru masy ciała z dni, które mają już wpis, zostanie pominięte}}',
-      done:
-        'Zaimportowano: {sessions, plural, one {# trening} few {# treningi} many {# treningów} other {# treningu}}{weights, plural, =0 {} one {, # pomiar masy ciała} few {, # pomiary masy ciała} many {, # pomiarów masy ciała} other {, # pomiaru masy ciała}}{skipped, plural, =0 {.} other { (pominięto: #).}}',
+      done: 'Zaimportowano: {sessions, plural, one {# trening} few {# treningi} many {# treningów} other {# treningu}}{weights, plural, =0 {} one {, # pomiar masy ciała} few {, # pomiary masy ciała} many {, # pomiarów masy ciała} other {, # pomiaru masy ciała}}{skipped, plural, =0 {.} other { (pominięto: #).}}',
     },
     strava: {
       description:
@@ -232,7 +206,8 @@ export const settings = {
       notStrava:
         'To archiwum nie zawiera pliku activities.csv ani folderu activities. Wybierz plik zip, który Strava wysłała Ci e-mailem.',
       unreadable: 'Nie udało się odczytać tego archiwum.',
-      tooManyFiles: 'To archiwum zawiera ponad {limit, number} plików i nie można go tutaj odczytać.',
+      tooManyFiles:
+        'To archiwum zawiera ponad {limit, number} plików i nie można go tutaj odczytać.',
       activities:
         '{count, plural, one {# aktywność} few {# aktywności} many {# aktywności} other {# aktywności}} do zaimportowania',
       byType: '{name}: {count}',
@@ -247,8 +222,7 @@ export const settings = {
       unreadableFiles:
         '{count, plural, one {# plik, którego nie udało się odczytać, zostanie pominięty} few {# pliki, których nie udało się odczytać, zostaną pominięte} many {# plików, których nie udało się odczytać, zostanie pominiętych} other {# pliku, którego nie udało się odczytać, zostanie pominięte}}',
       skippedFiles: 'Pliki, które zostaną pominięte',
-      done:
-        'Zaimportowano: {sessions, plural, one {# aktywność} few {# aktywności} many {# aktywności} other {# aktywności}}{skipped, plural, =0 {.} other { (pominięto: #).}}',
+      done: 'Zaimportowano: {sessions, plural, one {# aktywność} few {# aktywności} many {# aktywności} other {# aktywności}}{skipped, plural, =0 {.} other { (pominięto: #).}}',
     },
   },
   mcp: {
@@ -260,8 +234,6 @@ export const settings = {
     created: 'Połączenie MCP utworzone.',
     createError: 'Nie udało się utworzyć połączenia MCP.',
     permissions: 'Uprawnienia do zmiany zapisanych danych',
-    permissionsDescription:
-      'Odczyt jest zawsze dozwolony. Włącz tylko to, co to połączenie może zmieniać; agent i tak najpierw pokaże każdą zmianę do potwierdzenia. Uprawnień nie można później edytować: utwórz nowe połączenie.',
     scopes: {
       programsWrite: {
         name: 'Programy',
@@ -275,8 +247,7 @@ export const settings = {
       },
       profileWrite: {
         name: 'Profil',
-        description:
-          'Aktualizacja właściwości profilu, np. aktualnej masy ciała.',
+        description: 'Aktualizacja właściwości profilu, np. aktualnej masy ciała.',
       },
       sessionsWrite: {
         name: 'Historia treningów',
@@ -290,7 +261,6 @@ export const settings = {
     copied: 'Adres URL konektora skopiowany.',
     copy: 'Kopiuj adres URL konektora',
     activeKeys: 'Aktywne połączenia',
-    noKeys: 'Brak połączeń MCP.',
     grants: 'Może zmieniać: {scopes}',
     readOnly: 'Tylko odczyt',
     lastUsed: 'użyte {date}',

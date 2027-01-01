@@ -4,27 +4,15 @@ import type { MessageShape } from '@/i18n/message-types';
 export const settings = {
   title: 'Réglages',
   account: 'Compte',
-  appearance: 'Apparence',
   session: 'Séance',
-  deviceOnly: 'Ces préférences sont enregistrées uniquement sur cet appareil.',
   vibration: 'Vibration',
-  vibrationDescription: 'À l’enregistrement d’une série et en fin de minuteur.',
   timerSound: 'Bip de fin de minuteur',
-  timerSoundDescription: 'Joue un bref bip à 880 Hz à la fin du repos.',
   restFlash: 'Faire clignoter l’écran à la fin du repos',
-  restFlashDescription:
-    'Fait clignoter l’écran à la fin du repos, pour une salle bruyante. Avec les animations réduites, l’écran change de couleur sans clignoter.',
   readiness: 'Laisser la forme/les courbatures ajuster mes charges suggérées',
-  readinessDescription:
-    'Activé, un bilan de forme récent peut maintenir ou baisser la charge suggérée. Désactivé, les suggestions suivent la progression programmée pure.',
-  plateCalculator: 'Calculateur de disques',
-  plateCalculatorDescription:
-    'Poids de la barre et disques disponibles par côté, utilisés par le calculateur en séance quand aucune salle enregistrée n’est active. Réglez les valeurs dans l’unité où vous vous entraînez.',
   equipment: 'Matériel ({unit})',
   barWeight: 'Poids de la barre ({unit})',
   platesPerSide: 'Disques par côté ({unit})',
   platesPlaceholder: 'ex. 25, 20, 15, 10, 5, 2,5, 1,25',
-  platesHint: 'Séparez les disques par une virgule suivie d’un espace.',
   gyms: {
     title: 'Salles et matériel',
     description:
@@ -37,9 +25,6 @@ export const settings = {
     dumbbells: 'Haltères (kg)',
     plates: 'Disques disponibles (kg, par côté)',
     bars: 'Poids des barres (kg)',
-    exerciseAvailability: 'Exercices et machines',
-    exerciseAvailabilityDescription:
-      'Signalez le matériel manquant. Pour les machines et poulies, saisissez si vous voulez chaque charge sélectionnable.',
     searchExercises: 'Rechercher un exercice',
     available: 'Disponible',
     machineWeights: 'Charges sélectionnables (kg)',
@@ -71,11 +56,7 @@ export const settings = {
     weeklyFrequencyLabel: 'Séances / semaine',
     weeklyFrequencyRange: 'Entre 1 et 14.',
     unit: 'Unité de poids',
-    unitDescription:
-      'Change l’affichage et la saisie des charges. Vos données sont toujours stockées en kg, donc changer d’unité ne modifie jamais les séances passées.',
     effortScale: 'Échelle d’effort',
-    effortScaleDescription:
-      'Change l’affichage et la saisie de l’effort. Les séries enregistrent toujours les répétitions en réserve (RPE = 10 - RIR), donc changer d’échelle ne modifie jamais les séances passées.',
     effortRir: 'RIR (répétitions en réserve)',
     effortRpe: 'RPE (effort perçu)',
     notSet: 'Non renseigné',
@@ -93,8 +74,6 @@ export const settings = {
     kilograms: 'Kilogrammes (kg)',
     pounds: 'Livres (lb)',
     distanceUnit: 'Unité de distance',
-    distanceUnitDescription:
-      'Change l’affichage et la saisie de la distance, de l’allure et de la vitesse en cardio. Les distances sont toujours stockées en mètres, donc changer d’unité ne modifie jamais les séances passées. Automatique suit l’unité de poids : miles avec les livres, kilomètres avec les kilogrammes.',
     distanceAuto: 'Automatique (suit l’unité de poids)',
     kilometers: 'Kilomètres (km)',
     miles: 'Miles (mi)',
@@ -127,11 +106,6 @@ export const settings = {
     importFailed: 'L’import a échoué.',
     confirm: 'Confirmer l’import',
     previewOf: 'Aperçu de {file}',
-    cardioTitle: 'Importer une activité {kind}',
-    appTitle: 'Importer depuis {app}',
-    cardioDescription: 'Récupérez une séance cardio : {hint}. Prévisualisez ici, puis confirmez.',
-    appDescription:
-      'Récupérez votre historique depuis l’application {app} : {hint}, prévisualisez ici, puis confirmez.',
     activitiesSummary:
       '{count, plural, one {# activité} other {# activités}} à importer{skipped, plural, =0 {} other { · # ignorée(s)}}',
     possibleDuplicate: 'doublon possible',
@@ -189,11 +163,11 @@ export const settings = {
       noExportXml:
         'Cette archive ne contient pas de fichier export.xml. Choisissez le fichier export.zip créé par l’app Santé.',
       unreadable: 'Ce fichier n’a pas pu être lu.',
-      tooManyFiles: 'Cette archive contient plus de {limit, number} fichiers et ne peut pas être lue ici.',
+      tooManyFiles:
+        'Cette archive contient plus de {limit, number} fichiers et ne peut pas être lue ici.',
       tooLarge:
         'Cet export est trop volumineux pour être lu ici : ses données dépassent {limit} Go une fois décompressées.',
-      workouts:
-        '{count, plural, one {# séance cardio} other {# séances cardio}} à importer',
+      workouts: '{count, plural, one {# séance cardio} other {# séances cardio}} à importer',
       byType: '{name} : {count}',
       duplicates:
         '{count, plural, one {# séance déjà présente dans votre historique sera ignorée} other {# séances déjà présentes dans votre historique seront ignorées}}',
@@ -207,8 +181,7 @@ export const settings = {
         'Importer aussi {count, plural, one {# mesure de poids} other {# mesures de poids}}',
       bodyMassDuplicates:
         '{count, plural, one {# mesure de poids sera ignorée (jour déjà renseigné)} other {# mesures de poids seront ignorées (jours déjà renseignés)}}',
-      done:
-        '{sessions, plural, one {# séance importée} other {# séances importées}}{weights, plural, =0 {} one {, # mesure de poids} other {, # mesures de poids}}{skipped, plural, =0 {.} one { (# ignorée).} other { (# ignorées).}}',
+      done: '{sessions, plural, one {# séance importée} other {# séances importées}}{weights, plural, =0 {} one {, # mesure de poids} other {, # mesures de poids}}{skipped, plural, =0 {.} one { (# ignorée).} other { (# ignorées).}}',
     },
     strava: {
       description:
@@ -229,7 +202,8 @@ export const settings = {
       notStrava:
         'Cette archive ne contient ni activities.csv ni dossier activities. Choisissez le zip que Strava vous a envoyé par e-mail.',
       unreadable: 'Impossible de lire cette archive.',
-      tooManyFiles: 'Cette archive contient plus de {limit, number} fichiers et ne peut pas être lue ici.',
+      tooManyFiles:
+        'Cette archive contient plus de {limit, number} fichiers et ne peut pas être lue ici.',
       activities: '{count, plural, one {# activité à importer} other {# activités à importer}}',
       byType: '{name} : {count}',
       duplicates:
@@ -243,8 +217,7 @@ export const settings = {
       unreadableFiles:
         '{count, plural, one {# fichier illisible sera ignoré} other {# fichiers illisibles seront ignorés}}',
       skippedFiles: 'Fichiers qui seront ignorés',
-      done:
-        '{sessions, plural, one {# activité importée} other {# activités importées}}{skipped, plural, =0 {.} one { (# ignorée).} other { (# ignorées).}}',
+      done: '{sessions, plural, one {# activité importée} other {# activités importées}}{skipped, plural, =0 {.} one { (# ignorée).} other { (# ignorées).}}',
     },
   },
   mcp: {
@@ -256,8 +229,6 @@ export const settings = {
     created: 'Connexion MCP créée.',
     createError: 'Impossible de créer la connexion MCP.',
     permissions: 'Autorisations de modification des données enregistrées',
-    permissionsDescription:
-      'La lecture est toujours autorisée. Activez uniquement ce que cette connexion peut modifier ; l’agent montre quand même chaque modification pour confirmation. Les autorisations ne peuvent pas être modifiées ensuite : créez une nouvelle connexion.',
     scopes: {
       programsWrite: {
         name: 'Programmes',
@@ -271,8 +242,7 @@ export const settings = {
       },
       profileWrite: {
         name: 'Profil',
-        description:
-          'Mettre à jour des propriétés du profil, comme votre poids corporel actuel.',
+        description: 'Mettre à jour des propriétés du profil, comme votre poids corporel actuel.',
       },
       sessionsWrite: {
         name: 'Historique des séances',
@@ -286,7 +256,6 @@ export const settings = {
     copied: 'URL du connecteur copiée.',
     copy: 'Copier l’URL du connecteur',
     activeKeys: 'Connexions actives',
-    noKeys: 'Aucune connexion MCP pour l’instant.',
     grants: 'Peut modifier : {scopes}',
     readOnly: 'Lecture seule',
     lastUsed: 'utilisée le {date}',

@@ -15,6 +15,7 @@ import {
 import { getExerciseDisplayName } from '@/i18n/exercise-names';
 import { getTrainingDisplayName } from '@/i18n/training-names';
 import { programDisplayName } from '@/lib/generated-sessions';
+import { Page, PageTitle } from '@/components/shared/headings';
 import {
   formatMonthKey,
   getMonthQueryRange,
@@ -31,6 +32,7 @@ interface SearchParams {
 
 export default async function HistoryPage(props: { searchParams: Promise<SearchParams> }) {
   const t = await getTranslations('history');
+  const headings = await getTranslations('headings');
   const common = await getTranslations('common');
   const locale = await getLocale();
   const generatedLabel = common('generatedSessionsProgram');
@@ -146,7 +148,8 @@ export default async function HistoryPage(props: { searchParams: Promise<SearchP
             }),
           }),
       durationLabel: !isCardio && durationMin != null ? t('minutes', { count: durationMin }) : null,
-      cardioDistanceLabel: isCardio && cardioDistance > 0 ? formatDistance(cardioDistance, distanceUnit) : null,
+      cardioDistanceLabel:
+        isCardio && cardioDistance > 0 ? formatDistance(cardioDistance, distanceUnit) : null,
       cardioDurationLabel:
         isCardio && (cardioDurationSec > 0 || durationMin != null)
           ? formatDuration(cardioDurationSec || (durationMin ?? 0) * 60)
@@ -159,37 +162,28 @@ export default async function HistoryPage(props: { searchParams: Promise<SearchP
   });
 
   return (
-    <main className="flex-1 px-4 py-6">
-      <div className="mx-auto flex max-w-2xl flex-col gap-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <CalendarDays className="size-6" />
-            <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-          </div>
-          <LogPastWorkoutButton
-            gyms={gyms}
-            activeGymId={user?.activeGymId ?? null}
-            workouts={workouts.map((workout) => ({
-              id: workout.id,
-              name: `${programDisplayName(workout.program, generatedLabel, localize)} - ${getTrainingDisplayName(workout.name, locale)}`,
-            }))}
-          />
-        </div>
-
-        <HistoryFilters
-          programs={programs}
-          selectedProgramId={searchParams.programId}
-          selectedMonth={monthKey}
+    <Page>
+      <PageTitle
+        title={headings('history')}
+        back={{ href: '/session/new', label: common('actions.back') }}
+      >
+        <LogPastWorkoutButton
+          gyms={gyms}
+          activeGymId={user?.activeGymId ?? null}
+          workouts={workouts.map((workout) => ({
+            id: workout.id,
+            name: `${programDisplayName(workout.program, generatedLabel, localize)} - ${getTrainingDisplayName(workout.name, locale)}`,
+          }))}
         />
-
-        {totalHistoryCount === 0 ? (
-          <EmptyState
-            icon={CalendarDays}
-            title={t('emptyTitle')}
-            description={t('emptyDescription')}
-            action={{ label: t('firstSession'), href: '/session/new' }}
-          />
-        ) : (
+      </PageTitle>
+      {totalHistoryCount === 0 ? (
+        <EmptyState
+          icon={CalendarDays}
+          title={t('emptyTitle')}
+          action={{ label: common('actions.start'), href: '/session/new' }}
+        />
+      ) : (
+        <>
           <HistoryCalendar
             monthKey={monthKey}
             initialDay={searchParams.day}
@@ -197,8 +191,13 @@ export default async function HistoryPage(props: { searchParams: Promise<SearchP
             selectedProgramId={searchParams.programId}
             timeZone={timeZone}
           />
-        )}
-      </div>
-    </main>
+          <HistoryFilters
+            programs={programs}
+            selectedProgramId={searchParams.programId}
+            selectedMonth={monthKey}
+          />
+        </>
+      )}
+    </Page>
   );
 }

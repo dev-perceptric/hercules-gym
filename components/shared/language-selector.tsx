@@ -72,12 +72,13 @@ export function LanguageSelector({ showLabel = false }: { showLabel?: boolean })
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
-          variant="ghost"
-          size={showLabel ? 'sm' : 'icon'}
+          variant={showLabel ? 'outline' : 'ghost'}
+          size={showLabel ? 'default' : 'icon'}
+          className={cn(showLabel && 'w-fit')}
           disabled={isPending}
           aria-label={t('change')}
         >
-          <Languages className={cn('size-4', showLabel && 'mr-2')} />
+          <Languages className={'size-5'} />
           {showLabel && localeLabels[locale]}
         </Button>
       </DropdownMenuTrigger>

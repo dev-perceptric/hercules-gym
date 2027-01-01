@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import userEvent from '@testing-library/user-event';
 import { ImportSection } from './import-section';
 
@@ -55,9 +56,10 @@ describe('ImportSection', () => {
     });
     // Dry run only: one POST in preview mode.
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    const body = JSON.parse(
-      (fetchMock.mock.calls[0]?.[1] as RequestInit).body as string,
-    ) as { mode: string; unit: string };
+    const body = JSON.parse((fetchMock.mock.calls[0]?.[1] as RequestInit).body as string) as {
+      mode: string;
+      unit: string;
+    };
     expect(body.mode).toBe('preview');
     expect(body.unit).toBe('KG');
 
@@ -73,17 +75,15 @@ describe('ImportSection', () => {
 
   it('confirms only on the explicit button, in confirm mode', async () => {
     const user = userEvent.setup();
-    fetchMock
-      .mockResolvedValueOnce({ ok: true, json: async () => PREVIEW })
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({
-          mode: 'confirm',
-          createdSessions: 2,
-          createdSets: 3,
-          createdExercises: 1,
-        }),
-      });
+    fetchMock.mockResolvedValueOnce({ ok: true, json: async () => PREVIEW }).mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        mode: 'confirm',
+        createdSessions: 2,
+        createdSets: 3,
+        createdExercises: 1,
+      }),
+    });
     render(<ImportSection />);
 
     await user.upload(fileInput(), csvFile());
@@ -91,9 +91,9 @@ describe('ImportSection', () => {
     await user.click(screen.getByRole('button', { name: /confirm import/i }));
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    const body = JSON.parse(
-      (fetchMock.mock.calls[1]?.[1] as RequestInit).body as string,
-    ) as { mode: string };
+    const body = JSON.parse((fetchMock.mock.calls[1]?.[1] as RequestInit).body as string) as {
+      mode: string;
+    };
     expect(body.mode).toBe('confirm');
     expect(toast.success).toHaveBeenCalled();
   });

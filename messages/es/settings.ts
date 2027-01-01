@@ -4,27 +4,15 @@ import type { MessageShape } from '@/i18n/message-types';
 export const settings = {
   title: 'Ajustes',
   account: 'Cuenta',
-  appearance: 'Apariencia',
   session: 'Sesión',
-  deviceOnly: 'Estas preferencias solo se guardan en este dispositivo.',
   vibration: 'Vibración',
-  vibrationDescription: 'Al registrar una serie y al terminar el temporizador.',
   timerSound: 'Pitido al terminar el temporizador',
-  timerSoundDescription: 'Emite un pitido corto de 880 Hz al final del descanso.',
   restFlash: 'Hacer parpadear la pantalla al terminar el descanso',
-  restFlashDescription:
-    'La pantalla parpadea al final del descanso, útil en un gimnasio ruidoso. Con la reducción de movimiento activada, la pantalla cambia de color sin parpadear.',
   readiness: 'Ajustar los pesos sugeridos según mi preparación y dolor muscular',
-  readinessDescription:
-    'Si está activado, un registro de preparación reciente puede mantener o bajar la carga sugerida. Si está desactivado, las sugerencias siguen solo la progresión programada.',
-  plateCalculator: 'Calculadora de discos',
-  plateCalculatorDescription:
-    'Peso de la barra y discos disponibles por lado, usados por la calculadora de discos durante el entrenamiento cuando no hay ningún gimnasio guardado activo. Configura los valores en la unidad con la que entrenas.',
   equipment: 'Equipo ({unit})',
   barWeight: 'Peso de la barra ({unit})',
   platesPerSide: 'Discos por lado ({unit})',
   platesPlaceholder: 'p. ej. 25, 20, 15, 10, 5, 2,5, 1,25',
-  platesHint: 'Separa los discos con una coma y un espacio.',
   gyms: {
     title: 'Gimnasios y equipo',
     description:
@@ -37,9 +25,6 @@ export const settings = {
     dumbbells: 'Mancuernas (kg)',
     plates: 'Discos disponibles (kg, por lado)',
     bars: 'Pesos de barra (kg)',
-    exerciseAvailability: 'Ejercicios y máquinas',
-    exerciseAvailabilityDescription:
-      'Marca el equipo que falta. Para máquinas y poleas, puedes introducir cada peso seleccionable de la columna.',
     searchExercises: 'Buscar ejercicios',
     available: 'Disponible',
     machineWeights: 'Pesos seleccionables (kg)',
@@ -72,11 +57,7 @@ export const settings = {
     weeklyFrequencyLabel: 'Sesiones / semana',
     weeklyFrequencyRange: 'Entre 1 y 14.',
     unit: 'Unidad de peso',
-    unitDescription:
-      'Cambia cómo se muestran e introducen los pesos. Tus datos siempre se guardan en kg, así que cambiar de unidad nunca altera las sesiones pasadas.',
     effortScale: 'Escala de esfuerzo',
-    effortScaleDescription:
-      'Cambia cómo se muestra e introduce el esfuerzo. Las series siempre guardan las repeticiones en reserva (RPE = 10 - RIR), así que cambiar de escala nunca altera las sesiones pasadas.',
     effortRir: 'RIR (repeticiones en reserva)',
     effortRpe: 'RPE (esfuerzo percibido)',
     notSet: 'Sin definir',
@@ -94,8 +75,6 @@ export const settings = {
     kilograms: 'Kilogramos (kg)',
     pounds: 'Libras (lb)',
     distanceUnit: 'Unidad de distancia',
-    distanceUnitDescription:
-      'Cambia cómo se muestran e introducen la distancia, el ritmo y la velocidad del cardio. Las distancias siempre se guardan en metros, así que cambiar de unidad nunca altera las sesiones pasadas. Automática sigue la unidad de peso: millas con libras, kilómetros con kilogramos.',
     distanceAuto: 'Automática (sigue la unidad de peso)',
     kilometers: 'Kilómetros (km)',
     miles: 'Millas (mi)',
@@ -128,12 +107,6 @@ export const settings = {
     importFailed: 'La importación falló.',
     confirm: 'Confirmar la importación',
     previewOf: 'Vista previa de {file}',
-    cardioTitle: 'Importar una actividad {kind}',
-    appTitle: 'Importar desde {app}',
-    cardioDescription:
-      'Trae un entrenamiento de cardio: {hint}. Revisa la vista previa aquí y luego confirma.',
-    appDescription:
-      'Trae tu historial de entrenamiento desde la app {app}: {hint}, revisa la vista previa aquí y luego confirma.',
     activitiesSummary:
       '{count, plural, one {# actividad} other {# actividades}} para importar{skipped, plural, =0 {} one { · # omitida} other { · # omitidas}}',
     possibleDuplicate: 'posible duplicado',
@@ -210,8 +183,7 @@ export const settings = {
         'Importar también {count, plural, one {# registro de peso corporal} other {# registros de peso corporal}}',
       bodyMassDuplicates:
         '{count, plural, one {Se omitirá # registro de peso corporal de un día que ya tiene uno} other {Se omitirán # registros de peso corporal de días que ya tienen uno}}',
-      done:
-        '{sessions, plural, one {# entrenamiento importado} other {# entrenamientos importados}}{weights, plural, =0 {} one {, # registro de peso corporal} other {, # registros de peso corporal}}{skipped, plural, =0 {.} one { (# omitido).} other { (# omitidos).}}',
+      done: '{sessions, plural, one {# entrenamiento importado} other {# entrenamientos importados}}{weights, plural, =0 {} one {, # registro de peso corporal} other {, # registros de peso corporal}}{skipped, plural, =0 {.} one { (# omitido).} other { (# omitidos).}}',
     },
     strava: {
       description:
@@ -247,8 +219,7 @@ export const settings = {
       unreadableFiles:
         '{count, plural, one {# archivo que no se pudo leer se omitirá} other {# archivos que no se pudieron leer se omitirán}}',
       skippedFiles: 'Archivos que se omitirán',
-      done:
-        '{sessions, plural, one {# actividad importada} other {# actividades importadas}}{skipped, plural, =0 {.} one { (# omitida).} other { (# omitidas).}}',
+      done: '{sessions, plural, one {# actividad importada} other {# actividades importadas}}{skipped, plural, =0 {.} one { (# omitida).} other { (# omitidas).}}',
     },
   },
   mcp: {
@@ -260,8 +231,6 @@ export const settings = {
     created: 'Conexión MCP creada.',
     createError: 'No se pudo crear la conexión MCP.',
     permissions: 'Permisos para cambiar los datos guardados',
-    permissionsDescription:
-      'La lectura siempre está permitida. Activa solo lo que esta conexión puede cambiar; el agente te seguirá mostrando cada cambio para que lo confirmes. Los permisos no se pueden editar después: crea una conexión nueva.',
     scopes: {
       programsWrite: {
         name: 'Programas',
@@ -275,8 +244,7 @@ export const settings = {
       },
       profileWrite: {
         name: 'Perfil',
-        description:
-          'Actualizar propiedades del perfil, como tu peso corporal actual.',
+        description: 'Actualizar propiedades del perfil, como tu peso corporal actual.',
       },
       sessionsWrite: {
         name: 'Historial de entrenamientos',
@@ -290,7 +258,6 @@ export const settings = {
     copied: 'URL del conector copiada.',
     copy: 'Copiar la URL del conector',
     activeKeys: 'Conexiones activas',
-    noKeys: 'Aún no hay conexiones MCP.',
     grants: 'Puede cambiar: {scopes}',
     readOnly: 'Solo lectura',
     lastUsed: 'usada el {date}',

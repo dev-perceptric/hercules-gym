@@ -14,31 +14,19 @@ interface EmptyStateProps {
 
 // Friendly placeholder shown when a page has no data yet. Keeps the Shadcn Card
 // look and offers an optional call-to-action.
-export function EmptyState({
-  icon: Icon,
-  title,
-  description,
-  action,
-  className,
-}: EmptyStateProps) {
+export function EmptyState({ icon: Icon, title, description, action, className }: EmptyStateProps) {
   return (
     <Card className={cn(className)}>
-      <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
-        {Icon && (
-          <div className="rounded-full bg-muted p-3 text-muted-foreground">
-            <Icon className="size-6" />
-          </div>
-        )}
+      <CardContent className="flex flex-col items-center gap-5 py-10 text-center">
+        {Icon && <Icon className="size-12 text-brand" aria-hidden />}
         <div className="flex flex-col gap-1">
-          <p className="text-base font-medium">{title}</p>
+          <p className="text-xl font-semibold">{title}</p>
           {description && (
-            <p className="mx-auto max-w-sm text-sm text-muted-foreground">
-              {description}
-            </p>
+            <p className="mx-auto max-w-sm text-sm text-muted-foreground">{description}</p>
           )}
         </div>
         {action && (
-          <Button asChild className="min-h-tap mt-1">
+          <Button asChild className="mt-1 min-h-tap">
             <Link href={action.href}>{action.label}</Link>
           </Button>
         )}

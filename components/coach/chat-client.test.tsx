@@ -30,7 +30,7 @@ function renderChat() {
 }
 
 function sendMessage(text: string) {
-  fireEvent.change(screen.getByPlaceholderText('Message your coach...'), {
+  fireEvent.change(screen.getByLabelText('Message your coach...'), {
     target: { value: text },
   });
   fireEvent.click(screen.getByRole('button', { name: 'Send' }));

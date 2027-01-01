@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { openFold } from './helpers';
 
 // Supersets slice 1 (issue #146): pair two exercises in the program builder
 // (A1/A2 labels), then run the workout - the session runner presents the pair
@@ -94,24 +95,25 @@ test('a lifter can pair two exercises as a superset and run the A1/A2 flow', asy
   // Runner: A1 first, with the superset badge.
   await page.goto(`/session/${session.id}`);
   await expect(page.getByText('Superset A1')).toBeVisible();
-  await expect(page.getByText(/Exercise 1\/2 · E2E Bench/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'E2E Bench' })).toBeVisible();
 
   // Log a working set on A1. For a same-superset transition, the runner shows
   // A2 immediately while the short rest is still counting down so the lifter
   // can move into position; skipping rest must not navigate a second time.
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('60x8@2');
   await page.getByRole('button', { name: /log the set/i }).click();
   await expect(page.getByTestId('rest-remaining')).toBeVisible();
   await expect(page.getByText('Superset A2')).toBeVisible();
-  await expect(page.getByText(/Exercise 2\/2 · E2E Row/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'E2E Row' })).toBeVisible();
   await page.getByRole('button', { name: /skip/i }).click();
   await expect(page.getByText('Superset A2')).toBeVisible();
-  await expect(page.getByText(/Exercise 2\/2 · E2E Row/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'E2E Row' })).toBeVisible();
 
   // Next from the last member cycles back into the group while sets remain.
   await page.getByRole('button', { name: /next/i }).click();
   await expect(page.getByText('Superset A1')).toBeVisible();
-  await expect(page.getByText(/Exercise 1\/2 · E2E Bench/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'E2E Bench' })).toBeVisible();
 });
 
 // Supersets slice 2 (issue #189): the rest between superset members is short
@@ -155,6 +157,7 @@ test('a superset gives a short rest between members and a full rest after the gr
   // the FULL per-exercise rest (here 90s, > 20) run before the group repeats.
 
   // A1 set 1 -> transition (A2 still owes sets).
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('60x8@2');
   await page.getByRole('button', { name: /log the set/i }).click();
   await expect(restValue).toBeVisible();
@@ -163,6 +166,7 @@ test('a superset gives a short rest between members and a full rest after the gr
   await expect(page.getByText('Superset A2')).toBeVisible();
 
   // A2 set 1 -> transition (A1 still owes its 2nd set).
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('50x10@2');
   await page.getByRole('button', { name: /log the set/i }).click();
   await expect(restValue).toBeVisible();
@@ -171,6 +175,7 @@ test('a superset gives a short rest between members and a full rest after the gr
   await expect(page.getByText('Superset A1')).toBeVisible();
 
   // A1 set 2 -> transition (A2 still owes its 2nd set).
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('60x8@2');
   await page.getByRole('button', { name: /log the set/i }).click();
   await expect(restValue).toBeVisible();
@@ -179,6 +184,7 @@ test('a superset gives a short rest between members and a full rest after the gr
   await expect(page.getByText('Superset A2')).toBeVisible();
 
   // A2 set 2 -> group complete: the FULL rest runs (> 20s) before the repeat.
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('50x10@2');
   await page.getByRole('button', { name: /log the set/i }).click();
   await expect(restValue).toBeVisible();
@@ -187,7 +193,7 @@ test('a superset gives a short rest between members and a full rest after the gr
   // Rest controls (issue #393): a paused rest holds its time, +15 s adds to
   // it while paused, and resuming brings the countdown back.
   await page.getByRole('button', { name: 'Pause' }).click();
-  await expect(page.getByText('Rest paused')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible();
   const pausedAt = Number(await restValue.textContent());
   // A still-running countdown would have moved on by the time +15 s lands,
   // so the exact sum proves the paused rest held its time.
@@ -234,6 +240,7 @@ test('rest control buttons work on A2 during superset transition (issue #542)', 
   await expect(page.getByRole('heading', { name: 'Controls Bench' })).toBeVisible();
 
   // Log set on A1 -> transition rest, auto-navigate to A2
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('100x8@2');
   await page.getByRole('button', { name: /log the set/i }).click();
 
@@ -245,7 +252,7 @@ test('rest control buttons work on A2 during superset transition (issue #542)', 
   // Test Skip button works on A2 (controls A1's timer)
   await page.getByRole('button', { name: /skip/i }).click();
   await expect(restTimer).not.toBeVisible();
-  await expect(page.getByLabel('Quick entry')).toBeVisible();
+  await expect(page.getByRole('button', { name: /log the set/i })).toBeVisible();
 });
 
 test('rest control buttons pause/adjust work on A2 during superset transition (issue #542)', async ({
@@ -289,6 +296,7 @@ test('rest control buttons pause/adjust work on A2 during superset transition (i
   await expect(page.getByText('Superset A1')).toBeVisible();
 
   // Log set on A1 -> transition rest, auto-navigate to A2
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('100x8@2');
   await page.getByRole('button', { name: /log the set/i }).click();
 
@@ -299,7 +307,7 @@ test('rest control buttons pause/adjust work on A2 during superset transition (i
 
   // Pause button works on A2 (controls A1's timer)
   await page.getByTestId('rest-timer').getByRole('button', { name: 'Pause' }).click();
-  await expect(page.getByText('Rest paused')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible();
   const pausedAt = Number(await restValue.textContent());
 
   // Adjust button works on A2
@@ -312,7 +320,7 @@ test('rest control buttons pause/adjust work on A2 during superset transition (i
 
   // Skip to end the rest
   await page.getByRole('button', { name: /skip/i }).click();
-  await expect(page.getByLabel('Quick entry')).toBeVisible();
+  await expect(page.getByRole('button', { name: /log the set/i })).toBeVisible();
 });
 
 test('timer badges persist on both superset exercises during navigation (issue #542)', async ({
@@ -369,6 +377,7 @@ test('timer badges persist on both superset exercises during navigation (issue #
   await page.goto(`/session/${session.id}`);
 
   // Log set on A1 -> transition rest, auto-navigate to A2
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('100x8@2');
   await page.getByRole('button', { name: /log the set/i }).click();
 
@@ -436,15 +445,18 @@ test('a superset rest is shared by both members and its controls work from eithe
   // The superset alternates after every set. Set 1 on A1 (the runner moves to
   // A2), skip the transition rest; set 1 on A2 (the runner moves back to A1),
   // skip again.
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('100x8@2');
   await page.getByRole('button', { name: /log the set/i }).click();
   await page.getByRole('button', { name: /skip/i }).click();
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('100x8@2');
   await page.getByRole('button', { name: /log the set/i }).click();
   await page.getByRole('button', { name: /skip/i }).click();
 
   // Back on A1: its second set starts A1's transition rest and the runner
   // shows A2, where that rest is displayed.
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('50x12@2');
   await page.getByRole('button', { name: /log the set/i }).click();
 
@@ -468,7 +480,7 @@ test('a superset rest is shared by both members and its controls work from eithe
 
   // Pause the timer
   await page.getByRole('button', { name: 'Pause' }).click();
-  await expect(page.getByText('Rest paused')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible();
 
   // Adjust the timer (+15s on the shared rest)
   await page.getByRole('button', { name: 'Add 15 seconds' }).click();
@@ -481,7 +493,7 @@ test('a superset rest is shared by both members and its controls work from eithe
 
   // Skip the rest
   await page.getByRole('button', { name: /skip/i }).click();
-  await expect(page.getByLabel('Quick entry')).toBeVisible();
+  await expect(page.getByRole('button', { name: /log the set/i })).toBeVisible();
 
   // Both timer badges should disappear
   await expect(a1Badge.getByTestId('exercise-strip-timer-badge')).not.toBeVisible();
@@ -546,6 +558,7 @@ test('allows switching between exercises during rest (issue #542)', async ({ pag
   await expect(page.getByText('Superset A1')).toBeVisible();
 
   // Log set on A1 -> transition rest, auto-navigate to A2
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('100x8@2');
   await page.getByRole('button', { name: /log the set/i }).click();
 
@@ -563,7 +576,7 @@ test('allows switching between exercises during rest (issue #542)', async ({ pag
   // Switch to third exercise - should show input (not resting)
   await page.getByRole('button', { name: /3\. Switch Squat/ }).click();
   await expect(page.getByRole('heading', { name: 'Switch Squat' })).toBeVisible();
-  await expect(page.getByLabel('Quick entry')).toBeVisible();
+  await expect(page.getByRole('button', { name: /log the set/i })).toBeVisible();
 
   // Switch back to A2 - rest timer should still be running with time remaining
   await page.getByRole('button', { name: /2\. Switch Row/ }).click();
@@ -581,6 +594,7 @@ test('allows switching between exercises during rest (issue #542)', async ({ pag
   // The rest survived the switching, so it can still be skipped; a set on A2
   // then sends the superset back to A1 with a new transition rest.
   await page.getByRole('button', { name: /skip/i }).click();
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('50x10@2');
   await page.getByRole('button', { name: /log the set/i }).click();
   await expect(page.getByRole('heading', { name: 'Switch Bench' })).toBeVisible();
@@ -620,11 +634,13 @@ test('superset partner resting blocks input and shares timer (issue #542 edge ca
   await page.goto(`/session/${session.id}`);
 
   // Log first set on A1
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('100x8@2');
   await page.getByRole('button', { name: /log the set/i }).click();
   await page.getByRole('button', { name: /skip/i }).click();
 
   // Log first set on A2 - A2 starts resting
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('50x12@2');
   await page.getByRole('button', { name: /log the set/i }).click();
 
@@ -636,5 +652,5 @@ test('superset partner resting blocks input and shares timer (issue #542 edge ca
   await page.getByRole('button', { name: /1\. Edge Bench/ }).click();
   await expect(page.getByRole('heading', { name: 'Edge Bench' })).toBeVisible();
   await expect(page.getByTestId('rest-timer')).toBeVisible();
-  await expect(page.getByLabel('Quick entry')).not.toBeVisible();
+  await expect(page.getByRole('button', { name: /log the set/i })).not.toBeVisible();
 });

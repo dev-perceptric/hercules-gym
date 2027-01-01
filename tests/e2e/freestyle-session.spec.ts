@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openSetsTable } from './helpers';
 
 // Freestyle session (issue #388): a lifter with no program starts an empty
 // session, picks an exercise from the catalog, logs a set, finishes, and finds
@@ -30,29 +31,32 @@ test('freestyle: start empty, add an exercise, log a set, finish, see it in hist
 
   // No active program: the start page still offers the empty session.
   await page.goto('/session/new');
-  await expect(page.getByText('Free session')).toBeVisible();
-  await page.getByRole('button', { name: 'Start empty session' }).click();
+  await expect(page.getByText('Free workout')).toBeVisible();
+  await page.getByRole('button', { name: 'Start: Free workout' }).click();
   // The start page is /session/new, so wait for a session id, not just /session/*.
   await page.waitForURL((url) => /^\/session\/(?!new$)[^/]+$/.test(url.pathname));
   const sessionId = new URL(page.url()).pathname.split('/').pop() as string;
 
   // Empty state: pick the first exercise from the catalog.
-  await expect(page.getByText('Add your first exercise')).toBeVisible();
+  await expect(page.getByLabel('Search exercises')).toBeVisible();
   await page.getByLabel('Search exercises').fill('Hotel');
   const added = page.waitForResponse(
-    (res) => res.url().endsWith(`/api/sessions/${sessionId}/exercises`) && res.request().method() === 'POST',
+    (res) =>
+      res.url().endsWith(`/api/sessions/${sessionId}/exercises`) &&
+      res.request().method() === 'POST',
   );
   await page.getByRole('button', { name: 'E2E Freestyle Hotel Press' }).click();
   expect((await added).status()).toBe(201);
 
   // The runner shows the exercise, and its menu says the change stays in
   // this session (checked before logging: the menu is disabled during rest).
-  await expect(page.getByText(/Exercise 1\/1 · E2E Freestyle Hotel Press/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'E2E Freestyle Hotel Press' })).toBeVisible();
   await page.getByRole('button', { name: 'Exercise actions' }).click();
   await expect(page.getByText(/only changes the current session/i)).toBeVisible();
   await page.keyboard.press('Escape');
 
   // Log one set with the suggested values.
+  await openSetsTable(page);
   await page.getByRole('button', { name: 'Confirm set 1' }).click();
   await expect
     .poll(async () => {
@@ -72,15 +76,15 @@ test('freestyle: start empty, add an exercise, log a set, finish, see it in hist
 
   // Finish from the summary.
   await page.getByRole('button', { name: 'Finish', exact: true }).click();
-  await expect(page.getByText('Session summary')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Summary' })).toBeVisible();
   await page.getByRole('button', { name: 'Finish the session' }).click();
   await page.waitForURL((url) => url.pathname === '/');
 
   // It is in the history, with its set, and no program was created.
   await page.goto('/history');
-  await expect(page.getByText('Free session').first()).toBeVisible();
+  await expect(page.getByText('Free workout').first()).toBeVisible();
   await page.goto(`/history/${sessionId}`);
-  await expect(page.getByRole('heading', { name: 'Free session' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Free workout' })).toBeVisible();
   await expect(page.getByText('E2E Freestyle Hotel Press').first()).toBeVisible();
   const programsAfter = await (await page.request.get('/api/programs')).json();
   expect(programsAfter).toEqual(programsBefore);

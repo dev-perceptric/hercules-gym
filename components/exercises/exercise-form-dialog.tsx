@@ -34,6 +34,7 @@ import {
   muscleGroupValues,
   type ExerciseInput,
 } from '@/lib/schemas/exercise';
+import { DeleteExerciseButton } from '@/components/exercises/delete-exercise-button';
 import {
   equipmentTypeMessageKeys,
   exerciseCategoryMessageKeys,
@@ -215,14 +216,13 @@ export function ExerciseFormDialog({ open, onOpenChange, mode, exercise }: Props
           </div>
 
           <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onOpenChange(false)}
-              disabled={form.formState.isSubmitting}
-            >
-              {common('actions.cancel')}
-            </Button>
+            {mode === 'edit' && exercise && (
+              <DeleteExerciseButton
+                exerciseId={exercise.id}
+                exerciseName={exercise.name}
+                onDeleted={() => onOpenChange(false)}
+              />
+            )}
             <Button type="submit" disabled={form.formState.isSubmitting}>
               {form.formState.isSubmitting
                 ? common('actions.saving')

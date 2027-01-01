@@ -28,18 +28,12 @@ const recommendation: ReturnRecommendation = {
 };
 
 describe('ReturnToTrainingNotice', () => {
-  it('explains a preserved prior gap instead of pretending the latest session was the long break', () => {
+  it('states the reduced targets and the starting load', () => {
     render(
       <ReturnToTrainingNotice recommendation={recommendation} unit="KG" usesBodyweight={false} />,
     );
 
-    expect(
-      screen.getByText(
-        'The latest session was recent, but it followed a 87-day gap, so return calibration remains active.',
-      ),
-    ).toBeInTheDocument();
     expect(screen.getByText('Sets today: 2. Target RIR: 3.')).toBeInTheDocument();
-    expect(screen.getByText(/^Record an honest RIR after the first set\./)).toBeInTheDocument();
     expect(screen.getByText('Conservative starting load: 60 kg.')).toBeInTheDocument();
   });
 });
@@ -52,7 +46,5 @@ describe('ReturnToTrainingNotice effort scale (issue #390)', () => {
       </EffortScaleProvider>,
     );
     expect(screen.getByText('Sets today: 2. Target RPE: 7.')).toBeInTheDocument();
-    expect(screen.getByText(/^Record an honest RPE after the first set\./)).toBeInTheDocument();
-    expect(screen.queryByText(/honest RIR/)).not.toBeInTheDocument();
   });
 });

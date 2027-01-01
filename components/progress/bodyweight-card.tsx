@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Scale, Trash2 } from 'lucide-react';
+import { History as HistoryIcon, Scale, Target, Trash2 } from 'lucide-react';
 import {
   CartesianGrid,
   Line,
@@ -17,11 +17,11 @@ import {
 } from 'recharts';
 import type { WeightUnit } from '@/lib/prisma-client';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { bodyweightGoalStatus, chartDomainWithGoal } from '@/lib/bodyweight-goal';
 import { cn } from '@/lib/utils';
+import { Fold, Rows, SectionTitle } from '@/components/shared/headings';
 import {
   formatWeight,
   fromDisplayWeight,
@@ -71,6 +71,7 @@ const TONE_CLASS = {
 
 export function BodyweightCard({ entries, unit, goalKg = null, listLimit = 5 }: Props) {
   const t = useTranslations('progress.bodyweight');
+  const headings = useTranslations('headings');
   const common = useTranslations('common');
   const locale = useLocale();
   const format = useFormatter();
@@ -81,20 +82,17 @@ export function BodyweightCard({ entries, unit, goalKg = null, listLimit = 5 }: 
 
   const unitSuffix = unitLabel(unit);
   const shortDate = useCallback(
-    (iso: string) =>
-      format.dateTime(new Date(iso), { day: '2-digit', month: '2-digit' }),
+    (iso: string) => format.dateTime(new Date(iso), { day: '2-digit', month: '2-digit' }),
     [format],
   );
 
   // Chart data, oldest to newest, in the display unit.
   const chartData = useMemo(
     () =>
-      [...entries]
-        .reverse()
-        .map((e) => ({
-          label: shortDate(e.measuredAt),
-          weight: roundWeight(toDisplayWeight(e.weightKg, unit), 1),
-        })),
+      [...entries].reverse().map((e) => ({
+        label: shortDate(e.measuredAt),
+        weight: roundWeight(toDisplayWeight(e.weightKg, unit), 1),
+      })),
     [entries, unit, shortDate],
   );
 
@@ -185,199 +183,185 @@ export function BodyweightCard({ entries, unit, goalKg = null, listLimit = 5 }: 
   }
 
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-base font-semibold">
-            <Scale className="size-4" />
-            {t('title')}
-          </h2>
+    <section className="flex flex-col gap-6">
+      <SectionTitle icon={Scale}>{headings('weight')}</SectionTitle>
+      {(latest || goalKg != null) && (
+        <div>
           {latest && (
-            <span className="text-sm text-muted-foreground">
-              {t('current', { weight: formatWeight(latest.weightKg, unit, { locale }) })}
-            </span>
+            <p className="text-4xl font-bold tabular-nums">
+              {formatWeight(latest.weightKg, unit, { locale })}
+            </p>
           )}
-        </div>
-        {goalKg != null && (
-          <p className="flex flex-wrap items-center gap-x-2 text-sm">
-            <span className="text-muted-foreground">
-              {t('goal', { weight: formatWeight(goalKg, unit, { locale }) })}
-            </span>
-            {goalStatus && (
-              <span
-                data-testid="bodyweight-goal-delta"
-                data-tone={goalStatus.tone}
-                className={cn('font-medium', TONE_CLASS[goalStatus.tone])}
-              >
-                {goalStatus.reached
-                  ? t('goalReached')
-                  : t(goalStatus.direction === 'lose' ? 'goalToLose' : 'goalToGain', {
-                      weight: formatWeight(goalStatus.remainingKg, unit, { locale }),
-                    })}
-                {/* The colour is not the only signal of the trend (WCAG 1.4.1). The
+          {goalKg != null && (
+            <p className="flex flex-wrap items-center gap-x-2">
+              <span className="text-muted-foreground">
+                {t('goal', { weight: formatWeight(goalKg, unit, { locale }) })}
+              </span>
+              {goalStatus && (
+                <span
+                  data-testid="bodyweight-goal-delta"
+                  data-tone={goalStatus.tone}
+                  className={cn('font-medium', TONE_CLASS[goalStatus.tone])}
+                >
+                  {goalStatus.reached
+                    ? t('goalReached')
+                    : t(goalStatus.direction === 'lose' ? 'goalToLose' : 'goalToGain', {
+                        weight: formatWeight(goalStatus.remainingKg, unit, { locale }),
+                      })}
+                  {/* The colour is not the only signal of the trend (WCAG 1.4.1). The
                     words say it, not an arrow: when the weight crosses the goal, its
                     movement and the trend toward the goal point opposite ways. */}
-                {!goalStatus.reached && goalStatus.tone !== 'neutral' && (
-                  <span className="ml-1 font-normal">
-                    {goalStatus.tone === 'good' ? t('goalTowards') : t('goalAway')}
-                  </span>
-                )}
-              </span>
-            )}
-          </p>
-        )}
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        {/* Quick add, in the display unit */}
-        <form
-          className="flex items-end gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void addEntry();
-          }}
-        >
-          <div className="flex-1 space-y-1">
-            <Label htmlFor="bodyweight-input">{t('label', { unit: unitSuffix })}</Label>
-            <Input
-              id="bodyweight-input"
-              type="number"
-              inputMode="decimal"
-              step="0.1"
-              min="0"
-              placeholder={
-                latest
-                  ? String(roundWeight(toDisplayWeight(latest.weightKg, unit), 1))
-                  : undefined
-              }
-              value={weightField}
-              onChange={(e) => setWeightField(e.target.value)}
-            />
-          </div>
-          <Button type="submit" disabled={busy}>
-            {busy ? common('actions.saving') : t('log')}
-          </Button>
-        </form>
+                  {!goalStatus.reached && goalStatus.tone !== 'neutral' && (
+                    <span className="ml-1 font-normal">
+                      {goalStatus.tone === 'good' ? t('goalTowards') : t('goalAway')}
+                    </span>
+                  )}
+                </span>
+              )}
+            </p>
+          )}
+        </div>
+      )}
+      {/* Quick add, in the display unit */}
+      <form
+        className="flex items-end gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void addEntry();
+        }}
+      >
+        <div className="flex-1 space-y-2">
+          <Label htmlFor="bodyweight-input">{t('label', { unit: unitSuffix })}</Label>
+          <Input
+            id="bodyweight-input"
+            type="number"
+            inputMode="decimal"
+            step="0.1"
+            min="0"
+            placeholder={
+              latest ? String(roundWeight(toDisplayWeight(latest.weightKg, unit), 1)) : undefined
+            }
+            value={weightField}
+            onChange={(e) => setWeightField(e.target.value)}
+          />
+        </div>
+        <Button type="submit" disabled={busy}>
+          {busy ? common('actions.saving') : common('actions.save')}
+        </Button>
+      </form>
 
-        {/* Trend over the window */}
-        {chartData.length < 2 ? (
-          <p className="text-sm text-muted-foreground">
-            {chartData.length === 0
-              ? t('empty')
-              : t('second')}
-          </p>
-        ) : (
-          <div className="h-48 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={chartData} margin={{ top: 5, right: 10, bottom: 0, left: -10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="label" tick={{ fontSize: 11 }} />
-                <YAxis
-                  tick={{ fontSize: 11 }}
-                  domain={yDomain ?? ['auto', 'auto']}
-                  tickFormatter={(v: number) => String(v)}
-                />
-                <Tooltip
-                  contentStyle={{
-                    background: 'hsl(var(--popover))',
-                    border: '1px solid hsl(var(--border))',
-                    borderRadius: 6,
-                    fontSize: 12,
+      {/* Trend over the window */}
+      {chartData.length > 1 && (
+        <div className="h-48 w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={chartData} margin={{ top: 5, right: 10, bottom: 0, left: -10 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+              <XAxis dataKey="label" tick={{ fontSize: 11 }} />
+              <YAxis
+                tick={{ fontSize: 11 }}
+                domain={yDomain ?? ['auto', 'auto']}
+                tickFormatter={(v: number) => String(v)}
+              />
+              <Tooltip
+                contentStyle={{
+                  background: 'hsl(var(--popover))',
+                  border: '1px solid hsl(var(--border))',
+                  borderRadius: 6,
+                  fontSize: 12,
+                }}
+              />
+              {goalDisplay != null && (
+                <ReferenceLine
+                  y={goalDisplay}
+                  stroke="hsl(var(--muted-foreground))"
+                  strokeDasharray="6 4"
+                  label={{
+                    value: t('goalLine'),
+                    position: 'insideTopRight',
+                    fontSize: 11,
+                    fill: 'hsl(var(--muted-foreground))',
                   }}
                 />
-                {goalDisplay != null && (
-                  <ReferenceLine
-                    y={goalDisplay}
-                    stroke="hsl(var(--muted-foreground))"
-                    strokeDasharray="6 4"
-                    label={{
-                      value: t('goalLine'),
-                      position: 'insideTopRight',
-                      fontSize: 11,
-                      fill: 'hsl(var(--muted-foreground))',
-                    }}
-                  />
-                )}
-                <Line
-                  type="monotone"
-                  dataKey="weight"
-                  name={`Bodyweight (${unitSuffix})`}
-                  stroke="hsl(var(--brand))"
-                  strokeWidth={2}
-                  dot={{ r: 3 }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        )}
+              )}
+              <Line
+                type="monotone"
+                dataKey="weight"
+                name={`Bodyweight (${unitSuffix})`}
+                stroke="hsl(var(--brand))"
+                strokeWidth={2}
+                dot={{ r: 3 }}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+      )}
 
-        {/* Goal (issue #398), in the display unit */}
-        <form
-          className="flex flex-wrap items-end gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            submitGoal();
-          }}
-        >
-          <div className="min-w-0 flex-1 space-y-1">
-            <Label htmlFor="bodyweight-goal-input">{t('goalLabel', { unit: unitSuffix })}</Label>
-            <Input
-              id="bodyweight-goal-input"
-              type="number"
-              inputMode="decimal"
-              step="0.1"
-              min={goalBounds.min}
-              max={goalBounds.max}
-              placeholder={goalDisplay != null ? String(goalDisplay) : undefined}
-              value={goalField}
-              onChange={(e) => setGoalField(e.target.value)}
-            />
-          </div>
-          <Button type="submit" variant="outline" disabled={busy}>
-            {t('goalSet')}
-          </Button>
-          {goalKg != null && (
-            <Button
-              type="button"
-              variant="ghost"
-              disabled={busy}
-              onClick={() => void saveGoal(null)}
-            >
-              {t('goalRemove')}
+      <Rows>
+        <Fold icon={Target} title={headings('goal')}>
+          {/* Goal (issue #398), in the display unit */}
+          <form
+            className="flex flex-wrap items-end gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              submitGoal();
+            }}
+          >
+            <div className="min-w-0 flex-1 space-y-2">
+              <Label htmlFor="bodyweight-goal-input">{t('goalLabel', { unit: unitSuffix })}</Label>
+              <Input
+                id="bodyweight-goal-input"
+                type="number"
+                inputMode="decimal"
+                step="0.1"
+                min={goalBounds.min}
+                max={goalBounds.max}
+                placeholder={goalDisplay != null ? String(goalDisplay) : undefined}
+                value={goalField}
+                onChange={(e) => setGoalField(e.target.value)}
+              />
+            </div>
+            <Button type="submit" variant="outline" disabled={busy}>
+              {common('actions.save')}
             </Button>
-          )}
-        </form>
-
-        {/* Recent entries, deletable */}
-        {entries.length > 0 && (
-          <ul className="flex flex-col gap-1">
-            {entries.slice(0, listLimit).map((e) => (
-              <li
-                key={e.id}
-                className="flex items-center justify-between gap-3 text-sm"
+            {goalKg != null && (
+              <Button
+                type="button"
+                variant="ghost"
+                disabled={busy}
+                onClick={() => void saveGoal(null)}
               >
-                <span>
-                  <span className="font-medium">
-                    {formatWeight(e.weightKg, unit, { locale })}
-                  </span>{' '}
-                  <span className="text-muted-foreground">
-                    {t('onDate', { date: shortDate(e.measuredAt) })}
+                {common('actions.remove')}
+              </Button>
+            )}
+          </form>
+        </Fold>
+        {entries.length > 0 && (
+          <Fold icon={HistoryIcon} title={headings('history')}>
+            <ul className="flex flex-col gap-1">
+              {entries.slice(0, listLimit).map((e) => (
+                <li key={e.id} className="flex items-center justify-between gap-3">
+                  <span>
+                    <span className="font-medium">
+                      {formatWeight(e.weightKg, unit, { locale })}
+                    </span>{' '}
+                    <span className="text-muted-foreground">{shortDate(e.measuredAt)}</span>
                   </span>
-                </span>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  aria-label={`Delete entry of ${shortDate(e.measuredAt)}`}
-                  onClick={() => void deleteEntry(e.id)}
-                  disabled={busy}
-                >
-                  <Trash2 className="size-4" />
-                </Button>
-              </li>
-            ))}
-          </ul>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Delete entry of ${shortDate(e.measuredAt)}`}
+                    onClick={() => void deleteEntry(e.id)}
+                    disabled={busy}
+                  >
+                    <Trash2 className="size-4" />
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </Fold>
         )}
-      </CardContent>
-    </Card>
+      </Rows>
+    </section>
   );
 }

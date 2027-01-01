@@ -4,20 +4,12 @@ import type { MessageShape } from '@/i18n/message-types';
 export const progress = {
   title: 'İlerleme',
   emptyTitle: 'Henüz gösterilecek ilerleme yok',
-  emptyDescription:
-    'Birkaç seans kaydet; son {weeks} haftanın grafikleri ve rekorların burada görünür.',
-  firstSession: 'İlk seansını kaydet',
   dashboard: {
-    maxLoad: 'Maks. ağırlık ve tahmini 1RM',
     chooseExercise: 'Bir egzersiz seç',
     maxLoadSeries: 'Maks. ağırlık ({unit})',
     oneRmSeries: 'Tahmini 1RM ({unit})',
-    trainingLoads: 'Antrenman ağırlıkları',
     load: 'Ağırlık',
-    weeklyVolume: 'Kas grubuna göre haftalık hacim',
     stalled: 'Yerinde sayan hareketler',
-    landmarks: 'Hacim eşikleri',
-    recap: 'Son 12 haftanın özeti',
     exercise: 'Egzersiz',
     sessions: 'Seanslar',
     loadRange: 'Ağırlık başlangıç → bitiş',
@@ -25,23 +17,11 @@ export const progress = {
     inRange: 'Aralıkta',
     aboveMrv: 'MRV üstünde',
     noProgress: 'Son {count} seansta tahmini 1RM ilerlemesi yok.',
-    noProgressAdvice:
-      'Son {count} seansta tahmini 1RM ilerlemesi yok. Deload, tekrar aralığı değişikliği ya da hareket değişikliği düşün.',
-    noExerciseData: 'Bu egzersiz için veri yok.',
     show: 'Göster',
     hide: 'Gizle',
-    loadingDescription:
-      'En iyi tahmini 1RM değerinin ({value}) yüzdeleri, takılabilecek bir ağırlığa yuvarlanmış. Planlama yardımıdır, reçete değil.',
     oneRmPercent: 'e1RM yüzdesi',
-    weeklyVolumeDescription: 'Hacim = ağırlık × tekrar toplamı (yalnızca çalışma setleri).',
-    noWeeklyData: 'Haftalık veri yok.',
     weekLabel: 'H{week}',
-    landmarksDescription:
-      'Her kas grubu için {week} haftasındaki çalışma setleri, referans aralığına (MEV-MRV) göre. Varsayılan haftada {mev}-{mrv} set; kendi aralığını belirlemek için bir grubu düzenle. Genel bir hipertrofi kuralıdır, reçete değil.',
-    custom: 'özel',
     default: 'varsayılan',
-    frequency: 'haftada {count} kez',
-    noRecapData: 'Yeterli verisi olan egzersiz yok.',
     stalledBadge: 'Yerinde sayıyor',
     deltaLoad: 'Δ ağırlık',
   },
@@ -49,13 +29,8 @@ export const progress = {
     title: 'Vücut ağırlığı',
     current: 'Şu an: {weight}',
     label: 'Vücut ağırlığı ({unit})',
-    log: 'Kaydet',
     empty: 'Henüz vücut ağırlığı kaydı yok. Eğilimi başlatmak için ilk ölçümü kaydet.',
-    second: 'Eğilimi görmek için ikinci bir ölçüm kaydet.',
-    onDate: '· {date}',
     goalLabel: 'Hedef ({unit})',
-    goalSet: 'Hedef belirle',
-    goalRemove: 'Hedefi kaldır',
     goalLine: 'Hedef',
     goal: 'Hedef: {weight}',
     goalToLose: 'verilecek: {weight}',
@@ -72,10 +47,7 @@ export const progress = {
     title: 'Vücut ölçüleri',
     site: 'Ölçüm noktası',
     value: 'Değer ({unit})',
-    log: 'Kaydet',
     empty: 'Henüz ölçüm yok: {site}. Eğilimi başlatmak için bir tane kaydet.',
-    second: 'Eğilimi görmek için ikinci bir ölçüm kaydet: {site}.',
-    onDate: '· {date}',
     invalid: 'Pozitif bir ölçüm gir.',
     logged: 'Ölçüm kaydedildi.',
     logError: 'Ölçüm kaydedilemedi.',
@@ -107,22 +79,12 @@ export const progress = {
       'Bu hafta: {minutes} dk{distance, select, none {} other { · {distance} {unit}}}{current, select, none {} other { · {sessions, plural, one {# seans} other {# seans}}}} · {weeks} haftalık toplam: {totalMinutes} dk{totalDistance, select, none {} other {, {totalDistance} {unit}}}.',
   },
   deload: {
-    activeTitle: 'Deload haftası devam ediyor',
-    activeDescription:
-      '{date} tarihine kadar önerilen ağırlıklar yaklaşık %10 daha hafif. Sonrasında normal ilerleme kendiliğinden devam eder.',
     end: "Deload'u şimdi bitir",
-    dueTitle: 'Bir deload haftası zamanı gelmiş gibi görünüyor',
-    dueDescription:
-      'Deload, önerilen ağırlıkları 7 gün boyunca yaklaşık %10 düşürür, sonra normal ilerleme devam eder. Erken bitirebilirsin.',
     start: 'Deload haftası başlat',
     started: 'Deload haftası başladı. Önerilen ağırlıklar 7 gün boyunca düşük.',
     ended: 'Deload bitti. Öneriler normal ilerlemeye döndü.',
     startError: 'Deload haftası başlatılamadı.',
     endError: 'Deload bitirilemedi.',
-    stalledReason:
-      '{count, plural, one {# hareket yerinde sayıyor: {names}.} other {# hareket yerinde sayıyor: {names}.}}',
-    readinessReason:
-      'Son {checkins, plural, one {# check-in} other {# check-in}} boyunca hazırlık ortalaman {average}/5.',
   },
   records: {
     title: 'Rekorlar',
@@ -135,7 +97,7 @@ export const progress = {
     title: 'Antrenman düzeni',
     description:
       'Son {weeks} haftada haftalık antrenman günleri{target, select, none {.} other { (hedef haftada {target}).}}',
-    streak: 'güncel seri ({weeks, plural, one {# hafta} other {# hafta}})',
+    streak: '{weeks, plural, other {hafta}}',
     aria: 'Haftalık antrenman günleri',
     weekTitle: '{week}: {days, plural, one {# antrenman günü} other {# antrenman günü}}',
   },
@@ -199,10 +161,8 @@ export const progress = {
 
   photos: {
     title: 'İlerleme fotoğrafları',
-    photo: 'Fotoğraf',
     date: 'Tarih',
     note: 'Not (isteğe bağlı)',
-    notePlaceholder: 'ör. yağ kaybı döneminin sonu',
     chooseFirst: 'Önce bir fotoğraf seç.',
     uploadError: 'Fotoğraf yüklenemedi.',
     added: 'Fotoğraf eklendi.',

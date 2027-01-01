@@ -187,7 +187,6 @@ describe('i18n configuration', () => {
     expect(t('common.counts.sets', { count: 12 })).toBe('12 подходов');
     expect(t('navigation.settings')).toBe('Настройки');
     expect(t('progress.measurements.sites.armLeft')).toBe('Плечо (левое)');
-    expect(t('progress.dashboard.frequency', { count: 3 })).toBe('3 раза/нед.');
   });
 
   it('uses Polish plural categories', () => {
@@ -217,7 +216,6 @@ describe('i18n configuration', () => {
     expect(t('common.counts.sets', { count: 3 })).toBe('3 séries');
     expect(t('navigation.settings')).toBe('Réglages');
     expect(t('progress.measurements.sites.armLeft')).toBe('Bras (gauche)');
-    expect(t('progress.dashboard.frequency', { count: 3 })).toBe('3x/semaine');
   });
 });
 
@@ -264,7 +262,6 @@ describe('Simplified Chinese message integration', () => {
     expect(t('common.counts.sets', { count: 0 })).toBe('暂无组数');
     expect(t('common.counts.sets', { count: 1 })).toBe('1 组');
     expect(t('common.counts.sets', { count: 5 })).toBe('5 组');
-    expect(t('exercises.savedCount', { count: 0 })).toBe('尚未保存动作。');
     expect(t('programs.count', { count: 0 })).toBe('暂无训练计划');
     expect(t('session.exerciseCard.lastDone', { days: 0 })).toBe('今天完成过');
     expect(t('session.exerciseCard.lastDone', { days: 1 })).toBe('昨天完成过');
@@ -291,7 +288,7 @@ describe('new static UI messages in every locale', () => {
 
   it.each(locales)('preserves parameters and renders every new branch in %s', async (locale) => {
     const translations = Object.fromEntries(messageEntries(await loadMessages(locale)));
-    expect(entries).toHaveLength(72);
+    expect(entries).toHaveLength(70);
     for (const [key, english] of entries) {
       const message = translations[key];
       if (message === undefined) throw new Error(`Missing ${locale} message: ${key}`);

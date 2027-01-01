@@ -19,13 +19,12 @@ test('a phone user snaps a meal, corrects it and sees it in the day', async ({ p
   await page.goto('/');
   const bar = page.getByRole('navigation');
   await bar.getByRole('link', { name: 'Food' }).click();
-  await expect(page.getByTestId('food-tip')).toContainText('Add your body weight');
+  await expect(page.getByTestId('food-weight')).toBeVisible();
 
   const weight = await page.request.post('/api/bodyweight', { data: { weightKg: 80 } });
   expect(weight.ok()).toBeTruthy();
   await page.reload();
-  await expect(page.getByTestId('food-tip')).toContainText('Snap your first meal');
-  await expect(page.getByText('of about 2,420')).toBeVisible();
+  await expect(page.getByTestId('food-target')).toContainText('2,420');
 
   const camera = page.locator('input[capture="environment"]');
   await camera.setInputFiles({
@@ -42,14 +41,14 @@ test('a phone user snaps a meal, corrects it and sees it in the day', async ({ p
   await dialog.getByLabel('kcal').first().fill('300');
   await dialog.getByRole('button', { name: 'Remove Avocado' }).click();
   await expect(dialog.getByText('Total: 505 kcal')).toBeVisible();
-  await dialog.getByRole('button', { name: 'Save meal' }).click();
+  await dialog.getByRole('button', { name: 'Save' }).click();
   await expect(dialog).toBeHidden();
   await expect(page.getByTestId('food-calories')).toHaveText('505');
-  await expect(page.getByTestId('food-tip')).toContainText('95 g of protein');
+  await expect(page.getByTestId('food-gap')).toContainText('95 g');
 
   await page.getByRole('button', { name: /^Edit Chicken/ }).click();
-  await dialog.getByLabel('Meal name').fill('Post-gym bowl');
-  await dialog.getByRole('button', { name: 'Save meal' }).click();
+  await dialog.getByLabel('Name', { exact: true }).fill('Post-gym bowl');
+  await dialog.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByRole('button', { name: 'Edit Post-gym bowl' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Previous day' }).click();
@@ -59,14 +58,13 @@ test('a phone user snaps a meal, corrects it and sees it in the day', async ({ p
 
   page.once('dialog', (d) => void d.accept());
   await page.getByRole('button', { name: 'Delete Post-gym bowl' }).click();
-  await expect(page.getByText('Nothing logged yet.')).toBeVisible();
+  await expect(page.getByTestId('food-calories')).toHaveText('0');
 
-  // Nothing wider than the phone, and the rest of the app behind "More".
+  // Nothing wider than the phone, and settings one tap away.
   for (const path of ['/food', '/programs', '/']) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   }
-  await bar.getByRole('button', { name: 'More' }).click();
-  await page.getByRole('menuitem', { name: 'Settings' }).click();
+  await page.getByRole('link', { name: 'Settings' }).click();
   await expect(page).toHaveURL(/\/settings/);
 });

@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Dumbbell, Loader2, MessageSquarePlus, Send } from 'lucide-react';
+import { Dumbbell, Loader2, Plus, Send, Sparkles } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { aiErrorMessage, type AiErrorFields } from '@/lib/ai-error-message';
+import { KeyMissing } from '@/components/coach/key-missing';
 import { parseStreamError } from '@/lib/llm/error-codes';
 
 export interface ChatMessage {
@@ -181,38 +182,20 @@ export function ChatClient({
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      {!hasApiKey && (
-        <div className="rounded-md border border-amber-500/40 bg-amber-500/5 p-3 text-sm">
-          <p className="font-medium text-amber-900 dark:text-amber-100">
-            {providerLabel} key missing
-          </p>
-          <p className="text-xs text-muted-foreground">
-            {t('apiKey', { variable: apiKeyEnvVar })}
-          </p>
-        </div>
-      )}
+    <div className="flex flex-1 flex-col gap-8">
+      {!hasApiKey && <KeyMissing provider={providerLabel} variable={apiKeyEnvVar} />}
 
       {sessionId && (
-        <div className="flex items-center gap-2 rounded-md border border-brand/30 bg-primary/5 p-3 text-sm">
-          <Dumbbell className="size-4 shrink-0 text-brand" />
-          <p className="text-xs text-muted-foreground">
-            <span className="font-medium text-foreground">{t('liveSession')}</span>{' '}
-            {t('liveSessionDescription')}
-          </p>
-        </div>
+        <p className="flex items-center gap-3 font-medium">
+          <Dumbbell className="size-5 shrink-0 text-brand" aria-hidden />
+          {t('liveSession')}
+        </p>
       )}
 
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={newConversation}
-          className="shrink-0"
-        >
-          <MessageSquarePlus className="size-4" />
-          <span className="ml-1.5">{t('new')}</span>
+        <Button type="button" variant="secondary" onClick={newConversation} className="shrink-0">
+          <Plus aria-hidden />
+          {t('new')}
         </Button>
         {conversations.map((c) => (
           <button
@@ -220,7 +203,7 @@ export function ChatClient({
             type="button"
             onClick={() => openConversation(c.id)}
             className={cn(
-              'shrink-0 rounded-full border px-3 py-1.5 text-xs transition-colors',
+              'max-w-48 shrink-0 truncate rounded-full border px-4 py-2.5 text-sm transition-colors',
               c.id === activeId
                 ? 'border-brand/40 bg-primary/10 text-foreground'
                 : 'border-border text-muted-foreground hover:bg-accent/40',
@@ -231,27 +214,15 @@ export function ChatClient({
         ))}
       </div>
 
-      {/* The chat has no write path. Say so in the UI as well as in the
-          system prompt, so a trainee who asks for a program change does not
-          leave believing it was applied. */}
-      <p className="text-xs text-muted-foreground">{t('advisory')}</p>
-
-      <div
-        ref={threadRef}
-        className="flex min-h-[40vh] flex-col gap-3 overflow-y-auto rounded-lg border p-3"
-      >
+      <div ref={threadRef} className="flex min-h-[28vh] flex-col gap-4 overflow-y-auto">
         {messages.length === 0 ? (
-          <p className="m-auto max-w-sm text-center text-sm text-muted-foreground">
-            {sessionId
-              ? t('emptySession')
-              : t('empty')}
-          </p>
+          <Sparkles className="m-auto size-16 text-brand" aria-hidden />
         ) : (
           messages.map((m, i) => (
             <div
               key={i}
               className={cn(
-                'max-w-[85%] rounded-lg px-3 py-2 text-sm',
+                'max-w-[85%] rounded-2xl px-4 py-3',
                 m.role === 'user'
                   ? 'self-end bg-primary text-primary-foreground'
                   : 'self-start bg-muted',
@@ -261,7 +232,7 @@ export function ChatClient({
                 m.content === '' && streaming ? (
                   <Loader2 className="size-4 animate-spin" />
                 ) : (
-                  <article className="prose prose-sm dark:prose-invert max-w-none">
+                  <article className="prose max-w-none dark:prose-invert">
                     <ReactMarkdown>{m.content}</ReactMarkdown>
                   </article>
                 )
@@ -273,13 +244,12 @@ export function ChatClient({
         )}
       </div>
 
-      <div className="flex items-end gap-2">
+      <div className="flex items-end gap-3">
         <Textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={onKeyDown}
           rows={2}
-          placeholder={t('placeholder')}
           aria-label={t('placeholder')}
           disabled={!hasApiKey || streaming}
           className="resize-none"
@@ -288,14 +258,11 @@ export function ChatClient({
           type="button"
           onClick={send}
           disabled={!hasApiKey || streaming || input.trim() === ''}
-          className="min-h-tap"
+          size="icon"
+          className="size-14 shrink-0 rounded-full"
           aria-label={t('send')}
         >
-          {streaming ? (
-            <Loader2 className="size-4 animate-spin" />
-          ) : (
-            <Send className="size-4" />
-          )}
+          {streaming ? <Loader2 className="size-4 animate-spin" /> : <Send aria-hidden />}
         </Button>
       </div>
     </div>

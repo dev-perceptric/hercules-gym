@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import userEvent from '@testing-library/user-event';
 import { toast } from 'sonner';
 import { fromDisplayWeight } from '@/lib/units';
@@ -24,6 +25,12 @@ const entries = [
   { id: 'b1', weightKg: 80, measuredAt: '2026-06-01T08:00:00Z' },
 ];
 
+// Weight and goal are two forms with the same button, so name the field.
+function saveButton(field: RegExp) {
+  const form = screen.getByLabelText(field).closest('form') as HTMLFormElement;
+  return within(form).getByRole('button', { name: 'Save' });
+}
+
 describe('BodyweightCard', () => {
   let fetchMock: ReturnType<typeof vi.fn>;
   beforeEach(() => {
@@ -37,12 +44,13 @@ describe('BodyweightCard', () => {
 
   it('shows the current bodyweight from the newest entry', () => {
     render(<BodyweightCard entries={entries} unit="KG" />);
-    expect(screen.getByText(/current: 81.2 kg/i)).toBeInTheDocument();
+    expect(screen.getAllByText('81.2 kg')[0]).toBeInTheDocument();
   });
 
-  it('shows an empty state when nothing is logged yet', () => {
+  it('shows only the input when nothing is logged yet', () => {
     render(<BodyweightCard entries={[]} unit="KG" />);
-    expect(screen.getByText(/no bodyweight logged yet/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/bodyweight \(kg\)/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /delete entry/i })).not.toBeInTheDocument();
   });
 
   it('posts the quick-add weight in kg, converting from the display unit (lb)', async () => {
@@ -50,7 +58,7 @@ describe('BodyweightCard', () => {
     render(<BodyweightCard entries={[]} unit="LB" />);
 
     await user.type(screen.getByLabelText(/bodyweight \(lb\)/i), '180');
-    await user.click(screen.getByRole('button', { name: 'Log' }));
+    await user.click(saveButton(/bodyweight \(/i));
 
     const [url, init] = lastFetchCall(fetchMock);
     expect(url).toBe('/api/bodyweight');
@@ -64,7 +72,7 @@ describe('BodyweightCard', () => {
     const user = userEvent.setup();
     render(<BodyweightCard entries={[]} unit="KG" />);
 
-    await user.click(screen.getByRole('button', { name: 'Log' }));
+    await user.click(saveButton(/bodyweight \(/i));
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -72,9 +80,7 @@ describe('BodyweightCard', () => {
     const user = userEvent.setup();
     render(<BodyweightCard entries={entries} unit="KG" />);
 
-    await user.click(
-      screen.getAllByRole('button', { name: /delete entry/i })[0] as HTMLElement,
-    );
+    await user.click(screen.getAllByRole('button', { name: /delete entry/i })[0] as HTMLElement);
 
     const [url, init] = lastFetchCall(fetchMock);
     expect(url).toBe('/api/bodyweight/b2');
@@ -119,9 +125,7 @@ describe('BodyweightCard', () => {
     });
 
     it('displays a goal saved in pounds as the same number of pounds', () => {
-      render(
-        <BodyweightCard entries={entries} unit="LB" goalKg={fromDisplayWeight(165, 'LB')} />,
-      );
+      render(<BodyweightCard entries={entries} unit="LB" goalKg={fromDisplayWeight(165, 'LB')} />);
       expect(screen.getByText(/goal: 165 lb/i)).toBeInTheDocument();
       expect(screen.getByLabelText(/goal \(lb\)/i)).toHaveAttribute('placeholder', '165');
     });
@@ -136,7 +140,7 @@ describe('BodyweightCard', () => {
       render(<BodyweightCard entries={entries} unit="LB" />);
 
       await user.type(screen.getByLabelText(/goal \(lb\)/i), '165');
-      await user.click(screen.getByRole('button', { name: 'Set goal' }));
+      await user.click(saveButton(/goal \(/i));
 
       const [url, init] = lastFetchCall(fetchMock);
       expect(url).toBe('/api/profile');
@@ -152,7 +156,7 @@ describe('BodyweightCard', () => {
       render(<BodyweightCard entries={entries} unit="KG" />);
 
       await user.type(screen.getByLabelText(/goal \(kg\)/i), '5');
-      await user.click(screen.getByRole('button', { name: 'Set goal' }));
+      await user.click(saveButton(/goal \(/i));
       expect(fetchMock).not.toHaveBeenCalled();
 
       // Past the native min/max check, the kg check still refuses it.
@@ -182,11 +186,11 @@ describe('BodyweightCard', () => {
 
       fetchMock.mockResolvedValueOnce({ ok: false, json: async () => ({}) });
       await user.type(input, '75');
-      await user.click(screen.getByRole('button', { name: 'Set goal' }));
+      await user.click(saveButton(/goal \(/i));
       expect(toast.error).toHaveBeenLastCalledWith('Could not save the goal.');
 
       fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
-      await user.click(screen.getByRole('button', { name: 'Set goal' }));
+      await user.click(saveButton(/goal \(/i));
       expect(toast.error).toHaveBeenCalledTimes(2);
       expect(toast.success).not.toHaveBeenCalled();
       expect(refresh).not.toHaveBeenCalled();
@@ -196,7 +200,7 @@ describe('BodyweightCard', () => {
       const user = userEvent.setup();
       render(<BodyweightCard entries={entries} unit="KG" goalKg={76} />);
 
-      await user.click(screen.getByRole('button', { name: 'Remove goal' }));
+      await user.click(screen.getByRole('button', { name: 'Remove' }));
       const [url, init] = lastFetchCall(fetchMock);
       expect(url).toBe('/api/profile');
       expect(JSON.parse(init?.body as string)).toEqual({ bodyweightGoalKg: null });
@@ -205,7 +209,7 @@ describe('BodyweightCard', () => {
     it('shows no goal line or delta without a goal', () => {
       render(<BodyweightCard entries={entries} unit="KG" />);
       expect(screen.queryByTestId('bodyweight-goal-delta')).toBeNull();
-      expect(screen.queryByRole('button', { name: 'Remove goal' })).toBeNull();
+      expect(screen.queryByRole('button', { name: 'Remove' })).toBeNull();
     });
   });
 });

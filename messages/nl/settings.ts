@@ -4,27 +4,15 @@ import type { MessageShape } from '@/i18n/message-types';
 export const settings = {
   title: 'Instellingen',
   account: 'Account',
-  appearance: 'Weergave',
   session: 'Sessie',
-  deviceOnly: 'Deze voorkeuren worden alleen op dit apparaat opgeslagen.',
   vibration: 'Trillen',
-  vibrationDescription: 'Bij het loggen van een set en aan het eind van de timer.',
   timerSound: 'Piep aan het eind van de timer',
-  timerSoundDescription: 'Speelt een korte piep van 880 Hz aan het eind van de rust.',
   restFlash: 'Scherm laten flitsen als de rust voorbij is',
-  restFlashDescription:
-    'Laat het scherm knipperen aan het eind van de rust, handig in een luidruchtige sportschool. Met beperkte beweging aan verandert het scherm van kleur zonder te knipperen.',
   readiness: 'Gereedheid en spierpijn mogen mijn voorgestelde gewichten aanpassen',
-  readinessDescription:
-    'Als dit aan staat, kan een recente gereedheidscheck-in het voorgestelde gewicht gelijk houden of verlagen. Als het uit staat, volgen de voorstellen puur de geplande progressie.',
-  plateCalculator: 'Schijvencalculator',
-  plateCalculatorDescription:
-    'Gewicht van de stang en beschikbare schijven per kant, gebruikt door de schijvencalculator tijdens je training als er geen opgeslagen sportschool actief is. Vul de waarden in voor de eenheid waarin je traint.',
   equipment: 'Materiaal ({unit})',
   barWeight: 'Gewicht van de stang ({unit})',
   platesPerSide: 'Schijven per kant ({unit})',
   platesPlaceholder: 'bv. 25, 20, 15, 10, 5, 2,5, 1,25',
-  platesHint: 'Scheid de schijven met een komma en een spatie.',
   gyms: {
     title: 'Sportscholen en materiaal',
     description:
@@ -37,9 +25,6 @@ export const settings = {
     dumbbells: 'Dumbbells (kg)',
     plates: 'Beschikbare schijven (kg, per kant)',
     bars: 'Gewichten van de stangen (kg)',
-    exerciseAvailability: 'Oefeningen en machines',
-    exerciseAvailabilityDescription:
-      'Markeer materiaal dat ontbreekt. Vul voor machines en kabels eventueel elk instelbaar gewicht van de stack in.',
     searchExercises: 'Oefeningen zoeken',
     available: 'Beschikbaar',
     machineWeights: 'Instelbare gewichten (kg)',
@@ -72,11 +57,7 @@ export const settings = {
     weeklyFrequencyLabel: 'Sessies / week',
     weeklyFrequencyRange: 'Tussen 1 en 14.',
     unit: 'Gewichtseenheid',
-    unitDescription:
-      'Bepaalt hoe gewichten worden getoond en ingevoerd. Je gegevens worden altijd in kg opgeslagen, dus wisselen verandert nooit je eerdere sessies.',
     effortScale: 'Inspanningsschaal',
-    effortScaleDescription:
-      'Bepaalt hoe inspanning wordt getoond en ingevoerd. Sets slaan altijd de herhalingen in reserve op (RPE = 10 - RIR), dus wisselen verandert nooit je eerdere sessies.',
     effortRir: 'RIR (herhalingen in reserve)',
     effortRpe: 'RPE (ervaren inspanning)',
     notSet: 'Niet ingesteld',
@@ -94,8 +75,6 @@ export const settings = {
     kilograms: 'Kilogram (kg)',
     pounds: 'Pond (lb)',
     distanceUnit: 'Afstandseenheid',
-    distanceUnitDescription:
-      'Bepaalt hoe afstand, tempo en snelheid bij cardio worden getoond en ingevoerd. Afstanden worden altijd in meters opgeslagen, dus wisselen verandert nooit je eerdere sessies. Automatisch volgt de gewichtseenheid: mijlen bij pond, kilometers bij kilogram.',
     distanceAuto: 'Automatisch (volgt de gewichtseenheid)',
     kilometers: 'Kilometers (km)',
     miles: 'Mijlen (mi)',
@@ -128,12 +107,6 @@ export const settings = {
     importFailed: 'Importeren is mislukt.',
     confirm: 'Import bevestigen',
     previewOf: 'Voorbeeld van {file}',
-    cardioTitle: 'Een {kind}-activiteit importeren',
-    appTitle: 'Importeren uit {app}',
-    cardioDescription:
-      'Haal een cardiotraining binnen: {hint}. Bekijk hier het voorbeeld en bevestig daarna.',
-    appDescription:
-      'Haal je trainingsgeschiedenis uit de app {app} binnen: {hint}. Bekijk hier het voorbeeld en bevestig daarna.',
     activitiesSummary:
       '{count, plural, one {# activiteit} other {# activiteiten}} om te importeren{skipped, plural, =0 {} other { · # overgeslagen}}',
     possibleDuplicate: 'mogelijk dubbel',
@@ -211,8 +184,7 @@ export const settings = {
         'Ook {count, plural, one {# meting van je lichaamsgewicht} other {# metingen van je lichaamsgewicht}} importeren',
       bodyMassDuplicates:
         '{count, plural, one {# meting van je lichaamsgewicht op een dag die al is ingevuld, wordt overgeslagen} other {# metingen van je lichaamsgewicht op dagen die al zijn ingevuld, worden overgeslagen}}',
-      done:
-        '{sessions, plural, one {# training} other {# trainingen}} geïmporteerd{weights, plural, =0 {} one {, # meting van je lichaamsgewicht} other {, # metingen van je lichaamsgewicht}}{skipped, plural, =0 {.} other { (# overgeslagen).}}',
+      done: '{sessions, plural, one {# training} other {# trainingen}} geïmporteerd{weights, plural, =0 {} one {, # meting van je lichaamsgewicht} other {, # metingen van je lichaamsgewicht}}{skipped, plural, =0 {.} other { (# overgeslagen).}}',
     },
     strava: {
       description:
@@ -248,8 +220,7 @@ export const settings = {
       unreadableFiles:
         '{count, plural, one {# onleesbaar bestand wordt overgeslagen} other {# onleesbare bestanden worden overgeslagen}}',
       skippedFiles: 'Bestanden die worden overgeslagen',
-      done:
-        '{sessions, plural, one {# activiteit geïmporteerd} other {# activiteiten geïmporteerd}}{skipped, plural, =0 {.} other { (# overgeslagen).}}',
+      done: '{sessions, plural, one {# activiteit geïmporteerd} other {# activiteiten geïmporteerd}}{skipped, plural, =0 {.} other { (# overgeslagen).}}',
     },
   },
   mcp: {
@@ -261,8 +232,6 @@ export const settings = {
     created: 'MCP-koppeling aangemaakt.',
     createError: 'Kon de MCP-koppeling niet aanmaken.',
     permissions: 'Rechten om opgeslagen gegevens te wijzigen',
-    permissionsDescription:
-      'Lezen mag altijd. Zet alleen aan wat deze koppeling mag wijzigen; de agent toont elke wijziging nog steeds eerst ter bevestiging. Rechten kun je later niet aanpassen: maak dan een nieuwe koppeling.',
     scopes: {
       programsWrite: {
         name: "Programma's",
@@ -276,8 +245,7 @@ export const settings = {
       },
       profileWrite: {
         name: 'Profiel',
-        description:
-          'Profielgegevens bijwerken, zoals je huidige lichaamsgewicht.',
+        description: 'Profielgegevens bijwerken, zoals je huidige lichaamsgewicht.',
       },
       sessionsWrite: {
         name: 'Trainingsgeschiedenis',
@@ -291,7 +259,6 @@ export const settings = {
     copied: 'Connector-URL gekopieerd.',
     copy: 'Connector-URL kopiëren',
     activeKeys: 'Actieve koppelingen',
-    noKeys: 'Nog geen MCP-koppelingen.',
     grants: 'Mag wijzigen: {scopes}',
     readOnly: 'Alleen lezen',
     lastUsed: 'gebruikt op {date}',

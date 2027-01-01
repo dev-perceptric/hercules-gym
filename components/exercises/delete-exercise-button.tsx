@@ -21,9 +21,11 @@ import { Button } from '@/components/ui/button';
 export function DeleteExerciseButton({
   exerciseId,
   exerciseName,
+  onDeleted,
 }: {
   exerciseId: string;
   exerciseName: string;
+  onDeleted?: () => void;
 }) {
   const t = useTranslations('exercises');
   const common = useTranslations('common');
@@ -40,6 +42,7 @@ export function DeleteExerciseButton({
       }
       toast.success(t('deleted'));
       setOpen(false);
+      onDeleted?.();
       router.refresh();
     });
   }
@@ -48,12 +51,12 @@ export function DeleteExerciseButton({
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger asChild>
         <Button
+          type="button"
           variant="ghost"
-          size="icon"
-          aria-label={common('actions.delete')}
-          className="min-h-tap min-w-tap text-destructive hover:text-destructive"
+          className="text-destructive hover:text-destructive sm:mr-auto"
         >
-          <Trash2 className="size-4" />
+          <Trash2 aria-hidden />
+          {common('actions.delete')}
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>

@@ -4,39 +4,26 @@ import type { MessageShape } from '@/i18n/message-types';
 export const coach = {
   title: 'Coach',
   description: 'Wöchentliche AI-Auswertung deines Trainings.',
-  chatTitle: 'Chat',
-  chatDescription: 'Sprich mit deinem Coach, mit deinen Trainingsdaten im Kontext.',
   conversation: 'Unterhaltung',
   client: {
     generating: 'Generiert (10-20s)...',
-    request: 'Wöchentliche Auswertung anfordern',
     empty: 'Noch keine Auswertung. Starte die erste oben.',
     unknownError: 'Unbekannter Fehler',
     tooManyDebriefs: 'Du hast zu viele Auswertungen angefordert. Versuche es später noch einmal.',
     keyMissing: '{provider}-Schlüssel fehlt',
-    keySetup: 'Setze {variable} in .env, um den Coach zu aktivieren.',
     applied: 'Angewendet',
-    debriefFrom: 'Auswertung vom {date}',
     weekOf: 'Woche vom {date}',
   },
   chat: {
-    apiKey: 'Setze {variable} in .env, um den Chat zu aktivieren.',
     liveSession: 'Live-Einheit angehängt.',
     new: 'Neu',
     placeholder: 'Nachricht an deinen Coach...',
     send: 'Senden',
-    liveSessionDescription:
-      'Der Coach sieht die bisher geloggten Sätze und die Programmziele für dieses Workout.',
-    emptySession:
-      'Frage mitten im Workout? Frag nach deinem nächsten Satz, einem Gewicht das sich komisch anfühlt oder einem Übungstausch.',
     empty:
       'Frag nach dem Durchbrechen eines Plateaus, Trainingsvolumen, Progression, Regeneration oder Anpassungen bei Verletzungen.',
-    advisory:
-      'Der Chat berät, kann aber deine Daten nicht bearbeiten. Wende Änderungen selbst auf der Programme-Seite an oder über die wöchentliche Auswertung.',
   },
   context: {
     title: 'Was dein Coach sieht',
-    teaser: 'Der Trainingskontext hinter jeder Auswertung. Tippen zum Ausklappen.',
     history: 'Trainingsverlauf',
     goals: 'Ziele',
     achieved: 'erreicht',

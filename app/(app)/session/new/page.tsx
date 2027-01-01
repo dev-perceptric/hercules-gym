@@ -1,14 +1,10 @@
-import Link from 'next/link';
-import { ChevronLeft } from 'lucide-react';
+import { BookOpen, CalendarDays, ClipboardList } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { db } from '@/lib/db';
 import { requireSession } from '@/lib/auth';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ReadinessCheckin } from '@/components/session/readiness-checkin';
+import { Page, PageTitle, RowLink, Rows } from '@/components/shared/headings';
 import { WorkoutStartList } from '@/components/session/workout-start-list';
 import { getTrainingDisplayName } from '@/i18n/training-names';
-import { programDisplayName } from '@/lib/generated-sessions';
 
 const DAY_KEYS = [
   'monday',
@@ -21,7 +17,7 @@ const DAY_KEYS = [
 ] as const;
 
 export default async function NewSessionPage() {
-  const t = await getTranslations('session');
+  const headings = await getTranslations('headings');
   const common = await getTranslations('common');
   const locale = await getLocale();
   const session = await requireSession();
@@ -46,74 +42,34 @@ export default async function NewSessionPage() {
   ]);
 
   return (
-    <main className="flex-1 px-4 py-6">
-      <div className="mx-auto flex max-w-2xl flex-col gap-4">
-        <Button asChild variant="ghost" size="sm" className="self-start">
-          <Link href="/">
-            <ChevronLeft className="size-4" />
-            <span className="ml-1">{common('actions.back')}</span>
-          </Link>
-        </Button>
-
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t('startTitle')}</h1>
-          {activeProgram ? (
-            <p className="text-sm text-muted-foreground">
-              {t('activeProgram', {
-                name: programDisplayName(
-                  activeProgram,
-                  common('generatedSessionsProgram'),
-                  (name) => getTrainingDisplayName(name, locale),
-                ),
-              })}
-            </p>
-          ) : null}
-        </div>
-
-        {!activeProgram ? (
-          <Card>
-            <CardHeader>
-              <CardTitle>{t('noActiveProgram')}</CardTitle>
-              <CardDescription>{t('noActiveProgramDescription')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button asChild>
-                <Link href="/programs">{t('viewPrograms')}</Link>
-              </Button>
-            </CardContent>
-          </Card>
-        ) : activeProgram.workouts.length === 0 ? (
-          <Card>
-            <CardHeader>
-              <CardTitle>{t('noSession')}</CardTitle>
-              <CardDescription>{t('noSessionDescription')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button asChild>
-                <Link href={`/programs/${activeProgram.id}`}>{t('configureProgram')}</Link>
-              </Button>
-            </CardContent>
-          </Card>
-        ) : (
-          <ReadinessCheckin />
-        )}
-        {/* Always rendered: with no program or no workout it still offers the
-            freestyle session (issue #388) and the gym choice that goes with it. */}
-        <WorkoutStartList
-          activeGymId={user?.activeGymId ?? null}
-          gyms={gyms}
-          workouts={(activeProgram?.workouts ?? []).map((w) => {
-            const dayKey = w.dayOfWeek != null ? DAY_KEYS[w.dayOfWeek - 1] : null;
-            const day = dayKey ? common(`days.${dayKey}`) : null;
-            return {
-              id: w.id,
-              name: getTrainingDisplayName(w.name, locale),
-              day,
-              exerciseCount: w._count.exercises,
-            };
-          })}
-        />
-      </div>
-    </main>
+    <Page>
+      <PageTitle title={headings('train')} />
+      {/* Always rendered: with no plan it still offers the free workout (issue
+          #388) and the gym choice that goes with it. */}
+      <WorkoutStartList
+        activeGymId={user?.activeGymId ?? null}
+        gyms={gyms}
+        workouts={(activeProgram?.workouts ?? []).map((w) => {
+          const dayKey = w.dayOfWeek != null ? DAY_KEYS[w.dayOfWeek - 1] : null;
+          return {
+            id: w.id,
+            name: getTrainingDisplayName(w.name, locale),
+            day: dayKey ? common(`days.${dayKey}`) : null,
+            exerciseCount: w._count.exercises,
+          };
+        })}
+      />
+      <Rows>
+        <RowLink href="/programs" icon={ClipboardList}>
+          {headings('plans')}
+        </RowLink>
+        <RowLink href="/exercises" icon={BookOpen}>
+          {headings('exercises')}
+        </RowLink>
+        <RowLink href="/history" icon={CalendarDays}>
+          {headings('history')}
+        </RowLink>
+      </Rows>
+    </Page>
   );
 }

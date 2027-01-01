@@ -5,28 +5,10 @@ export const programs = {
   title: 'Programy',
   count:
     '{count, plural, =0 {Brak programów} one {# program} few {# programy} many {# programów} other {# programu}}.',
-  generateWithAi: 'Generuj z AI',
   create: 'Nowy',
-  noProgram: 'Brak programu',
-  noProgramDescription: 'Utwórz pierwszy program, aby móc rozpocząć sesję.',
   active: 'Aktywny',
-  startedOn: '{phase} · start {date}',
-  listSummary:
-    '{workouts, plural, one {# sesja} few {# sesje} many {# sesji} other {# sesji}} · {logged, plural, one {# zapisana sesja} few {# zapisane sesje} many {# zapisanych sesji} other {# zapisanej sesji}}',
-  newProgram: 'Nowy program',
-  startFromTemplate: 'Zacznij od szablonu',
-  templateTeaser:
-    'Realizuj znany program (5/3/1, GZCLP, nSuns, PPL, Upper/Lower) dokładnie tak, jak go rozpisano.',
-  browse: 'Przeglądaj',
-  templateDescription:
-    'Wczytaj znany program w oryginalnej postaci. Trener AI doradza w jego ramach - nie przebuduje Twojego programu po cichu.',
-  aiProgram: 'Program AI',
   programName: 'Nazwa programu',
-  programNamePlaceholder: 'np. Hipertrofia 2026 - Faza 1',
   phase: 'Faza',
-  phasePlaceholder: 'np. Hipertrofia, Siła, Stres metaboliczny',
-  descriptionOptional: 'Opis (opcjonalnie)',
-  createProgram: 'Utwórz program',
   creating: 'Tworzenie...',
   created: 'Program utworzony.',
   updated: 'Program zaktualizowany.',
@@ -40,10 +22,7 @@ export const programs = {
   deactivate: 'Dezaktywuj',
   editProgram: 'Edytuj program',
   sessions: 'Sesje',
-  addSession: 'Dodaj sesję',
   noSessions: 'Brak sesji',
-  noSessionsDescription:
-    'Dodaj pierwszą sesję, aby nadać programowi strukturę (np. Góra ciała, Dół ciała).',
   deleteTitle: 'Usunąć ten program?',
   deleteDescription:
     'Program „{name}” zostanie usunięty wraz z sesjami i zaplanowanymi ćwiczeniami. Dotychczasowa historia treningów zostanie zachowana, bez przypisanego programu.',
@@ -53,7 +32,6 @@ export const programs = {
   duplicateError: 'Nie udało się zduplikować programu.',
   copySuffix: '(kopia)',
   templateCreated: 'Program utworzony z szablonu.',
-  templateUse: 'Użyj tego szablonu',
   dayCount: '{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}',
   workout: {
     actions: 'Opcje sesji',
@@ -69,7 +47,6 @@ export const programs = {
     day: 'Dzień (opcjonalnie)',
     flexible: 'Dowolny',
     empty: 'Brak zaplanowanych ćwiczeń. Dodaj je przyciskiem poniżej.',
-    catalogEmpty: 'Katalog jest pusty. Najpierw dodaj ćwiczenie w Katalogu.',
     supersetUpdateError: 'Nie udało się zaktualizować superserii.',
     reorderError: 'Nie udało się zapisać nowej kolejności.',
     reorderStale:
@@ -103,8 +80,6 @@ export const programs = {
     autoregulationMode: 'Tryb kolejnej serii',
     preserveRir: 'Utrzymaj RIR',
     preserveReps: 'Utrzymaj powtórzenia',
-    preserveRirShort: 'RIR auto',
-    preserveRepsShort: 'Powt. auto',
     preserveRirHelp: 'Wysiłek pozostaje stały; liczba powtórzeń może spadać wraz ze zmęczeniem.',
     preserveRepsHelp: 'Powtórzenia pozostają stałe; ciężar może spadać wraz ze zmęczeniem.',
     fatigueRate: 'Zmęczenie na serię',
@@ -122,7 +97,6 @@ export const programs = {
     superset: 'Superseria {label}',
     prescription:
       '{sets, plural, one {# seria} few {# serie} many {# serii} other {# serii}} × {reps} powt. · {effort} · przerwa {seconds} s',
-    tempoValue: ' · tempo {tempo}',
     cardioDuration: 'Czas (min)',
     cardioDistance: 'Dystans ({unit}, opcjonalnie)',
     cardioDurationError: 'Podaj czas w minutach, maksymalnie 1440.',
@@ -133,7 +107,8 @@ export const programs = {
     cardioResistance: 'Poziom oporu (opcjonalnie)',
     cardioSpeedError: 'Wpisz prędkość do {max} {unit} albo zostaw pole puste.',
     cardioInclineError: 'Wpisz nachylenie od {min} do {max} % albo zostaw pole puste.',
-    cardioResistanceError: 'Wpisz poziom od {min} do {max} (liczba całkowita) albo zostaw pole puste.',
+    cardioResistanceError:
+      'Wpisz poziom od {min} do {max} (liczba całkowita) albo zostaw pole puste.',
     cardioRpe: 'Docelowe RPE (1-10, opcjonalnie)',
     cardioRpeHint: '1 to bardzo lekko, 10 to maksymalny wysiłek.',
     cardioHrMin: 'Tętno od (ud./min, opcjonalnie)',
@@ -169,17 +144,13 @@ export const programs = {
       'Opisz swój cel, grafik, doświadczenie i ograniczenia. Przed zapisaniem możesz poprawić wynik.',
     placeholder:
       'np. Hipertrofia, 4 sesje w tygodniu, podział góra/dół, z ograniczonym wyciskaniem nad głowę.',
-    generating: 'Generowanie (10-30 s)...',
     review: 'Sprawdź i popraw',
-    reviewDescription: 'Popraw, co chcesz, a potem utwórz program. Na początku będzie nieaktywny.',
     generationError: 'Generowanie nie powiodło się.',
     saveError: 'Nie udało się zapisać wygenerowanego programu.',
     removeWorkout: 'Usuń sesję',
     removeExercise: 'Usuń ćwiczenie',
     adjustedTitle:
       '{count, plural, one {Dostosowano # wartość} few {Dostosowano # wartości} many {Dostosowano # wartości} other {Dostosowano # wartości}} do dozwolonych zakresów',
-    adjustedDescription:
-      'AI zwróciło wartości, których Hercules Gym nie akceptuje. Każdą ustawiono na najbliższą dozwoloną wartość, nigdy na cięższe zalecenie. Sprawdź je przed utworzeniem programu.',
     adjustedItem: '{workout} / {exercise} - {field}: {received} → {used}',
   },
 } satisfies MessageShape<typeof english>;

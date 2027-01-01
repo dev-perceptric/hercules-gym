@@ -2,28 +2,11 @@ import { session as english } from '../en/session';
 import type { MessageShape } from '@/i18n/message-types';
 
 export const session = {
-  startTitle: 'Inizia una sessione',
-  activeProgram: 'Programma attivo: {name}',
-  noActiveProgram: 'Nessun programma attivo',
-  noActiveProgramDescription: 'Attiva un programma per poter iniziare una sessione.',
-  viewPrograms: 'Vedi i programmi',
-  noSession: 'Nessuna sessione in questo programma',
-  noSessionDescription: 'Aggiungi almeno una sessione con esercizi prima di iniziare.',
-  configureProgram: 'Configura il programma',
-  startThis: 'Inizia questa sessione',
-  startEmpty: 'Inizia una sessione vuota',
-  startEmptyDescription:
-    'Non serve un programma. Aggiungi esercizi dal tuo catalogo mentre ti alleni.',
-  freestyleSession: 'Sessione libera',
-  freestyleEmptyTitle: 'Aggiungi il primo esercizio',
-  freestyleEmptyDescription:
-    'Scegli un esercizio per iniziare a registrare. Puoi aggiungerne altri dal menu dell’esercizio.',
   freestyleDiscard: 'Scarta questa sessione vuota',
   freestyleDiscardError: 'Impossibile scartare la sessione.',
   freestyleDiscardConfirm: 'Scartare questa sessione? Non contiene nulla di registrato.',
   freestyleLoggedSets:
     '{count, plural, one {# serie è già registrata} other {# serie sono già registrate}} in questa sessione. Terminala per vederle nel riepilogo.',
-  starting: 'Avvio...',
   startError: 'Impossibile iniziare la sessione.',
   planToday: {
     title: 'Pianifica la mia sessione di oggi',
@@ -46,22 +29,17 @@ export const session = {
     noAvailableExercise:
       'Nessun esercizio del tuo catalogo è disponibile in questa palestra. Scegli un’altra palestra o controlla la sua attrezzatura nelle impostazioni.',
     rateLimited: 'Troppe richieste. Attendi un momento.',
-    previewDescription: 'Nulla viene salvato finché non inizi questa sessione.',
     start: 'Inizia questa sessione',
     regenerate: 'Rigenera',
     exerciseSets: '{sets} x {min}-{max} rip.',
     exerciseCardio: '{minutes} min',
     adjustedTitle:
       '{count, plural, one {# valore corretto} other {# valori corretti}} per rientrare negli intervalli consentiti',
-    adjustedDescription:
-      'L’IA ha restituito valori che Hercules Gym non accetta. Ognuno è stato portato al valore consentito più vicino, mai verso una prescrizione più pesante.',
     adjustedItem: '{exercise} - {field}: {received} → {used}',
     notInGym:
       'Un esercizio di questa sessione non è più disponibile in questa palestra. Rigenera la sessione.',
   },
   trainingGym: 'Palestra per questa sessione',
-  trainingGymDescription:
-    'L’inventario selezionato resta associato a questo allenamento anche se in seguito cambi palestra.',
   noExercises: 'Nessun esercizio in questa sessione.',
   exerciseProgress: 'Esercizio {current}/{total} · {name}',
   exerciseStripLabel: 'Esercizi dell’allenamento',
@@ -70,6 +48,7 @@ export const session = {
   superset: 'Superserie {label}',
   deloadWeek: 'Settimana di scarico',
   quit: 'Esci senza terminare',
+  editSets: 'Modifica serie',
   askCoach: 'Chiedi al coach',
   previous: 'Precedente',
   next: 'Successivo',
@@ -96,10 +75,10 @@ export const session = {
     skip: 'Salta',
   },
   autoregulation: {
-    nextSet: 'Serie successiva automatica',
     reasons: {
       'hold-load': 'La serie precedente ha centrato l’obiettivo; mantieni lo stesso carico.',
-      'adjust-reps': 'Mantieni il carico e adatta le ripetizioni per conservare il {scale} obiettivo.',
+      'adjust-reps':
+        'Mantieni il carico e adatta le ripetizioni per conservare il {scale} obiettivo.',
       'reduce-load': 'Riduci il carico per mantenere l’obiettivo programmato.',
       'increase-load':
         'La serie precedente è stata più facile del previsto; aggiungi un incremento di carico.',
@@ -109,19 +88,11 @@ export const session = {
   },
   returnToTraining: {
     title: 'Calibrazione di rientro',
-    exerciseReintro:
-      'Hai fatto questo esercizio l’ultima volta {days} giorni fa. La preparazione muscolare data da altri movimenti non ripristina del tutto la coordinazione specifica di questo esercizio.',
-    recentReturnAfterGap:
-      'L’ultima sessione è recente, ma è arrivata dopo una pausa di {days} giorni, quindi la calibrazione di rientro resta attiva.',
-    muscleReintro:
-      'Il muscolo principale non ha serie allenanti registrate da più di sei settimane. Volume e sforzo sono ridotti in questa sessione.',
     targets: 'Serie oggi: {sets}. {scale} obiettivo: {value}.',
     startWeight: 'Carico iniziale prudente: {weight}.',
     bodyweightStart: 'Inizia a corpo libero, senza carico aggiunto.',
     chooseLoad: 'Scegli un carico di calibrazione volutamente leggero per la prima serie.',
     ceiling: 'Oggi non superare il limite basato sul tuo storico: {weight}.',
-    calibrate:
-      'Registra un {scale} onesto dopo la prima serie. Il suggerimento per la serie successiva si adatterà al risultato.',
   },
   readiness: {
     open: 'Check-in sullo stato di forma (facoltativo)',
@@ -129,14 +100,10 @@ export const session = {
     title: 'Come va il recupero?',
     description:
       'Facoltativo. Dai un voto da 1 (basso) a 5 (alto); il coach lo usa per l’autoregolazione.',
-    overall: 'Stato di forma generale',
     sleep: 'Qualità del sonno',
     details: 'Aggiungi indolenzimento / nota (facoltativo)',
     soreness: 'Indolenzimento per muscolo',
-    sorenessDescription:
-      'Valuta solo i gruppi muscolari indolenziti (1 fresco, 5 molto indolenzito). Tocca di nuovo lo stesso voto per toglierlo.',
     note: 'Nota',
-    notePlaceholder: 'Qualcosa che il coach dovrebbe sapere (facoltativo).',
     rateBoth: 'Valuta prima sia lo stato di forma sia il sonno.',
     invalid: 'I dati del check-in non sono validi.',
     saved: 'Check-in salvato. Il coach ne terrà conto.',
@@ -151,8 +118,6 @@ export const session = {
     cardioExample: 'Es. ho corso 5 km in 25 minuti',
     parsing: 'Analisi...',
     parse: 'Analizza con IA',
-    parseHelp:
-      'Compila i campi qui sotto per la tua revisione; non registra mai una serie in automatico.',
     parseError: 'Impossibile interpretarlo. Prova il formato abbreviato (es. 100x8@9).',
     duration: 'Durata (mm:ss)',
     durationExample: 'Es. 12:30 o 12.30',
@@ -182,7 +147,6 @@ export const session = {
     dropSet: 'Drop set',
     warmup: 'Riscaldamento',
     note: 'Nota veloce (facoltativa)',
-    notePlaceholder: 'Es. dolore al polso, peso ridotto a metà serie, è stata facile',
     logSet: 'Registra la serie',
     decreaseReps: '-1 ripetizione',
     increaseReps: '+1 ripetizione',
@@ -194,15 +158,12 @@ export const session = {
     minutes: '{count} min',
     sets: 'Serie',
     volume: 'Volume',
-    volumeFormula: 'Volume = Σ (carico × ripetizioni), {reps} ripetizioni in totale.',
     records: 'Record personali in questa sessione',
-    bests: 'Nuovi migliori risultati rispetto all’ultima sessione',
     heaviest: 'carico più pesante',
     bestOneRm: 'miglior 1RM stim.',
     exercises: 'Esercizi',
     exerciseProgress: 'Progressi per esercizio',
     note: 'Nota della sessione (facoltativa)',
-    notePlaceholder: 'Sensazioni generali, dolori, punti da migliorare...',
     noteSaveError: 'Impossibile salvare le note.',
     setProgress: '{done}/{target} serie',
     maxWeight: ' · max {weight}',
@@ -231,7 +192,6 @@ export const session = {
       'Solo suggerimenti. Registra il riscaldamento con l’interruttore Riscaldamento. I pesi sono arrotondati per difetto ai dischi caricabili.',
   },
   setsList: {
-    noneDuringRest: 'Ancora nessuna serie. Dopo il recupero potrai registrare la serie {number}.',
     set: 'Serie {number}',
     warmup: ' (riscaldamento)',
     drop: ' (drop)',
@@ -239,7 +199,6 @@ export const session = {
     note: 'nota',
     delete: 'Elimina la serie',
     current: 'Serie {number} · in corso',
-    upcoming: 'Serie {number} · prossima',
     weightPr: 'Record di peso',
     oneRmPr: 'Record di e1RM',
     weightPrTitle: 'Carico più pesante dall’ultima sessione',
@@ -335,18 +294,13 @@ export const session = {
     actions: 'Azioni dell’esercizio',
     notAvailable: 'Non disponibile in questa palestra',
     cardioPrescription: '{sets, plural, one {# serie} other {# serie}} · Recupero {seconds} s',
-    cardioTarget: 'Obiettivo: {target}',
     strengthPrescription:
       '{sets} serie × {reps} rip. · {effort} · Recupero {seconds} s{tempo, select, none {} other { · Tempo {tempo}}}',
-    lastSession: 'Ultima sessione ({date})',
     lastDone:
       '{days, plural, =0 {Fatto l’ultima volta oggi} =1 {Fatto l’ultima volta ieri} other {Fatto l’ultima volta # giorni fa}}',
     lastDoneNever: 'Mai fatto prima',
     bodyweightReps: '{reps} rip. a corpo libero',
-    weightedReps: '{weight} × {reps} rip.',
-    suggestion: 'Suggerimento:',
     bodyweight: 'corpo libero',
-    suggestionHelp: 'Come viene calcolato il suggerimento',
     notes: 'Note / connessione mente-muscolo',
     readiness: {
       planned: 'Più leggero - settimana di scarico pianificata',
@@ -358,12 +312,6 @@ export const session = {
     help: {
       progression:
         'Tutte le serie allenanti hanno raggiunto {reps} rip. con {weight}: il carico sale di {delta} e le ripetizioni tornano al minimo dell’intervallo.',
-      readinessHold:
-        'Il recupero è basso, quindi oggi il carico resta a {weight}. Spingi sulle ripetizioni, non sul peso.',
-      readinessDeload:
-        'Il recupero è molto basso, quindi il carico scende da {weight} per una sessione più leggera.',
-      plannedDeload:
-        'È una settimana di scarico pianificata, quindi il carico è circa il 10% più leggero di {weight}.',
       hold: 'Mantieni lo stesso carico e batti le tue ripetizioni. Aumenta quando tutte le serie arrivano a {reps} rip.',
     },
   },

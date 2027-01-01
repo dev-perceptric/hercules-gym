@@ -1,11 +1,8 @@
 import { Dumbbell } from 'lucide-react';
-import { LogoutButton } from '@/components/auth/logout-button';
-import { BottomNav, NavLinks } from '@/components/shared/nav-links';
+import { BottomNav, HeaderLinks, NavLinks } from '@/components/shared/nav-links';
 import { OfflineIndicator } from '@/components/shared/offline-indicator';
 import { SyncBootstrap } from '@/components/shared/sync-bootstrap';
 import { UnsentSetsNotice } from '@/components/shared/unsent-sets-notice';
-import { ThemeToggle } from '@/components/shared/theme-toggle';
-import { LanguageSelector } from '@/components/shared/language-selector';
 import Link from 'next/link';
 import { getCurrentUserId } from '@/lib/auth';
 
@@ -17,23 +14,21 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="flex min-h-screen flex-col">
       <SyncBootstrap userId={userId} />
-      <header className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur">
-        <div className="flex items-center justify-between px-4 py-3">
+      <header className="sticky top-0 z-10 bg-background">
+        <div className="flex h-16 items-center justify-between gap-2 px-5">
           <Link href="/" className="flex items-center gap-2">
             <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <Dumbbell className="size-5" />
             </span>
             <span className="text-base font-semibold">Hercules Gym</span>
           </Link>
-          <div className="flex items-center gap-2">
+          <NavLinks />
+          <div className="flex items-center gap-1">
             <OfflineIndicator userId={userId} />
             <UnsentSetsNotice userId={userId} />
-            <LanguageSelector />
-            <ThemeToggle />
-            <LogoutButton />
+            <HeaderLinks />
           </div>
         </div>
-        <NavLinks />
       </header>
       {children}
       <BottomNav />

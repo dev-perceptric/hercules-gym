@@ -5,6 +5,7 @@ import { dashboard } from './dashboard';
 import { exercises } from './exercises';
 // Not translated yet: the Food page reads in English in every language.
 import { food } from '../en/food';
+import { headings } from './headings';
 import { history } from './history';
 import { navigation } from './navigation';
 import { programs } from './programs';
@@ -19,6 +20,7 @@ const messages = {
   dashboard,
   exercises,
   food,
+  headings,
   history,
   navigation,
   programs,

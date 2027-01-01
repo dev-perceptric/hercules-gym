@@ -580,13 +580,10 @@ export function EditableSetsTable({
   }
 
   return (
-    <section className="overflow-hidden rounded-md border border-border">
+    <section className="overflow-hidden">
       {equipmentOptions.length > 0 && (
-        <div className="border-b border-border px-3 py-2">
-          <label
-            htmlFor="inline-gym-equipment"
-            className="mb-1 block text-xs uppercase tracking-wide text-muted-foreground"
-          >
+        <div className="pb-4">
+          <label htmlFor="inline-gym-equipment" className="mb-2 block text-sm font-medium">
             {inputT('equipment')}
           </label>
           <div className="flex gap-2">
@@ -595,7 +592,7 @@ export function EditableSetsTable({
               disabled={disabled}
               onValueChange={(value) => setGymEquipmentId(value === 'none' ? '' : value)}
             >
-              <SelectTrigger id="inline-gym-equipment" className="h-10 flex-1">
+              <SelectTrigger id="inline-gym-equipment" className="flex-1">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -616,7 +613,7 @@ export function EditableSetsTable({
                 onClick={() => setWeightEditorOpen(true)}
                 aria-label={t('weightEditor.open')}
                 title={t('weightEditor.open')}
-                className="size-10 shrink-0"
+                className="size-12 shrink-0"
               >
                 <Pencil className="size-4" />
               </Button>
@@ -639,7 +636,7 @@ export function EditableSetsTable({
         <div data-testid="editable-sets-grid" className="min-w-[31rem]">
           <div
             data-testid="editable-sets-header"
-            className={`grid ${gridColumns} items-center gap-1 border-b border-border bg-muted/30 px-2 py-2 text-center text-[0.6875rem] font-medium uppercase text-muted-foreground`}
+            className={`grid ${gridColumns} items-center gap-1 border-b border-border px-2 py-2 text-center text-[0.6875rem] font-medium uppercase text-muted-foreground`}
           >
             <span>#</span>
             <span>{unit}</span>
@@ -694,7 +691,7 @@ export function EditableSetsTable({
                 key={set.localId}
                 data-testid={amend ? `amend-set-row-${set.setNumber}` : undefined}
                 className={`grid ${gridColumns} items-center gap-1 border-b border-border px-2 py-2 text-center text-sm tabular-nums${
-                  amend && set.isWarmup ? ' text-muted-foreground' : ''
+                  amend && set.isWarmup ? 'text-muted-foreground' : ''
                 }`}
               >
                 <span className="text-muted-foreground">{set.setNumber}</span>
@@ -846,9 +843,7 @@ export function EditableSetsTable({
                 )}
               </button>
             ) : (
-              <span className="text-center text-sm font-semibold text-brand">
-                {currentNumber}
-              </span>
+              <span className="text-center text-sm font-semibold text-brand">{currentNumber}</span>
             )}
             <button
               type="button"

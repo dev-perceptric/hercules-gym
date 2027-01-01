@@ -1,39 +1,26 @@
 export const coach = {
   title: 'Coach',
   description: 'Weekly AI debrief of your training.',
-  chatTitle: 'Chat',
-  chatDescription: 'Talk to your coach with your training data in context.',
   conversation: 'Conversation',
   client: {
     generating: 'Generating (10-20s)...',
-    request: 'Request a weekly debrief',
     empty: 'No debrief yet. Start your first one above.',
     unknownError: 'Unknown error',
     tooManyDebriefs: 'You have requested too many debriefs. Try again later.',
     keyMissing: '{provider} key missing',
-    keySetup: 'Set {variable} in .env to enable the coach.',
     applied: 'Applied',
-    debriefFrom: 'Debrief from {date}',
     weekOf: 'Week of {date}',
   },
   chat: {
-    apiKey: 'Set {variable} in .env to enable the chat.',
     liveSession: 'Live session attached.',
     new: 'New',
     placeholder: 'Message your coach...',
     send: 'Send',
-    liveSessionDescription:
-      'The coach sees the sets logged so far and the program targets for this workout.',
-    emptySession:
-      'Mid-workout question? Ask about your next set, a load that feels off, or an exercise swap.',
     empty:
       'Ask about breaking a plateau, training volume, progression, recovery or injury adjustments.',
-    advisory:
-      'The chat advises but cannot edit your data. Apply changes yourself on the Programs page, or from the weekly debrief.',
   },
   context: {
     title: 'What your coach sees',
-    teaser: 'The training context behind every debrief. Tap to expand.',
     history: 'Training history',
     goals: 'Goals',
     achieved: 'achieved',

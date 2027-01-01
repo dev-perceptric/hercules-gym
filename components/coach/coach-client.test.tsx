@@ -28,14 +28,17 @@ describe('CoachClient debrief request', () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async () =>
-        Response.json({ error: 'Too many debrief requests. Please try again later.' }, {
-          status: 429,
-          headers: { 'Retry-After': '60' },
-        }),
+        Response.json(
+          { error: 'Too many debrief requests. Please try again later.' },
+          {
+            status: 429,
+            headers: { 'Retry-After': '60' },
+          },
+        ),
       ),
     );
     renderClient();
-    fireEvent.click(screen.getByRole('button', { name: 'Request a weekly debrief' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Review' }));
     expect(
       await screen.findByText('You have requested too many debriefs. Try again later.'),
     ).toBeTruthy();
@@ -48,7 +51,7 @@ describe('CoachClient debrief request', () => {
       vi.fn(async () => Response.json({ error: 'Provider unavailable.' }, { status: 503 })),
     );
     renderClient();
-    fireEvent.click(screen.getByRole('button', { name: 'Request a weekly debrief' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Review' }));
     expect(await screen.findByText('Provider unavailable.')).toBeTruthy();
   });
 
@@ -65,7 +68,7 @@ describe('CoachClient debrief request', () => {
       ),
     );
     renderClient();
-    fireEvent.click(screen.getByRole('button', { name: 'Request a weekly debrief' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Review' }));
     expect(
       await screen.findByText(
         'The AI provider rejected the API key. Check OPENROUTER_API_KEY in your .env and restart.',
@@ -80,7 +83,7 @@ describe('CoachClient debrief request', () => {
       vi.fn(async () => Response.json({ error: 'x', code: 'ai_quota' }, { status: 503 })),
     );
     renderClient();
-    fireEvent.click(screen.getByRole('button', { name: 'Request a weekly debrief' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Review' }));
     expect(await screen.findByText(/rate limit reached or credits used up/)).toBeTruthy();
     expect(screen.queryByText('You have requested too many debriefs. Try again later.')).toBeNull();
   });

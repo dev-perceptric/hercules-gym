@@ -3,13 +3,9 @@ import type { MessageShape } from '@/i18n/message-types';
 
 export const exercises = {
   title: '动作库',
-  savedCount: '{count, plural, =0 {尚未保存动作。} other {已保存 # 个动作}}',
   search: '按名称搜索动作',
   emptyTitle: '暂无动作',
-  emptyDescription: '动作库还是空的。添加第一个动作后，就可以将它加入训练计划。',
   noMatchTitle: '未找到匹配的动作',
-  noMatchDescription: '没有找到名称包含“{query}”的动作，请尝试其他关键词。',
-  restSeconds: '休息 {seconds} 秒',
   editTitle: '编辑动作',
   addTitle: '添加动作',
   formDescription: '填写动作名称、目标肌群和动作类别。',
@@ -53,8 +49,7 @@ export const exercises = {
     source: '来源：{source} · {license}',
     missing: '暂未找到与该自定义动作对应的已验证本地示范素材。',
     searchCommons: '在 Wikimedia Commons 中搜索',
-    unavailable:
-      '此图片无法加载。联网时查看过的图片可离线使用。',
+    unavailable: '此图片无法加载。联网时查看过的图片可离线使用。',
   },
   detail: {
     back: '返回动作库',
@@ -85,8 +80,6 @@ export const exercises = {
     noGym: '保存健身房及其器械后，即可只显示你能在那里做的动作。',
     manageGyms: '健身房与器械',
     clear: '清除筛选',
-    noResultsTitle: '没有符合这些筛选条件的动作',
-    noResultsDescription: '动作库中没有同时符合搜索、肌群和健身房器械的动作。',
     resultCount: '{count, plural, =0 {未显示任何动作。} other {显示 # 个动作。}}',
   },
   muscleGroups: {

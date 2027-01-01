@@ -5,10 +5,7 @@ export const history = {
   title: 'Historial',
   noFiltered: 'Ninguna sesión terminada coincide con estos filtros.',
   emptyTitle: 'Aún no hay sesiones registradas',
-  emptyDescription:
-    'Termina tu primer entrenamiento y aparecerá aquí con el volumen, las series y la duración.',
-  firstSession: 'Registra tu primera sesión',
-  freeSession: 'Sesión libre',
+  freeSession: 'Entreno libre',
   cardio: 'Cardio',
   loggedByAgent: 'Registrada por un agente de IA',
   volumeShort: '{weight} vol.',

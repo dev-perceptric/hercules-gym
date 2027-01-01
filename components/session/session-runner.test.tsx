@@ -22,10 +22,9 @@ type MenuProps = {
 type CardProps = {
   onOpenMenu?: () => void;
   menuDisabled?: boolean;
-  lastDoneDaysAgo?: number | null;
-  lastDonePending?: boolean;
   timeZone?: string | null;
 };
+type DetailsProps = { lastDoneDaysAgo?: number | null };
 type EquipmentOption = {
   id: string;
   name: string;
@@ -49,6 +48,7 @@ const harness = vi.hoisted(() => ({
   liveSets: [] as unknown[],
   card: null as unknown,
   cardRenders: [] as unknown[],
+  detailsRenders: [] as unknown[],
   menu: null as unknown,
   table: null as unknown,
   tableUnmounts: 0,
@@ -96,6 +96,10 @@ vi.mock('@/components/session/exercise-card', () => ({
   ExerciseCard: (props: CardProps) => {
     harness.card = props;
     harness.cardRenders.push(props);
+    return null;
+  },
+  ExerciseDetails: (props: DetailsProps) => {
+    harness.detailsRenders.push(props);
     return null;
   },
 }));
@@ -174,6 +178,7 @@ vi.mock('@/components/session/rest-timer', () => ({
 }));
 
 const card = () => harness.card as CardProps;
+const details = () => harness.detailsRenders.at(-1) as DetailsProps;
 const menu = () => harness.menu as MenuProps;
 const table = () => harness.table as TableProps;
 
@@ -258,6 +263,9 @@ function runner(
 async function renderRunner(element: ReactElement) {
   const view = render(element);
   await act(async () => undefined);
+  // The full table sits behind the pencil; most of these tests drive it.
+  const pencil = screen.queryByRole('button', { name: 'Edit sets' });
+  if (pencil) fireEvent.click(pencil);
   return view;
 }
 
@@ -267,6 +275,7 @@ beforeEach(() => {
   harness.liveSets = [];
   harness.card = null;
   harness.cardRenders = [];
+  harness.detailsRenders = [];
   harness.menu = null;
   harness.table = null;
   harness.tableUnmounts = 0;
@@ -634,8 +643,7 @@ describe('SessionRunner last done (issue #459)', () => {
     await renderRunner(
       <SessionRunner {...runner([row('bench', 1)]).props} lastDoneAt={{ bench: lastBench }} />,
     );
-    expect(card().lastDoneDaysAgo).toBe(1);
-    expect(card().lastDonePending).toBe(false);
+    expect(details().lastDoneDaysAgo).toBe(1);
   });
 
   it('dates the last session box in the browser zone once mounted (issue #480)', async () => {
@@ -647,23 +655,15 @@ describe('SessionRunner last done (issue #459)', () => {
     expect(card().timeZone).toBe('Pacific/Auckland');
   });
 
-  it('renders the line as pending before mount, so the first render matches the server', async () => {
+  it('leaves the days out before mount, so the first render matches the server', async () => {
     inAuckland();
     harness.liveSets = [];
     await renderRunner(
       <SessionRunner {...runner([row('bench', 1)]).props} lastDoneAt={{ bench: lastBench }} />,
     );
-    const first = harness.cardRenders[0] as CardProps;
-    expect(first.lastDonePending).toBe(true);
-    expect(first.lastDoneDaysAgo).toBeUndefined();
-    expect(first.timeZone).toBeNull();
-    expect(card().lastDonePending).toBe(false);
-  });
-
-  it('is not pending when the page sends no last-done data', async () => {
-    harness.liveSets = [];
-    await renderRunner(runner([row('bench', 1)]));
-    expect((harness.cardRenders[0] as CardProps).lastDonePending).toBe(false);
+    expect((harness.detailsRenders[0] as DetailsProps).lastDoneDaysAgo).toBeUndefined();
+    expect((harness.cardRenders[0] as CardProps).timeZone).toBeNull();
+    expect(details().lastDoneDaysAgo).toBe(1);
   });
 
   it('clears the midnight timer on unmount (issue #480)', async () => {
@@ -698,11 +698,11 @@ describe('SessionRunner last done (issue #459)', () => {
         lastDoneAt={{ bench: doneThisMorning }}
       />,
     );
-    expect(card().lastDoneDaysAgo).toBe(0);
+    expect(details().lastDoneDaysAgo).toBe(0);
     await act(async () => {
       vi.advanceTimersByTime(60 * 60 * 1000 + 1000);
     });
-    expect(card().lastDoneDaysAgo).toBe(1);
+    expect(details().lastDoneDaysAgo).toBe(1);
   });
 
   it('passes null for an exercise never done and nothing when the page sends no data', async () => {
@@ -712,10 +712,10 @@ describe('SessionRunner last done (issue #459)', () => {
     const view = await renderRunner(
       <SessionRunner {...runner(rows, 'pe-fly').props} lastDoneAt={{ bench: lastBench }} />,
     );
-    expect(card().lastDoneDaysAgo).toBeNull();
+    expect(details().lastDoneDaysAgo).toBeNull();
     view.unmount();
     await renderRunner(runner(rows, 'pe-bench'));
-    expect(card().lastDoneDaysAgo).toBeUndefined();
+    expect(details().lastDoneDaysAgo).toBeUndefined();
   });
 });
 
@@ -772,10 +772,10 @@ describe('SessionRunner repeated exercise blocks (issue #429)', () => {
       />
     );
     const view = await renderRunner(withDays());
-    expect(card().lastDoneDaysAgo).toBe(3);
+    expect(details().lastDoneDaysAgo).toBe(3);
     view.unmount();
     await renderRunner(withDays('pe-bench-bbb'));
-    expect(card().lastDoneDaysAgo).toBe(3);
+    expect(details().lastDoneDaysAgo).toBe(3);
     vi.useRealTimers();
   });
 
@@ -966,8 +966,8 @@ describe('SessionRunner freestyle session', () => {
     vi.stubGlobal('fetch', fetchMock);
     await renderRunner(freestyleRunner([]));
 
-    expect(screen.getByRole('heading', { name: 'Free session' })).toBeInTheDocument();
-    expect(screen.getByText('Add your first exercise')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Free workout' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Search exercises')).toBeInTheDocument();
     expect(screen.queryByText('No exercises in this session.')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Bench Press' }));
@@ -988,21 +988,26 @@ describe('SessionRunner freestyle session', () => {
 
     // Cancel goes back without a request.
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
-    expect(screen.queryByText('Discard this session? Nothing is logged in it.')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('Discard this session? Nothing is logged in it.'),
+    ).not.toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Discard this empty session' }));
     fireEvent.click(screen.getByRole('button', { name: 'Discard this empty session' }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
     // The server refuses this form when the session holds sets.
-    expect(fetchMock.mock.calls[0]).toEqual(['/api/sessions/s1?discardEmpty=1', { method: 'DELETE' }]);
+    expect(fetchMock.mock.calls[0]).toEqual([
+      '/api/sessions/s1?discardEmpty=1',
+      { method: 'DELETE' },
+    ]);
   });
 
   it('does not offer to discard before the local sets are hydrated', () => {
     // Plain render, no awaited effects: the live query is still at its empty
     // default, which says nothing about what the session holds.
     render(freestyleRunner([]));
-    expect(screen.getByText('Add your first exercise')).toBeInTheDocument();
+    expect(screen.getByLabelText('Search exercises')).toBeInTheDocument();
     expect(
       screen.queryByRole('button', { name: 'Discard this empty session' }),
     ).not.toBeInTheDocument();
@@ -1052,13 +1057,14 @@ describe('SessionRunner freestyle session', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Discard this empty session' }));
     fireEvent.click(screen.getByRole('button', { name: 'Discard this empty session' }));
     await waitFor(() => expect(harness.refresh).toHaveBeenCalledOnce());
-    expect(screen.queryByText('Discard this session? Nothing is logged in it.')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('Discard this session? Nothing is logged in it.'),
+    ).not.toBeInTheDocument();
   });
 
   it('runs the list like a workout and points the menu at the session', async () => {
     await renderRunner(freestyleRunner([row('bench', 1)]));
 
-    expect(screen.getByText('Free session')).toBeInTheDocument();
     expect(screen.getByTestId('sets-table')).toHaveTextContent('pe-bench');
     expect((menu() as MenuProps & { freestyleSessionId?: string }).freestyleSessionId).toBe('s1');
   });

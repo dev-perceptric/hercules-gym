@@ -3,15 +3,9 @@ import type { MessageShape } from '@/i18n/message-types';
 
 export const exercises = {
   title: 'Catálogo de ejercicios',
-  savedCount:
-    '{count, plural, =0 {Ningún ejercicio guardado.} one {# ejercicio guardado.} other {# ejercicios guardados.}}',
   search: 'Buscar ejercicios por nombre',
   emptyTitle: 'Sin ejercicios',
-  emptyDescription:
-    'El catálogo está vacío. Añade tu primer ejercicio para poder usarlo en un programa.',
   noMatchTitle: 'Ningún ejercicio coincide',
-  noMatchDescription: 'Ningún nombre de ejercicio coincide con «{query}». Prueba otra búsqueda.',
-  restSeconds: 'descanso {seconds} s',
   editTitle: 'Editar ejercicio',
   addTitle: 'Añadir un ejercicio',
   formDescription: 'Introduce el nombre, el grupo muscular y la categoría.',
@@ -90,9 +84,6 @@ export const exercises = {
     noGym: 'Guarda un gimnasio y su equipo para ver solo los ejercicios que puedes hacer allí.',
     manageGyms: 'Gimnasios y equipo',
     clear: 'Quitar filtros',
-    noResultsTitle: 'Ningún ejercicio coincide con estos filtros',
-    noResultsDescription:
-      'Nada en el catálogo coincide a la vez con la búsqueda, los músculos y el equipo del gimnasio.',
     resultCount:
       '{count, plural, =0 {Ningún ejercicio mostrado.} one {# ejercicio mostrado.} other {# ejercicios mostrados.}}',
   },

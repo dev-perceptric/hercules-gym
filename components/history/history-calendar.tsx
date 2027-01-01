@@ -4,10 +4,9 @@ import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
-import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, Dumbbell } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import {
   buildMonthGrid,
@@ -156,129 +155,115 @@ export function HistoryCalendar({
   }
 
   return (
-    <div className="flex flex-col gap-4" aria-busy={isPending}>
-      <Card className={cn('overflow-hidden transition-opacity', isPending && 'opacity-60')}>
-        <CardContent className="p-3 sm:p-4">
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              onClick={() => navigateToMonth(-1)}
-              disabled={isPending}
-              aria-label={t('previousMonth')}
-            >
-              <ChevronLeft className="size-5" />
-            </Button>
-            <div className="min-w-0 text-center">
-              <div className="truncate text-lg font-semibold first-letter:uppercase">
-                {monthLabel}
-              </div>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="h-7 px-2 text-xs"
-                onClick={goToToday}
-                disabled={isPending}
-              >
-                {t('today')}
-              </Button>
+    <div className="flex flex-col gap-10" aria-busy={isPending}>
+      <div className={cn('transition-opacity', isPending && 'opacity-60')}>
+        <div className="mb-6 flex items-center justify-between gap-2">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={() => navigateToMonth(-1)}
+            disabled={isPending}
+            aria-label={t('previousMonth')}
+          >
+            <ChevronLeft className="size-5" />
+          </Button>
+          <div className="min-w-0 text-center">
+            <div className="truncate text-lg font-semibold first-letter:uppercase">
+              {monthLabel}
             </div>
             <Button
               type="button"
-              variant="outline"
-              size="icon"
-              onClick={() => navigateToMonth(1)}
+              variant="ghost"
+              size="sm"
+              className="h-7 px-2 text-xs"
+              onClick={goToToday}
               disabled={isPending}
-              aria-label={t('nextMonth')}
             >
-              <ChevronRight className="size-5" />
+              {t('today')}
             </Button>
           </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={() => navigateToMonth(1)}
+            disabled={isPending}
+            aria-label={t('nextMonth')}
+          >
+            <ChevronRight className="size-5" />
+          </Button>
+        </div>
 
-          <div className="grid grid-cols-7 text-center" aria-label={monthLabel}>
-            {weekdayLabels.map((label, index) => (
-              <div
-                key={`${label}-${index}`}
-                className="pb-2 text-xs font-medium uppercase text-muted-foreground"
+        <div className="grid grid-cols-7 text-center" aria-label={monthLabel}>
+          {weekdayLabels.map((label, index) => (
+            <div
+              key={`${label}-${index}`}
+              className="pb-2 text-xs font-medium uppercase text-muted-foreground"
+            >
+              {label}
+            </div>
+          ))}
+          {cells.map((cell, index) => {
+            if (!cell.dateKey || !cell.dayNumber) {
+              return <div key={`blank-${index}`} className="aspect-square min-h-11" aria-hidden />;
+            }
+
+            const daySessions = sessionsByDate.get(cell.dateKey) ?? [];
+            const isToday = cell.dateKey === todayKey;
+            const isSelected = cell.dateKey === selectedDate;
+            const dateLabel = format.dateTime(dateKeyToUtcDate(cell.dateKey), {
+              ...DATE_LABEL_FORMAT,
+            });
+            const accessibleLabel = daySessions.length
+              ? `${dateLabel}, ${t('workoutCount', { count: daySessions.length })}`
+              : dateLabel;
+
+            return (
+              <button
+                key={cell.dateKey}
+                type="button"
+                aria-label={accessibleLabel}
+                aria-pressed={isSelected}
+                onClick={() => selectDay(cell.dateKey!)}
+                className={cn(
+                  'relative flex aspect-square min-h-11 flex-col items-center justify-center rounded-lg border border-transparent text-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  isToday && 'border-brand font-semibold',
+                  isSelected && 'bg-primary text-primary-foreground hover:bg-primary/90',
+                )}
               >
-                {label}
-              </div>
-            ))}
-            {cells.map((cell, index) => {
-              if (!cell.dateKey || !cell.dayNumber) {
-                return (
-                  <div key={`blank-${index}`} className="aspect-square min-h-11" aria-hidden />
-                );
-              }
+                <span>{cell.dayNumber}</span>
+                {daySessions.length > 0 && (
+                  <span
+                    className={cn(
+                      'mt-0.5 flex min-h-3 min-w-3 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold leading-3 text-primary-foreground',
+                      isSelected && 'bg-primary-foreground text-primary',
+                    )}
+                    aria-hidden
+                  >
+                    {daySessions.length > 1 ? daySessions.length : ''}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-              const daySessions = sessionsByDate.get(cell.dateKey) ?? [];
-              const isToday = cell.dateKey === todayKey;
-              const isSelected = cell.dateKey === selectedDate;
-              const dateLabel = format.dateTime(dateKeyToUtcDate(cell.dateKey), {
-                ...DATE_LABEL_FORMAT,
-              });
-              const accessibleLabel = daySessions.length
-                ? `${dateLabel}, ${t('workoutCount', { count: daySessions.length })}`
-                : dateLabel;
-
-              return (
-                <button
-                  key={cell.dateKey}
-                  type="button"
-                  aria-label={accessibleLabel}
-                  aria-pressed={isSelected}
-                  onClick={() => selectDay(cell.dateKey!)}
-                  className={cn(
-                    'relative flex aspect-square min-h-11 flex-col items-center justify-center rounded-lg border border-transparent text-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    isToday && 'border-brand font-semibold',
-                    isSelected && 'bg-primary text-primary-foreground hover:bg-primary/90',
-                  )}
-                >
-                  <span>{cell.dayNumber}</span>
-                  {daySessions.length > 0 && (
-                    <span
-                      className={cn(
-                        'mt-0.5 flex min-h-3 min-w-3 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold leading-3 text-primary-foreground',
-                        isSelected && 'bg-primary-foreground text-primary',
-                      )}
-                      aria-hidden
-                    >
-                      {daySessions.length > 1 ? daySessions.length : ''}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </CardContent>
-      </Card>
-
-      {filteredEmpty && (
-        <Card>
-          <CardContent className="py-4 text-center text-sm text-muted-foreground">
-            {history('noFiltered')}
-          </CardContent>
-        </Card>
-      )}
+      {filteredEmpty && <p className="text-muted-foreground">{history('noFiltered')}</p>}
 
       <section className="flex flex-col gap-2" aria-labelledby="selected-day-heading">
-        <div className="flex items-center gap-2">
-          <CalendarDays className="size-5 text-muted-foreground" />
-          <h2 id="selected-day-heading" className="text-lg font-semibold first-letter:uppercase">
+        <div className="flex items-center gap-3">
+          <CalendarDays className="size-5 text-brand" aria-hidden />
+          <h2 id="selected-day-heading" className="text-xl font-semibold first-letter:uppercase">
             {selectedDateLabel}
           </h2>
         </div>
 
         {selectedSessions.length === 0 ? (
-          <Card>
-            <CardContent className="py-6 text-center text-sm text-muted-foreground">
-              {t('noSessions')}
-            </CardContent>
-          </Card>
+          <p className="text-muted-foreground">{t('noSessions')}</p>
         ) : (
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col divide-y divide-border">
             {selectedSessions.map((session) => {
               const returnParams = new URLSearchParams({ month: monthKey, day: selectedDate });
               if (selectedProgramId) returnParams.set('programId', selectedProgramId);
@@ -287,53 +272,30 @@ export function HistoryCalendar({
                 <li key={session.id}>
                   <Link
                     href={`/history/${session.id}?${returnParams.toString()}`}
-                    className="block"
+                    className="flex min-h-20 items-center gap-4 py-4"
                   >
-                    <Card className="transition-colors hover:bg-accent/40">
-                      <CardContent className="flex items-center justify-between gap-3 p-4">
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-base font-medium">{session.title}</p>
-                          <p className="mt-0.5 text-xs text-muted-foreground">
-                            {format.dateTime(new Date(session.startedAt), {
-                              hour: '2-digit',
-                              minute: '2-digit',
-                              timeZone,
-                            })}
-                          </p>
-                          <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
-                            {session.programName && (
-                              <Badge variant="secondary">{session.programName}</Badge>
-                            )}
-                            {session.loggedByAgent && (
-                              <Badge variant="outline">{history('loggedByAgent')}</Badge>
-                            )}
-                            {session.cardioDistanceLabel && (
-                              <Badge variant="outline">{session.cardioDistanceLabel}</Badge>
-                            )}
-                            {session.cardioDurationLabel && (
-                              <Badge variant="outline">{session.cardioDurationLabel}</Badge>
-                            )}
-                            {session.cardioHeartRateLabel && (
-                              <Badge variant="outline">{session.cardioHeartRateLabel}</Badge>
-                            )}
-                            {!session.cardioDurationLabel && (
-                              <>
-                                <Badge variant="outline">
-                                  {common('counts.sets', { count: session.workingSets })}
-                                </Badge>
-                                {session.volumeLabel && (
-                                  <Badge variant="outline">{session.volumeLabel}</Badge>
-                                )}
-                                {session.durationLabel && (
-                                  <Badge variant="outline">{session.durationLabel}</Badge>
-                                )}
-                              </>
-                            )}
-                          </div>
-                        </div>
-                        <ChevronRight className="size-5 shrink-0 text-muted-foreground" />
-                      </CardContent>
-                    </Card>
+                    <Dumbbell className="size-5 shrink-0 text-brand" aria-hidden />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-lg font-semibold">{session.title}</span>
+                      <span className="block text-sm text-muted-foreground">
+                        {[
+                          session.cardioDistanceLabel,
+                          session.cardioDurationLabel ?? session.durationLabel,
+                          session.cardioHeartRateLabel,
+                          session.cardioDurationLabel
+                            ? null
+                            : common('counts.sets', { count: session.workingSets }),
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </span>
+                      {session.loggedByAgent && (
+                        <Badge variant="secondary" className="mt-2">
+                          {history('loggedByAgent')}
+                        </Badge>
+                      )}
+                    </span>
+                    <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
                   </Link>
                 </li>
               );

@@ -4,11 +4,10 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Target } from 'lucide-react';
+import { Pencil, Plus, Target, Trash2 } from 'lucide-react';
 import type { WeightUnit } from '@/lib/prisma-client';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
@@ -20,7 +19,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { goalProgress, goalTargetE1RM } from '@/lib/goals';
-import { formatWeight, fromDisplayWeight, roundWeight, toDisplayWeight, unitLabel } from '@/lib/units';
+import { Fold } from '@/components/shared/headings';
+import {
+  formatWeight,
+  fromDisplayWeight,
+  roundWeight,
+  toDisplayWeight,
+  unitLabel,
+} from '@/lib/units';
 
 // One active goal per exercise, as served by the goals API. achievedAt is
 // serialized to an ISO string by the Server Component boundary.
@@ -50,6 +56,7 @@ export function ExerciseGoalCard({
   unit,
 }: Props) {
   const t = useTranslations('progress.goal');
+  const headings = useTranslations('headings');
   const common = useTranslations('common');
   const locale = useLocale();
   const router = useRouter();
@@ -59,16 +66,12 @@ export function ExerciseGoalCard({
   const [weightField, setWeightField] = useState('');
   const [repsField, setRepsField] = useState('');
 
-  const target = goal
-    ? { targetWeight: goal.targetWeight, targetReps: goal.targetReps }
-    : null;
+  const target = goal ? { targetWeight: goal.targetWeight, targetReps: goal.targetReps } : null;
   const progress = target ? goalProgress(bestE1RM, target) : 0;
   const achieved = goal?.achievedAt != null;
 
   function openDialog() {
-    setWeightField(
-      goal ? String(roundWeight(toDisplayWeight(goal.targetWeight, unit), 1)) : '',
-    );
+    setWeightField(goal ? String(roundWeight(toDisplayWeight(goal.targetWeight, unit), 1)) : '');
     setRepsField(goal ? String(goal.targetReps) : '');
     setOpen(true);
   }
@@ -122,71 +125,56 @@ export function ExerciseGoalCard({
   }
 
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-base font-semibold">
-            <Target className="size-4" />
-            {t('title', { exercise: exerciseName })}
-          </h2>
-          <div className="flex items-center gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={openDialog}>
-              {goal ? t('edit') : t('set')}
-            </Button>
-            {goal && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={removeGoal}
-                disabled={busy}
-              >
-                {t('remove')}
-              </Button>
+    <Fold
+      icon={Target}
+      title={headings('goal')}
+      value={
+        goal ? `${formatWeight(goal.targetWeight, unit, { locale })} × ${goal.targetReps}` : null
+      }
+    >
+      {!goal || !target ? (
+        <Button type="button" onClick={openDialog} className="h-14 text-base">
+          <Plus aria-hidden />
+          {common('actions.add')}
+        </Button>
+      ) : (
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span className="font-medium">
+              {t('target', {
+                weight: formatWeight(goal.targetWeight, unit, { locale }),
+                reps: goal.targetReps,
+              })}
+            </span>
+            {achieved && (
+              <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">
+                {t('achieved')}
+              </Badge>
             )}
           </div>
-        </div>
-      </CardHeader>
-      <CardContent>
-        {!goal || !target ? (
-          <p className="text-sm text-muted-foreground">
-            {t('empty')}
+          <Progress value={Math.round(progress * 100)} aria-label={t('progressAria')} />
+          <p className="flex justify-between text-sm tabular-nums text-muted-foreground">
+            <span>{formatWeight(bestE1RM, unit, { locale })}</span>
+            <span>{formatWeight(goalTargetE1RM(target), unit, { locale })}</span>
           </p>
-        ) : (
-          <div className="flex flex-col gap-2">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-              <span className="font-medium">
-                {t('target', {
-                  weight: formatWeight(goal.targetWeight, unit, { locale }),
-                  reps: goal.targetReps,
-                })}
-              </span>
-              {achieved && (
-                <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">
-                  {t('achieved')}
-                </Badge>
-              )}
-            </div>
-            <Progress
-              value={Math.round(progress * 100)}
-              aria-label={t('progressAria')}
-            />
-            <p className="text-xs text-muted-foreground">
-              {t('progress', {
-                percent: Math.round(progress * 100),
-                best: formatWeight(bestE1RM, unit, { locale }),
-                target: formatWeight(goalTargetE1RM(target), unit, { locale }),
-              })}
-            </p>
+          <div className="mt-4 flex gap-3">
+            <Button type="button" variant="secondary" onClick={openDialog}>
+              <Pencil aria-hidden />
+              {common('actions.edit')}
+            </Button>
+            <Button type="button" variant="ghost" onClick={removeGoal} disabled={busy}>
+              <Trash2 aria-hidden />
+              {common('actions.remove')}
+            </Button>
           </div>
-        )}
-      </CardContent>
+        </div>
+      )}
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              {goal ? t('edit') : t('set')} - {exerciseName}
+              {headings('goal')}: {exerciseName}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
@@ -202,9 +190,7 @@ export function ExerciseGoalCard({
                 onChange={(e) => setWeightField(e.target.value)}
               />
               {usesBodyweight && (
-                <p className="text-xs text-muted-foreground">
-                  {t('bodyweightHelp')}
-                </p>
+                <p className="text-sm text-muted-foreground">{t('bodyweightHelp')}</p>
               )}
             </div>
             <div className="space-y-2">
@@ -224,11 +210,11 @@ export function ExerciseGoalCard({
               {common('actions.cancel')}
             </Button>
             <Button type="button" onClick={saveGoal} disabled={busy}>
-              {busy ? common('actions.saving') : t('save')}
+              {busy ? common('actions.saving') : common('actions.save')}
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </Card>
+    </Fold>
   );
 }

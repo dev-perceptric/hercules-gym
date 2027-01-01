@@ -14,13 +14,17 @@ export function StartWorkoutButton({
   gymId,
   disabled,
   variant = 'default',
+  label,
 }: {
   workoutId?: string;
   gymId?: string | null;
   disabled?: boolean;
   variant?: 'default' | 'outline';
+  // In a list: a round play button, named after what it starts.
+  label?: string;
 }) {
   const t = useTranslations('session');
+  const common = useTranslations('common');
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -41,15 +45,29 @@ export function StartWorkoutButton({
     });
   }
 
+  if (label) {
+    return (
+      <Button
+        onClick={handleStart}
+        disabled={disabled || isPending}
+        variant={variant}
+        aria-label={`${common('actions.start')}: ${label}`}
+        className="size-12 shrink-0 rounded-full p-0"
+      >
+        <Play className="fill-current" aria-hidden />
+      </Button>
+    );
+  }
+
   return (
     <Button
       onClick={handleStart}
       disabled={disabled || isPending}
       variant={variant}
-      className="min-h-tap w-full text-base"
+      className="min-h-tap w-full text-lg font-semibold"
     >
-      <Play className="size-5" />
-      <span className="ml-2">{isPending ? t('starting') : workoutId ? t('startThis') : t('startEmpty')}</span>
+      <Play className="fill-current" aria-hidden />
+      {common('actions.start')}
     </Button>
   );
 }

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openFold } from './helpers';
 
 // Machine settings of a cardio exercise (issue #558, slice 3): an optional
 // speed, incline and resistance level, prescribed in a program and logged in
@@ -101,7 +102,7 @@ test('a treadmill exercise is prescribed and logged with its speed and incline',
   expect(sessionRes.ok()).toBeTruthy();
   const session = await sessionRes.json();
   await page.goto(`/session/${session.id}`);
-  await expect(page.getByText('Target: 20 min · 5 km/h · 2% incline', { exact: true })).toBeVisible();
+  await expect(page.getByText('20 min · 5 km/h · 2% incline', { exact: true })).toBeVisible();
   await expect(page.locator('#cardio-duration')).toHaveValue('20:00');
   const loggedSpeed = page.getByLabel('Speed (km/h)');
   const loggedIncline = page.getByLabel('Incline (%)');
@@ -110,14 +111,14 @@ test('a treadmill exercise is prescribed and logged with its speed and incline',
   await expect(page.getByLabel('Level', { exact: true })).toHaveValue('');
 
   // A setting out of bounds blocks the log.
+  await openFold(page, 'More');
   await loggedIncline.fill('99');
   await expect(page.getByRole('button', { name: /log the set/i })).toBeDisabled();
 
   // The belt ended up a little steeper than planned: log what was done.
   await loggedIncline.fill('2.5');
   const logged = page.waitForResponse(
-    (res) =>
-      res.request().method() === 'POST' && /\/api\/sessions\/[^/]+\/sets$/.test(res.url()),
+    (res) => res.request().method() === 'POST' && /\/api\/sessions\/[^/]+\/sets$/.test(res.url()),
   );
   await page.getByRole('button', { name: /log the set/i }).click();
   const loggedRes = await logged;

@@ -4,39 +4,26 @@ import type { MessageShape } from '@/i18n/message-types';
 export const coach = {
   title: 'Coach',
   description: 'Wekelijkse AI-terugblik op je training.',
-  chatTitle: 'Chat',
-  chatDescription: 'Praat met je coach, met je trainingsgegevens erbij.',
   conversation: 'Gesprek',
   client: {
     generating: 'Bezig met genereren (10-20 s)...',
-    request: 'Vraag een weekterugblik aan',
     empty: 'Nog geen terugblik. Vraag hierboven je eerste aan.',
     unknownError: 'Onbekende fout',
     tooManyDebriefs: 'Je hebt te veel terugblikken aangevraagd. Probeer het later opnieuw.',
     keyMissing: '{provider}-sleutel ontbreekt',
-    keySetup: 'Stel {variable} in .env in om de coach te gebruiken.',
     applied: 'Toegepast',
-    debriefFrom: 'Terugblik van {date}',
     weekOf: 'Week van {date}',
   },
   chat: {
-    apiKey: 'Stel {variable} in .env in om de chat te gebruiken.',
     liveSession: 'Live sessie gekoppeld.',
     new: 'Nieuw',
     placeholder: 'Bericht aan je coach...',
     send: 'Versturen',
-    liveSessionDescription:
-      'De coach ziet de sets die je tot nu toe hebt gelogd en de doelen van het programma voor deze training.',
-    emptySession:
-      'Vraag tijdens je training? Vraag naar je volgende set, een gewicht dat niet goed voelt of een andere oefening.',
     empty:
       'Vraag naar het doorbreken van een plateau, trainingsvolume, progressie, herstel of aanpassingen bij een blessure.',
-    advisory:
-      "De chat geeft advies maar kan je gegevens niet wijzigen. Pas wijzigingen zelf toe op de pagina Programma's of via de weekterugblik.",
   },
   context: {
     title: 'Wat je coach ziet',
-    teaser: 'De trainingscontext achter elke terugblik. Tik om uit te klappen.',
     history: 'Trainingsgeschiedenis',
     goals: 'Doelen',
     achieved: 'behaald',

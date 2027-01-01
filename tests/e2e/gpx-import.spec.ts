@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openFold } from './helpers';
 
 // GPX cardio import (issue #204): switch the settings import section to GPX,
 // upload a route file, check the dry-run preview, confirm, and find the
@@ -34,12 +35,11 @@ test('a lifter can import a GPX activity as a cardio session', async ({ page }) 
   expect(registerRes.ok()).toBeTruthy();
 
   await page.goto('/settings');
-  await expect(page.getByText('Import from Strong')).toBeVisible();
+  const section = await openFold(page, 'Import');
 
   // Switch the source to GPX: the copy flips to the cardio activity import.
-  await page.getByLabel('Source app').click();
+  await section.getByRole('combobox', { name: 'Import' }).click();
   await page.getByRole('option', { name: 'GPX file' }).click();
-  await expect(page.getByText('Import a GPX activity')).toBeVisible();
 
   // Upload the file: the dry-run preview appears, nothing imported yet.
   await page.locator('input[type="file"][accept^=".gpx"]').setInputFiles({
@@ -66,7 +66,7 @@ test('a lifter can import a GPX activity as a cardio session', async ({ page }) 
   // HR), not an empty "Free session - 0 kg vol" row.
   await expect(page.getByText('Running')).toBeVisible();
   await expect(page.getByText('155 bpm')).toBeVisible();
-  await expect(page.getByText('Free session')).toHaveCount(0);
+  await expect(page.getByText('Free workout')).toHaveCount(0);
 
   // The session detail shows the cardio set with its average heart rate, plus
   // the heart-rate-over-time chart built from the trackpoints (issue #259).

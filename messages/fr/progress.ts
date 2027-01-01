@@ -4,20 +4,12 @@ import type { MessageShape } from '@/i18n/message-types';
 export const progress = {
   title: 'Progrès',
   emptyTitle: 'Rien à afficher pour l’instant',
-  emptyDescription:
-    'Enregistrez quelques séances et vos graphiques et records apparaîtront ici, sur les {weeks} dernières semaines.',
-  firstSession: 'Enregistrer votre première séance',
   dashboard: {
-    maxLoad: 'Charge max et 1RM estimé',
     chooseExercise: 'Choisir un exercice',
     maxLoadSeries: 'Charge max ({unit})',
     oneRmSeries: '1RM estimé ({unit})',
-    trainingLoads: 'Charges d’entraînement',
     load: 'Charge',
-    weeklyVolume: 'Volume hebdomadaire par groupe musculaire',
     stalled: 'Exercices qui stagnent',
-    landmarks: 'Repères de volume',
-    recap: 'Bilan des 12 dernières semaines',
     exercise: 'Exercice',
     sessions: 'Séances',
     loadRange: 'Charge début → fin',
@@ -25,23 +17,11 @@ export const progress = {
     inRange: 'Dans la zone',
     aboveMrv: 'Au-dessus du MRV',
     noProgress: 'Aucun progrès de 1RM estimé sur les {count} dernières séances.',
-    noProgressAdvice:
-      'Aucun progrès de 1RM estimé sur les {count} dernières séances. Envisagez une décharge, un changement de fourchette de reps ou un autre exercice.',
-    noExerciseData: 'Aucune donnée pour cet exercice.',
     show: 'Afficher',
     hide: 'Masquer',
-    loadingDescription:
-      'Pourcentages de votre meilleur 1RM estimé ({value}), arrondis à un incrément chargeable. Aide à la planification, pas une prescription.',
     oneRmPercent: '% du e1RM',
-    weeklyVolumeDescription: 'Volume = somme de charge × reps (séries effectives uniquement).',
-    noWeeklyData: 'Aucune donnée hebdomadaire.',
     weekLabel: 'S{week}',
-    landmarksDescription:
-      'Séries effectives en {week} par rapport à votre zone de référence (MEV-MRV) par groupe musculaire. Par défaut {mev}-{mrv} séries/semaine ; modifiez un groupe pour définir la vôtre. Heuristique générale d’hypertrophie, pas une prescription.',
-    custom: 'personnalisé',
     default: 'défaut',
-    frequency: '{count}x/semaine',
-    noRecapData: 'Aucun exercice avec assez de données.',
     stalledBadge: 'Stagne',
     deltaLoad: 'Δ charge',
   },
@@ -49,14 +29,9 @@ export const progress = {
     title: 'Poids corporel',
     current: 'Actuel : {weight}',
     label: 'Poids corporel ({unit})',
-    log: 'Enregistrer',
     empty:
       'Aucun poids enregistré pour l’instant. Enregistrez une première mesure pour démarrer la courbe.',
-    second: 'Enregistrez une deuxième mesure pour voir la tendance.',
-    onDate: 'le {date}',
     goalLabel: 'Objectif ({unit})',
-    goalSet: 'Fixer l’objectif',
-    goalRemove: 'Retirer l’objectif',
     goalLine: 'Objectif',
     goal: 'Objectif : {weight}',
     goalToLose: 'encore {weight} à perdre',
@@ -73,10 +48,7 @@ export const progress = {
     title: 'Mensurations',
     site: 'Zone',
     value: 'Valeur ({unit})',
-    log: 'Enregistrer',
     empty: 'Aucune mesure de {site} pour l’instant. Enregistrez-en une pour démarrer la courbe.',
-    second: 'Enregistrez une deuxième mesure de {site} pour voir la tendance.',
-    onDate: 'le {date}',
     invalid: 'Saisissez une mesure positive.',
     logged: 'Mesure enregistrée.',
     logError: 'Impossible d’enregistrer la mesure.',
@@ -107,22 +79,12 @@ export const progress = {
       'Cette semaine : {minutes} min{distance, select, none {} other { · {distance} {unit}}}{current, select, none {} other { · {sessions, plural, one {# séance} other {# séances}}}} · Total ({weeks} sem.) : {totalMinutes} min{totalDistance, select, none {} other {, {totalDistance} {unit}}}.',
   },
   deload: {
-    activeTitle: 'Semaine de décharge en cours',
-    activeDescription:
-      'Jusqu’au {date}, les charges suggérées sont environ 10 % plus légères. La progression normale reprend automatiquement ensuite.',
     end: 'Terminer la décharge maintenant',
-    dueTitle: 'Une semaine de décharge semble nécessaire',
-    dueDescription:
-      'Une décharge réduit les charges suggérées d’environ 10 % pendant 7 jours, puis la progression normale reprend. Vous pouvez y mettre fin plus tôt.',
     start: 'Démarrer une semaine de décharge',
     started: 'Semaine de décharge démarrée. Les charges suggérées baissent pendant 7 jours.',
     ended: 'Décharge terminée. Les suggestions reviennent à la progression normale.',
     startError: 'Impossible de démarrer la semaine de décharge.',
     endError: 'Impossible de terminer la décharge.',
-    stalledReason:
-      '{count, plural, one {# exercice stagne : {names}.} other {# exercices stagnent : {names}.}}',
-    readinessReason:
-      'Votre forme est en moyenne à {average}/5 sur {checkins, plural, one {votre dernier bilan} other {vos # derniers bilans}}.',
   },
   records: {
     title: 'Records',
@@ -135,7 +97,7 @@ export const progress = {
     title: 'Régularité d’entraînement',
     description:
       'Jours d’entraînement par semaine sur les {weeks} dernières semaines{target, select, none {.} other { (objectif {target}/semaine).}}',
-    streak: 'série en cours ({weeks, plural, one {# semaine} other {# semaines}})',
+    streak: '{weeks, plural, one {semaine} other {semaines}}',
     aria: 'Jours d’entraînement par semaine',
     weekTitle:
       '{week} : {days, plural, one {# jour d’entraînement} other {# jours d’entraînement}}',
@@ -202,10 +164,8 @@ export const progress = {
   },
   photos: {
     title: 'Photos de progression',
-    photo: 'Photo',
     date: 'Date',
     note: 'Note (facultatif)',
-    notePlaceholder: 'ex. fin de sèche',
     chooseFirst: 'Choisissez d’abord une photo.',
     uploadError: 'Impossible d’envoyer la photo.',
     added: 'Photo ajoutée.',

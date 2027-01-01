@@ -4,39 +4,26 @@ import type { MessageShape } from '@/i18n/message-types';
 export const coach = {
   title: 'Coach',
   description: 'Resoconto settimanale del tuo allenamento con IA.',
-  chatTitle: 'Chat',
-  chatDescription: 'Parla con il tuo coach con i tuoi dati di allenamento come contesto.',
   conversation: 'Conversazione',
   client: {
     generating: 'Generazione in corso (10-20 s)...',
-    request: 'Richiedi un resoconto settimanale',
     empty: 'Ancora nessun resoconto. Richiedi il primo qui sopra.',
     unknownError: 'Errore sconosciuto',
     tooManyDebriefs: 'Hai chiesto troppi resoconti. Riprova più tardi.',
     keyMissing: 'Chiave {provider} mancante',
-    keySetup: 'Imposta {variable} in .env per attivare il coach.',
     applied: 'Applicato',
-    debriefFrom: 'Resoconto del {date}',
     weekOf: 'Settimana del {date}',
   },
   chat: {
-    apiKey: 'Imposta {variable} in .env per attivare la chat.',
     liveSession: 'Sessione in corso allegata.',
     new: 'Nuova',
     placeholder: 'Scrivi al tuo coach...',
     send: 'Invia',
-    liveSessionDescription:
-      'Il coach vede le serie registrate finora e gli obiettivi del programma per questo allenamento.',
-    emptySession:
-      'Una domanda a metà allenamento? Chiedi della prossima serie, di un carico che non ti convince o di un cambio di esercizio.',
     empty:
       'Chiedi come superare uno stallo, del volume di allenamento, della progressione, del recupero o di come adattarti a un infortunio.',
-    advisory:
-      'La chat dà consigli ma non può modificare i tuoi dati. Applica le modifiche tu stesso nella pagina Programmi o dal resoconto settimanale.',
   },
   context: {
     title: 'Cosa vede il tuo coach',
-    teaser: 'Il contesto di allenamento dietro ogni resoconto. Tocca per espandere.',
     history: 'Storico allenamenti',
     goals: 'Obiettivi',
     achieved: 'raggiunto',
@@ -67,7 +54,8 @@ export const coach = {
     title: 'Nota per il tuo coach',
     description:
       'Aggiungi il contesto che i dati di allenamento non mostrano, come un infortunio, una malattia o un viaggio.',
-    placeholder: 'Es. La spalla mi dà fastidio, questa settimana vacci piano con gli esercizi di spinta.',
+    placeholder:
+      'Es. La spalla mi dà fastidio, questa settimana vacci piano con gli esercizi di spinta.',
     clear: 'Cancella',
     save: 'Salva',
     saved: 'Nota salvata.',

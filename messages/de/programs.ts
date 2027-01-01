@@ -4,27 +4,10 @@ import type { MessageShape } from '@/i18n/message-types';
 export const programs = {
   title: 'Programme',
   count: '{count, plural, =0 {Keine Programme} one {# Programm} other {# Programme}}.',
-  generateWithAi: 'Mit AI generieren',
   create: 'Erstellen',
-  noProgram: 'Kein Programm',
-  noProgramDescription: 'Erstelle dein erstes Programm, damit du eine Einheit starten kannst.',
   active: 'Aktiv',
-  startedOn: '{phase} · gestartet am {date}',
-  listSummary:
-    '{workouts, plural, one {# Einheit} other {# Einheiten}} · {logged, plural, one {# geloggte Einheit} other {# geloggte Einheiten}}',
-  newProgram: 'Neues Programm',
-  startFromTemplate: 'Von Vorlage starten',
-  templateTeaser: 'Führe ein etabliertes Programm aus (5/3/1, GZCLP, nSuns, PPL, OK/UK).',
-  browse: 'Durchsuchen',
-  templateDescription:
-    'Instanziiere ein bekanntes Programm wie geschrieben. Der AI-Coach berät darin - er wird dein Programm nicht stillschweigend umstrukturieren.',
-  aiProgram: 'AI-Programm',
   programName: 'Programmname',
-  programNamePlaceholder: 'z.B. Hypertrophie 2026 - Phase 1',
   phase: 'Phase',
-  phasePlaceholder: 'z.B. Hypertrophie, Kraft, Metabolic',
-  descriptionOptional: 'Beschreibung (optional)',
-  createProgram: 'Programm erstellen',
   creating: 'Erstellt...',
   created: 'Programm erstellt.',
   updated: 'Programm aktualisiert.',
@@ -38,9 +21,7 @@ export const programs = {
   deactivate: 'Deaktivieren',
   editProgram: 'Programm bearbeiten',
   sessions: 'Einheiten',
-  addSession: 'Einheit hinzufügen',
   noSessions: 'Keine Einheiten',
-  noSessionsDescription: 'Füge eine erste Einheit hinzu, um dieses Programm zu strukturieren (z.B. Oberkörper, Unterkörper).',
   deleteTitle: 'Dieses Programm löschen?',
   deleteDescription:
     '"{name}" wird mit seinen Einheiten und programmierten Übungen gelöscht. Vergangene Trainingshistorie wird ohne zugeordnetes Programm behalten.',
@@ -50,7 +31,6 @@ export const programs = {
   duplicateError: 'Programm konnte nicht dupliziert werden.',
   copySuffix: '(Kopie)',
   templateCreated: 'Programm aus Vorlage erstellt.',
-  templateUse: 'Diese Vorlage verwenden',
   dayCount: '{count, plural, one {# Tag} other {# Tage}}',
   workout: {
     actions: 'Einheitsaktionen',
@@ -66,7 +46,6 @@ export const programs = {
     day: 'Tag (optional)',
     flexible: 'Flexibel',
     empty: 'Keine programmierten Übungen. Nutze die Schaltfläche unten, um welche hinzuzufügen.',
-    catalogEmpty: 'Der Katalog ist leer. Füge zuerst eine Übung im Katalog hinzu.',
     supersetUpdateError: 'Supersatz konnte nicht aktualisiert werden.',
     reorderError: 'Die neue Reihenfolge konnte nicht gespeichert werden.',
     reorderStale:
@@ -100,9 +79,8 @@ export const programs = {
     autoregulationMode: 'Nächster-Satz-Modus',
     preserveRir: 'RIR beibehalten',
     preserveReps: 'Wiederholungen beibehalten',
-    preserveRirShort: 'RIR auto',
-    preserveRepsShort: 'Wdh. auto',
-    preserveRirHelp: 'Anstrengung stabil halten; Wiederholungen können abnehmen, wenn Ermüdung zunimmt.',
+    preserveRirHelp:
+      'Anstrengung stabil halten; Wiederholungen können abnehmen, wenn Ermüdung zunimmt.',
     preserveRepsHelp: 'Wiederholungen stabil halten; Gewicht kann abnehmen, wenn Ermüdung zunimmt.',
     fatigueRate: 'Ermüdung pro Satz',
     loadAdjustment: 'Gewichtsänderung pro Wiederholung (%)',
@@ -118,7 +96,6 @@ export const programs = {
     unpair: 'Supersatz auflösen',
     superset: 'Supersatz {label}',
     prescription: '{sets} Sätze × {reps} Wdh. · {effort} · Pause {seconds}s',
-    tempoValue: ' · Tempo {tempo}',
     cardioDuration: 'Dauer (Min.)',
     cardioDistance: 'Distanz ({unit}, optional)',
     cardioDurationError: 'Gib eine Dauer in Minuten ein, höchstens 1440.',
@@ -129,7 +106,8 @@ export const programs = {
     cardioResistance: 'Widerstandsstufe (optional)',
     cardioSpeedError: 'Gib eine Geschwindigkeit bis {max} {unit} ein oder lass das Feld leer.',
     cardioInclineError: 'Gib eine Steigung von {min} bis {max} % ein oder lass das Feld leer.',
-    cardioResistanceError: 'Gib eine ganzzahlige Stufe von {min} bis {max} ein oder lass das Feld leer.',
+    cardioResistanceError:
+      'Gib eine ganzzahlige Stufe von {min} bis {max} ein oder lass das Feld leer.',
     cardioRpe: 'Ziel-RPE (1-10, optional)',
     cardioRpeHint: '1 ist sehr leicht, 10 ist maximale Anstrengung.',
     cardioHrMin: 'Herzfrequenz von (bpm, optional)',
@@ -165,17 +143,13 @@ export const programs = {
       'Beschreibe dein Ziel, Zeitplan, Erfahrung und Einschränkungen. Du kannst das Ergebnis vor dem Speichern bearbeiten.',
     placeholder:
       'z.B. Hypertrophie, 4 Einheiten/Woche, OK/UK-Split, mit eingeschränktem Überkopfdrücken.',
-    generating: 'Generiert (10-30s)...',
     review: 'Überprüfen und bearbeiten',
-    reviewDescription: 'Passe alles an, dann erstelle das Programm. Es startet inaktiv.',
     generationError: 'Generierung fehlgeschlagen.',
     saveError: 'Generiertes Programm konnte nicht gespeichert werden.',
     removeWorkout: 'Workout entfernen',
     removeExercise: 'Übung entfernen',
     adjustedTitle:
       '{count, plural, one {# Wert angepasst} other {# Werte angepasst}}, damit sie in die erlaubten Bereiche passen',
-    adjustedDescription:
-      'Die KI hat Werte geliefert, die Hercules Gym nicht akzeptiert. Jeder wurde auf den nächsten erlaubten Wert gesetzt, nie auf eine schwerere Vorgabe. Prüfe sie, bevor du das Programm erstellst.',
     adjustedItem: '{workout} / {exercise} - {field}: {received} → {used}',
   },
 } satisfies MessageShape<typeof english>;

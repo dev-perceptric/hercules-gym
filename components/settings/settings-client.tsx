@@ -6,14 +6,15 @@ import { useTranslations } from 'next-intl';
 import {
   Activity,
   Languages,
+  Monitor,
   Moon,
+  Palette,
   Smartphone,
   Sun,
+  Timer,
   Volume2,
-  Monitor,
   Zap,
 } from 'lucide-react';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
 import {
@@ -22,13 +23,13 @@ import {
   savePreferences,
   type UserPreferences,
 } from '@/lib/preferences';
-import { BackupSection } from './backup-section';
 import { PalettePicker } from './palette-picker';
-import { PlateFallbackSection } from './plate-fallback-section';
+import { Fold } from '@/components/shared/headings';
 import { LanguageSelector } from '@/components/shared/language-selector';
 
 export function SettingsClient() {
   const t = useTranslations('settings');
+  const headings = useTranslations('headings');
   const common = useTranslations('common');
   const { theme, setTheme } = useTheme();
   const [prefs, setPrefs] = useState<UserPreferences>(DEFAULT_PREFERENCES);
@@ -53,95 +54,67 @@ export function SettingsClient() {
 
   return (
     <>
-      <Card>
-        <CardHeader className="pb-3">
-          <h2 className="flex items-center gap-2 text-base font-semibold">
-            <Languages className="size-4" />
-            {common('language.label')}
-          </h2>
-          <p className="text-xs text-muted-foreground">{common('language.description')}</p>
-        </CardHeader>
-        <CardContent>
-          <LanguageSelector showLabel />
-        </CardContent>
-      </Card>
+      <Fold icon={Languages} title={headings('language')}>
+        <LanguageSelector showLabel />
+      </Fold>
 
-      <Card>
-        <CardHeader className="pb-3">
-          <h2 className="text-base font-semibold">{t('appearance')}</h2>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
-          <PalettePicker />
-          <div className="grid grid-cols-3 gap-2">
-            <ThemeChoice
-              current={shownTheme}
-              value="dark"
-              icon={<Moon className="size-4" />}
-              label={common('theme.dark')}
-              onClick={() => setTheme('dark')}
-            />
-            <ThemeChoice
-              current={shownTheme}
-              value="light"
-              icon={<Sun className="size-4" />}
-              label={common('theme.light')}
-              onClick={() => setTheme('light')}
-            />
-            <ThemeChoice
-              current={shownTheme}
-              value="system"
-              icon={<Monitor className="size-4" />}
-              label={common('theme.system')}
-              onClick={() => setTheme('system')}
-            />
-          </div>
-        </CardContent>
-      </Card>
+      <Fold icon={Palette} title={headings('theme')}>
+        <PalettePicker />
+        <div className="grid grid-cols-3 gap-2">
+          <ThemeChoice
+            current={shownTheme}
+            value="dark"
+            icon={<Moon className="size-5" />}
+            label={common('theme.dark')}
+            onClick={() => setTheme('dark')}
+          />
+          <ThemeChoice
+            current={shownTheme}
+            value="light"
+            icon={<Sun className="size-5" />}
+            label={common('theme.light')}
+            onClick={() => setTheme('light')}
+          />
+          <ThemeChoice
+            current={shownTheme}
+            value="system"
+            icon={<Monitor className="size-5" />}
+            label={common('theme.system')}
+            onClick={() => setTheme('system')}
+          />
+        </div>
+      </Fold>
 
-      <Card>
-        <CardHeader className="pb-3">
-          <h2 className="text-base font-semibold">{t('session')}</h2>
-          <p className="text-xs text-muted-foreground">{t('deviceOnly')}</p>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3">
-          <PrefRow
-            icon={<Smartphone className="size-4" />}
-            label={t('vibration')}
-            description={t('vibrationDescription')}
-            checked={prefs.vibration}
-            onChange={(v) => update('vibration', v)}
-            disabled={!hydrated}
-          />
-          <PrefRow
-            icon={<Volume2 className="size-4" />}
-            label={t('timerSound')}
-            description={t('timerSoundDescription')}
-            checked={prefs.restTimerSound}
-            onChange={(v) => update('restTimerSound', v)}
-            disabled={!hydrated}
-          />
-          <PrefRow
-            icon={<Zap className="size-4" />}
-            label={t('restFlash')}
-            description={t('restFlashDescription')}
-            checked={prefs.restEndFlash}
-            onChange={(v) => update('restEndFlash', v)}
-            disabled={!hydrated}
-          />
-          <PrefRow
-            icon={<Activity className="size-4" />}
-            label={t('readiness')}
-            description={t('readinessDescription')}
-            checked={prefs.readinessAutoRegulation}
-            onChange={(v) => update('readinessAutoRegulation', v)}
-            disabled={!hydrated}
-          />
-        </CardContent>
-      </Card>
-
-      <PlateFallbackSection />
-
-      <BackupSection />
+      <Fold icon={Timer} title={headings('timer')}>
+        <PrefRow
+          icon={<Smartphone className="size-5" />}
+          label={t('vibration')}
+          checked={prefs.vibration}
+          onChange={(v) => update('vibration', v)}
+          disabled={!hydrated}
+        />
+        <PrefRow
+          icon={<Volume2 className="size-5" />}
+          label={t('timerSound')}
+          checked={prefs.restTimerSound}
+          onChange={(v) => update('restTimerSound', v)}
+          disabled={!hydrated}
+        />
+        <PrefRow
+          icon={<Zap className="size-5" />}
+          label={t('restFlash')}
+          checked={prefs.restEndFlash}
+          onChange={(v) => update('restEndFlash', v)}
+          disabled={!hydrated}
+        />
+        <PrefRow
+          icon={<Activity className="size-5" />}
+          label={t('readiness')}
+          checked={prefs.readinessAutoRegulation}
+          onChange={(v) => update('readinessAutoRegulation', v)}
+          disabled={!hydrated}
+        />
+      </Fold>
     </>
   );
 }
@@ -177,25 +150,22 @@ function ThemeChoice({
 function PrefRow({
   icon,
   label,
-  description,
   checked,
   onChange,
   disabled,
 }: {
   icon: React.ReactNode;
   label: string;
-  description: string;
   checked: boolean;
   onChange: (v: boolean) => void;
   disabled?: boolean;
 }) {
   return (
-    <label className="flex items-center justify-between gap-3 rounded-md border border-border/40 p-3">
-      <div className="flex min-w-0 items-start gap-3">
-        <span className="mt-0.5 text-muted-foreground">{icon}</span>
+    <label className="flex items-center justify-between gap-3">
+      <div className="flex min-w-0 items-center gap-4">
+        <span className="text-muted-foreground">{icon}</span>
         <div className="min-w-0">
-          <p className="text-sm font-medium">{label}</p>
-          <p className="text-xs text-muted-foreground">{description}</p>
+          <p className="font-medium">{label}</p>
         </div>
       </div>
       <Switch checked={checked} onCheckedChange={onChange} disabled={disabled} />

@@ -1,27 +1,15 @@
 export const settings = {
   title: 'Settings',
   account: 'Account',
-  appearance: 'Appearance',
   session: 'Session',
-  deviceOnly: 'These preferences are saved on this device only.',
   vibration: 'Vibration',
-  vibrationDescription: 'Set logging and end of timer.',
   timerSound: 'End of timer beep',
-  timerSoundDescription: 'Plays a short 880 Hz beep at the end of the rest.',
   restFlash: 'Flash the screen when rest is over',
-  restFlashDescription:
-    'Blinks the screen at the end of the rest, for a loud gym. With reduced motion on, the screen changes colour without blinking.',
   readiness: 'Let readiness/soreness adjust my suggested weights',
-  readinessDescription:
-    'When on, a recent readiness check-in can hold or lower the suggested load. When off, suggestions follow pure programmed progression.',
-  plateCalculator: 'Plate calculator',
-  plateCalculatorDescription:
-    'Bar weight and available plates per side, used by the in-workout plate calculator when no saved gym is active. Set the values for the unit you train in.',
   equipment: 'Equipment ({unit})',
   barWeight: 'Bar weight ({unit})',
   platesPerSide: 'Plates per side ({unit})',
   platesPlaceholder: 'e.g. 25, 20, 15, 10, 5, 2.5, 1.25',
-  platesHint: 'Separate plates with a comma and a space.',
   gyms: {
     title: 'Gyms and equipment',
     description:
@@ -34,9 +22,6 @@ export const settings = {
     dumbbells: 'Dumbbells (kg)',
     plates: 'Plate denominations (kg, per side)',
     bars: 'Bar weights (kg)',
-    exerciseAvailability: 'Exercises and machines',
-    exerciseAvailabilityDescription:
-      'Mark missing equipment. For machines and cables, optionally enter every selectable stack weight.',
     searchExercises: 'Search exercises',
     available: 'Available',
     machineWeights: 'Selectable weights (kg)',
@@ -68,11 +53,7 @@ export const settings = {
     weeklyFrequencyLabel: 'Sessions / week',
     weeklyFrequencyRange: 'Between 1 and 14.',
     unit: 'Weight unit',
-    unitDescription:
-      'Changes how weights are shown and entered. Your data is always stored in kg, so switching never alters past sessions.',
     effortScale: 'Effort scale',
-    effortScaleDescription:
-      'Changes how effort is shown and entered. Sets always store reps in reserve (RPE = 10 - RIR), so switching never alters past sessions.',
     effortRir: 'RIR (reps in reserve)',
     effortRpe: 'RPE (perceived exertion)',
     notSet: 'Not set',
@@ -90,8 +71,6 @@ export const settings = {
     kilograms: 'Kilograms (kg)',
     pounds: 'Pounds (lb)',
     distanceUnit: 'Distance unit',
-    distanceUnitDescription:
-      'Changes how cardio distance, pace and speed are shown and entered. Distances are always stored in meters, so switching never alters past sessions. Automatic follows the weight unit: miles with pounds, kilometers with kilograms.',
     distanceAuto: 'Automatic (follows the weight unit)',
     kilometers: 'Kilometers (km)',
     miles: 'Miles (mi)',
@@ -124,11 +103,6 @@ export const settings = {
     importFailed: 'Import failed.',
     confirm: 'Confirm import',
     previewOf: 'Preview of {file}',
-    cardioTitle: 'Import a {kind} activity',
-    appTitle: 'Import from {app}',
-    cardioDescription: 'Bring a cardio workout: {hint}. Preview it here, then confirm.',
-    appDescription:
-      'Bring your training history from the {app} app: {hint}, preview it here, then confirm.',
     activitiesSummary:
       '{count, plural, one {# activity} other {# activities}} to import{skipped, plural, =0 {} other { · # skipped}}',
     possibleDuplicate: 'possible duplicate',
@@ -183,14 +157,11 @@ export const settings = {
       sending: 'Sending batch {done} of {total}',
       waiting: 'Import limit reached, continuing in {seconds} s',
       nothingFound: 'No workout or bodyweight entry found in this file.',
-      noExportXml:
-        'This archive has no export.xml. Pick the export.zip made by the Health app.',
+      noExportXml: 'This archive has no export.xml. Pick the export.zip made by the Health app.',
       unreadable: 'This file could not be read.',
       tooManyFiles: 'This archive holds more than {limit, number} files and cannot be read here.',
-      tooLarge:
-        'This export is too large to read here: its data is over {limit} GB once unzipped.',
-      workouts:
-        '{count, plural, one {# cardio workout} other {# cardio workouts}} to import',
+      tooLarge: 'This export is too large to read here: its data is over {limit} GB once unzipped.',
+      workouts: '{count, plural, one {# cardio workout} other {# cardio workouts}} to import',
       byType: '{name}: {count}',
       duplicates:
         '{count, plural, one {# workout} other {# workouts}} already in your history will be skipped',
@@ -204,8 +175,7 @@ export const settings = {
         'Also import {count, plural, one {# bodyweight entry} other {# bodyweight entries}}',
       bodyMassDuplicates:
         '{count, plural, one {# bodyweight entry} other {# bodyweight entries}} on days you already logged will be skipped',
-      done:
-        'Imported {sessions, plural, one {# workout} other {# workouts}}{weights, plural, =0 {} one {, # bodyweight entry} other {, # bodyweight entries}}{skipped, plural, =0 {.} other { (# skipped).}}',
+      done: 'Imported {sessions, plural, one {# workout} other {# workouts}}{weights, plural, =0 {} one {, # bodyweight entry} other {, # bodyweight entries}}{skipped, plural, =0 {.} other { (# skipped).}}',
     },
     strava: {
       description: 'Bring your activities from Strava: {hint}. Preview here, then confirm.',
@@ -237,8 +207,7 @@ export const settings = {
       unreadableFiles:
         '{count, plural, one {# file} other {# files}} that could not be read will be skipped',
       skippedFiles: 'Files that will be skipped',
-      done:
-        'Imported {sessions, plural, one {# activity} other {# activities}}{skipped, plural, =0 {.} other { (# skipped).}}',
+      done: 'Imported {sessions, plural, one {# activity} other {# activities}}{skipped, plural, =0 {.} other { (# skipped).}}',
     },
   },
   mcp: {
@@ -250,8 +219,6 @@ export const settings = {
     created: 'MCP connection created.',
     createError: 'Could not create the MCP connection.',
     permissions: 'Permissions to change saved data',
-    permissionsDescription:
-      'Reading is always allowed. Turn on only what this connection may change; the agent still shows each change for confirmation first. Permissions cannot be edited later: create a new connection instead.',
     scopes: {
       programsWrite: {
         name: 'Programs',
@@ -265,8 +232,7 @@ export const settings = {
       },
       profileWrite: {
         name: 'Profile',
-        description:
-          'Update profile properties such as your current bodyweight.',
+        description: 'Update profile properties such as your current bodyweight.',
       },
       sessionsWrite: {
         name: 'Workout history',
@@ -280,7 +246,6 @@ export const settings = {
     copied: 'Connector URL copied.',
     copy: 'Copy connector URL',
     activeKeys: 'Active connections',
-    noKeys: 'No MCP connections yet.',
     grants: 'Can change: {scopes}',
     readOnly: 'Read only',
     lastUsed: 'used {date}',

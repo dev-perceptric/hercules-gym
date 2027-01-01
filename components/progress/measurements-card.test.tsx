@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import userEvent from '@testing-library/user-event';
 import { MeasurementsCard, type BodyMeasurementView } from './measurements-card';
 
@@ -45,9 +46,9 @@ describe('MeasurementsCard', () => {
     expect(screen.getByText('84 cm')).toBeInTheDocument();
   });
 
-  it('shows an empty-state trend message for a site with no data', () => {
+  it('lists nothing for a site with no data', () => {
     render(<MeasurementsCard entries={[]} unit="KG" />);
-    expect(screen.getByText(/no waist measurement yet/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /delete/i })).not.toBeInTheDocument();
   });
 
   it('posts the value in cm for the selected site (metric)', async () => {
@@ -55,7 +56,7 @@ describe('MeasurementsCard', () => {
     render(<MeasurementsCard entries={[]} unit="KG" />);
 
     await user.type(screen.getByLabelText(/value \(cm\)/i), '82.5');
-    await user.click(screen.getByRole('button', { name: 'Log' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
 
     const [url, init] = lastFetchCall(fetchMock);
     expect(url).toBe('/api/measurements');
@@ -70,7 +71,7 @@ describe('MeasurementsCard', () => {
     render(<MeasurementsCard entries={[]} unit="LB" />);
 
     await user.type(screen.getByLabelText(/value \(in\)/i), '32');
-    await user.click(screen.getByRole('button', { name: 'Log' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
 
     const [, init] = lastFetchCall(fetchMock);
     const body = JSON.parse(init?.body as string) as { valueCm: number };
@@ -81,7 +82,7 @@ describe('MeasurementsCard', () => {
   it('rejects an empty value without calling the API', async () => {
     const user = userEvent.setup();
     render(<MeasurementsCard entries={[]} unit="KG" />);
-    await user.click(screen.getByRole('button', { name: 'Log' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -102,7 +103,7 @@ describe('MeasurementsCard', () => {
     const user = userEvent.setup();
     render(<MeasurementsCard entries={entries} unit="KG" />);
     await user.selectOptions(screen.getByLabelText(/^site$/i), 'HIPS');
-    // Hips has a single entry -> the "log a second" trend message appears.
-    expect(screen.getByText(/log a second hips measurement/i)).toBeInTheDocument();
+    // Hips has a single entry, so the list holds one row.
+    expect(screen.getAllByRole('button', { name: /delete.*hips/i })).toHaveLength(1);
   });
 });

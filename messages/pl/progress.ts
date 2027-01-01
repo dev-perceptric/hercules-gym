@@ -4,20 +4,12 @@ import type { MessageShape } from '@/i18n/message-types';
 export const progress = {
   title: 'Postępy',
   emptyTitle: 'Na razie brak postępów do pokazania',
-  emptyDescription:
-    'Zapisz kilka sesji, a pojawią się tu wykresy i rekordy z ostatnich {weeks} tygodni.',
-  firstSession: 'Zapisz pierwszą sesję',
   dashboard: {
-    maxLoad: 'Maks. ciężar i szacowany 1RM',
     chooseExercise: 'Wybierz ćwiczenie',
     maxLoadSeries: 'Maks. ciężar ({unit})',
     oneRmSeries: 'Szacowany 1RM ({unit})',
-    trainingLoads: 'Ciężary treningowe',
     load: 'Ciężar',
-    weeklyVolume: 'Tygodniowa objętość na partię mięśniową',
     stalled: 'Ćwiczenia w stagnacji',
-    landmarks: 'Progi objętości',
-    recap: 'Podsumowanie ostatnich 12 tygodni',
     exercise: 'Ćwiczenie',
     sessions: 'Sesje',
     loadRange: 'Ciężar początek → koniec',
@@ -25,23 +17,11 @@ export const progress = {
     inRange: 'W zakresie',
     aboveMrv: 'Powyżej MRV',
     noProgress: 'Brak postępu szacowanego 1RM w ostatnich {count} sesjach.',
-    noProgressAdvice:
-      'Brak postępu szacowanego 1RM w ostatnich {count} sesjach. Rozważ deload, zmianę zakresu powtórzeń albo zamianę ćwiczenia.',
-    noExerciseData: 'Brak danych dla tego ćwiczenia.',
     show: 'Pokaż',
     hide: 'Ukryj',
-    loadingDescription:
-      'Procent Twojego najlepszego szacowanego 1RM ({value}), zaokrąglony do ciężaru, który da się założyć. Pomoc w planowaniu, nie zalecenie.',
     oneRmPercent: '% e1RM',
-    weeklyVolumeDescription: 'Objętość = suma ciężar × powtórzenia (tylko serie robocze).',
-    noWeeklyData: 'Brak danych tygodniowych.',
     weekLabel: 'T{week}',
-    landmarksDescription:
-      'Serie robocze w {week} na tle Twojego zakresu odniesienia (MEV-MRV) dla każdej partii mięśniowej. Domyślnie {mev}-{mrv} serii na tydzień; edytuj partię, aby ustawić własny zakres. Ogólna reguła dla hipertrofii, nie zalecenie.',
-    custom: 'własny',
     default: 'domyślny',
-    frequency: '{count}x/tydz.',
-    noRecapData: 'Brak ćwiczenia z wystarczającą ilością danych.',
     stalledBadge: 'Stagnacja',
     deltaLoad: 'Δ ciężaru',
   },
@@ -49,13 +29,8 @@ export const progress = {
     title: 'Masa ciała',
     current: 'Obecnie: {weight}',
     label: 'Masa ciała ({unit})',
-    log: 'Zapisz',
     empty: 'Brak zapisanej masy ciała. Zapisz pierwszy pomiar, aby zobaczyć trend.',
-    second: 'Zapisz drugi pomiar, aby zobaczyć trend.',
-    onDate: 'dnia {date}',
     goalLabel: 'Cel ({unit})',
-    goalSet: 'Ustaw cel',
-    goalRemove: 'Usuń cel',
     goalLine: 'Cel',
     goal: 'Cel: {weight}',
     goalToLose: 'jeszcze {weight} w dół',
@@ -72,10 +47,7 @@ export const progress = {
     title: 'Pomiary ciała',
     site: 'Miejsce pomiaru',
     value: 'Wartość ({unit})',
-    log: 'Zapisz',
     empty: 'Brak pomiaru: {site}. Zapisz pierwszy, aby zobaczyć trend.',
-    second: 'Zapisz drugi pomiar ({site}), aby zobaczyć trend.',
-    onDate: 'dnia {date}',
     invalid: 'Podaj dodatnią wartość pomiaru.',
     logged: 'Pomiar zapisany.',
     logError: 'Nie udało się zapisać pomiaru.',
@@ -107,22 +79,12 @@ export const progress = {
       'W tym tygodniu: {minutes} min{distance, select, none {} other { · {distance} {unit}}}{current, select, none {} other { · {sessions, plural, one {# trening} few {# treningi} many {# treningów} other {# treningu}}}} · Łącznie przez {weeks} tyg.: {totalMinutes} min{totalDistance, select, none {} other {, {totalDistance} {unit}}}.',
   },
   deload: {
-    activeTitle: 'Trwa tydzień deloadu',
-    activeDescription:
-      'Do {date} proponowane ciężary są lżejsze o około 10%. Potem zwykła progresja wraca automatycznie.',
     end: 'Zakończ deload teraz',
-    dueTitle: 'Wygląda na to, że czas na tydzień deloadu',
-    dueDescription:
-      'Deload obniża proponowane ciężary o około 10% na 7 dni, potem wraca zwykła progresja. Możesz go zakończyć wcześniej.',
     start: 'Rozpocznij tydzień deloadu',
     started: 'Tydzień deloadu rozpoczęty. Proponowane ciężary spadają na 7 dni.',
     ended: 'Deload zakończony. Propozycje wracają do zwykłej progresji.',
     startError: 'Nie udało się rozpocząć tygodnia deloadu.',
     endError: 'Nie udało się zakończyć deloadu.',
-    stalledReason:
-      '{count, plural, one {# ćwiczenie stoi w miejscu: {names}.} few {# ćwiczenia stoją w miejscu: {names}.} many {# ćwiczeń stoi w miejscu: {names}.} other {# ćwiczenia stoi w miejscu: {names}.}}',
-    readinessReason:
-      'Twoja średnia gotowość {checkins, plural, one {z ostatniego check-inu} few {z ostatnich # check-inów} many {z ostatnich # check-inów} other {z ostatnich # check-inu}} to {average}/5.',
   },
   records: {
     title: 'Rekordy',
@@ -135,8 +97,7 @@ export const progress = {
     title: 'Regularność treningów',
     description:
       'Dni treningowe w tygodniu w ostatnich {weeks} tygodniach{target, select, none {.} other { (cel {target}/tydz.).}}',
-    streak:
-      'obecna passa ({weeks, plural, one {# tydzień} few {# tygodnie} many {# tygodni} other {# tygodnia}})',
+    streak: '{weeks, plural, one {tydzień} few {tygodnie} many {tygodni} other {tygodnia}}',
     aria: 'Dni treningowe w tygodniu',
     weekTitle:
       '{week}: {days, plural, one {# dzień treningowy} few {# dni treningowe} many {# dni treningowych} other {# dnia treningowego}}',
@@ -202,10 +163,8 @@ export const progress = {
 
   photos: {
     title: 'Zdjęcia postępów',
-    photo: 'Zdjęcie',
     date: 'Data',
     note: 'Notatka (opcjonalnie)',
-    notePlaceholder: 'np. koniec redukcji',
     chooseFirst: 'Najpierw wybierz zdjęcie.',
     uploadError: 'Nie udało się przesłać zdjęcia.',
     added: 'Zdjęcie dodane.',

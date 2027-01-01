@@ -23,7 +23,8 @@ export const auth = {
     error: 'Registrierungsfehler.',
   },
   logout: 'Abmelden',
-  logoutFailed: 'Abmeldung fehlgeschlagen. Du bist weiterhin angemeldet; versuche es erneut, wenn du online bist.',
+  logoutFailed:
+    'Abmeldung fehlgeschlagen. Du bist weiterhin angemeldet; versuche es erneut, wenn du online bist.',
   validation: {
     invalidEmail: 'Ungültige E-Mail',
     nameRequired: 'Name erforderlich',

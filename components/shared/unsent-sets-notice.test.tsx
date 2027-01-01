@@ -9,16 +9,14 @@ const {
   keepRefusedLegacySets,
   liveQuery,
   toastError,
-} = vi.hoisted(
-  () => ({
-    countRefusedLegacySets: vi.fn(async (_userId: string) => 2),
-    discardRefusedLegacySets: vi.fn(async (_userId: string) => 2),
-    keepRefusedLegacySets: vi.fn(async (_userId: string) => 2),
-    // The query function of the last useLiveQuery call, and the value it shows.
-    liveQuery: { fn: null as null | (() => Promise<number>), value: 0 },
-    toastError: vi.fn(),
-  }),
-);
+} = vi.hoisted(() => ({
+  countRefusedLegacySets: vi.fn(async (_userId: string) => 2),
+  discardRefusedLegacySets: vi.fn(async (_userId: string) => 2),
+  keepRefusedLegacySets: vi.fn(async (_userId: string) => 2),
+  // The query function of the last useLiveQuery call, and the value it shows.
+  liveQuery: { fn: null as null | (() => Promise<number>), value: 0 },
+  toastError: vi.fn(),
+}));
 
 vi.mock('next-intl', () => ({
   useTranslations: () => (key: string, values?: { count?: number }) =>

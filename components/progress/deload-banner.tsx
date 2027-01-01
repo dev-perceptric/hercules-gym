@@ -3,12 +3,11 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFormatter, useTranslations } from 'next-intl';
-import { BatteryCharging, BatteryLow } from 'lucide-react';
+import { BatteryCharging, Play, Square } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import type { DeloadReason } from '@/lib/deload';
-import { useExerciseName } from '@/components/shared/use-exercise-name';
+import { SectionTitle } from '@/components/shared/headings';
 
 interface Props {
   reasons: DeloadReason[];
@@ -23,8 +22,9 @@ interface Props {
 // date and lets the user end it early.
 export function DeloadBanner({ reasons, deloadUntil }: Props) {
   const t = useTranslations('progress.deload');
+  const headings = useTranslations('headings');
+  const common = useTranslations('common');
   const format = useFormatter();
-  const exerciseName = useExerciseName();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const active = deloadUntil != null;
@@ -67,62 +67,24 @@ export function DeloadBanner({ reasons, deloadUntil }: Props) {
     }
   }
 
-  if (active) {
-    const endDate = format.dateTime(new Date(deloadUntil!), {
-      day: '2-digit',
-      month: 'short',
-    });
-    return (
-      <Card className="border-emerald-500/50 bg-emerald-500/5">
-        <CardHeader className="pb-3">
-          <div className="flex items-center gap-2">
-            <BatteryCharging className="size-4 text-emerald-600" />
-            <h2 className="text-base font-semibold">{t('activeTitle')}</h2>
-          </div>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3 text-sm">
-          <p className="text-muted-foreground">{t('activeDescription', { date: endDate })}</p>
-          <div>
-            <Button variant="outline" size="sm" onClick={endDeload} disabled={busy}>
-              {t('end')}
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    );
-  }
-
   return (
-    <Card className="border-amber-500/50 bg-amber-500/5">
-      <CardHeader className="pb-3">
-        <div className="flex items-center gap-2">
-          <BatteryLow className="size-4 text-amber-600" />
-          <h2 className="text-base font-semibold">{t('dueTitle')}</h2>
-        </div>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3 text-sm">
-        <ul className="list-disc space-y-1 pl-5">
-          {reasons.map((reason) => (
-            <li key={reason.kind}>
-              {reason.kind === 'stalled-lifts'
-                ? t('stalledReason', {
-                    count: reason.exerciseNames.length,
-                    names: reason.exerciseNames.map(exerciseName).join(', '),
-                  })
-                : t('readinessReason', {
-                    average: reason.averageReadiness,
-                    checkins: reason.checkins,
-                  })}
-            </li>
-          ))}
-        </ul>
-        <p className="text-xs text-muted-foreground">{t('dueDescription')}</p>
-        <div>
-          <Button size="sm" onClick={startDeload} disabled={busy}>
-            {t('start')}
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
+    <section className="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <SectionTitle icon={BatteryCharging}>{headings('recoveryWeek')}</SectionTitle>
+        {active && (
+          <p className="ml-8 text-muted-foreground">
+            {format.dateTime(new Date(deloadUntil!), { day: '2-digit', month: 'short' })}
+          </p>
+        )}
+      </div>
+      <Button
+        variant={active ? 'secondary' : 'default'}
+        onClick={active ? endDeload : startDeload}
+        disabled={busy}
+      >
+        {active ? <Square aria-hidden /> : <Play aria-hidden />}
+        {active ? common('actions.finish') : common('actions.start')}
+      </Button>
+    </section>
   );
 }

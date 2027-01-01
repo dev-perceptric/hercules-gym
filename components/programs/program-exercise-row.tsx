@@ -26,7 +26,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ProgramExerciseFormDialog } from '@/components/programs/program-exercise-form-dialog';
-import { exerciseCategoryMessageKeys, muscleGroupMessageKeys } from '@/i18n/enum-keys';
 import { useExerciseName } from '@/components/shared/use-exercise-name';
 import { formatEffort } from '@/lib/effort';
 import { useEffortScale } from '@/components/shared/effort-scale-provider';
@@ -85,7 +84,6 @@ export function ProgramExerciseRow({
   const t = useTranslations('programs.exercise');
   const locale = useLocale();
   const effortScale = useEffortScale();
-  const exerciseT = useTranslations('exercises');
   const common = useTranslations('common');
   const exerciseName = useExerciseName();
   const router = useRouter();
@@ -149,11 +147,11 @@ export function ProgramExerciseRow({
     <>
       <div
         className={cn(
-          'rounded-md border border-border bg-card/50 p-3 motion-safe:transition-shadow',
-          dragging && 'bg-card shadow-lg ring-1 ring-ring',
+          'bg-background py-4 motion-safe:transition-shadow',
+          dragging && 'rounded-xl shadow-lg ring-1 ring-ring',
         )}
       >
-        <div className="flex items-start gap-2">
+        <div className="flex items-center gap-2">
           {dragHandle && (
             <Button
               type="button"
@@ -173,7 +171,7 @@ export function ProgramExerciseRow({
               // touch-none is what lets a finger drag from here; it is set on
               // the grip only, so the rest of the row still scrolls the page.
               className={cn(
-                '-my-3 -ml-3 h-auto min-h-tap w-10 shrink-0 touch-none select-none self-stretch rounded-r-none px-0 text-muted-foreground',
+                '-my-4 -ml-3 h-auto min-h-tap w-10 shrink-0 touch-none select-none self-stretch px-0 text-muted-foreground',
                 dragging ? 'cursor-grabbing' : 'cursor-grab',
                 dragHandle.disabled && 'cursor-default opacity-50',
               )}
@@ -183,30 +181,11 @@ export function ProgramExerciseRow({
             </Button>
           )}
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium">
-              {exerciseName(programExercise.exercise.name)}
-            </p>
-            <div className="mt-1 flex flex-wrap gap-1.5 text-xs text-muted-foreground">
-              {supersetLabel && <Badge>{t('superset', { label: supersetLabel })}</Badge>}
-              <Badge variant="secondary">
-                {exerciseT(
-                  `muscleGroups.${muscleGroupMessageKeys[programExercise.exercise.muscleGroup]}`,
-                )}
-              </Badge>
-              <Badge variant="outline">
-                {exerciseT(
-                  `categories.${exerciseCategoryMessageKeys[programExercise.exercise.category]}`,
-                )}
-              </Badge>
-              {!isCardio && (
-                <Badge variant="outline">
-                  {programExercise.autoregulationMode === 'PRESERVE_REPS'
-                    ? t('preserveRepsShort')
-                    : t('preserveRirShort')}
-                </Badge>
-              )}
-            </div>
-            <p className="mt-2 text-xs text-muted-foreground" data-prescription>
+            <p className="break-words font-medium">{exerciseName(programExercise.exercise.name)}</p>
+            {supersetLabel && (
+              <Badge variant="secondary">{t('superset', { label: supersetLabel })}</Badge>
+            )}
+            <p className="mt-1 text-sm text-muted-foreground" data-prescription>
               {isCardio ? (
                 (cardioTarget ?? t('cardioNoTarget'))
               ) : (
@@ -217,25 +196,19 @@ export function ProgramExerciseRow({
                     effort: formatEffort(effortScale, programExercise.targetRIR),
                     seconds: programExercise.restSec,
                   })}
-                  {programExercise.tempo && t('tempoValue', { tempo: programExercise.tempo })}
                 </>
               )}
             </p>
-            {programExercise.notes && (
-              <p className="mt-2 line-clamp-2 text-xs text-muted-foreground">
-                {programExercise.notes}
-              </p>
-            )}
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
-                className="min-h-tap min-w-tap"
+                className="-mr-3 shrink-0"
                 aria-label={t('actions')}
               >
-                <MoreHorizontal className="size-4" />
+                <MoreHorizontal aria-hidden />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">

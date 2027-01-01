@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import type { Exercise, ProgramExercise } from '@/lib/prisma-client';
 import { READINESS_RECENCY_HOURS, type ReadinessSignal } from '@/lib/progression';
-import { ExerciseCard } from './exercise-card';
+import { ExerciseCard, ExerciseDetails } from './exercise-card';
 import type { SerializedLastPerformance } from './session-runner';
 
 const exo: Exercise = {
@@ -73,18 +74,9 @@ function renderCard(readiness: ReadinessSignal | null, deloadActive = false) {
   );
 }
 
-describe('ExerciseCard last done line (issue #459)', () => {
+describe('ExerciseDetails last done line (issue #459)', () => {
   function renderLastDone(lastDoneDaysAgo: number | null | undefined) {
-    return render(
-      <ExerciseCard
-        programExercise={pe}
-        lastPerformance={lastDoneDaysAgo == null ? undefined : lastPerf}
-        lastDoneDaysAgo={lastDoneDaysAgo}
-        readiness={null}
-        deloadActive={false}
-        unit="KG"
-      />,
-    );
+    return render(<ExerciseDetails programExercise={pe} lastDoneDaysAgo={lastDoneDaysAgo} />);
   }
 
   it.each([
@@ -105,30 +97,6 @@ describe('ExerciseCard last done line (issue #459)', () => {
   it('shows no line when the caller passes no last-done information', () => {
     renderLastDone(undefined);
     expect(screen.queryByTestId('exercise-last-done')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('exercise-last-done-placeholder')).not.toBeInTheDocument();
-  });
-
-  it('keeps an empty line at the same height while the days are pending (issue #480)', () => {
-    render(
-      <ExerciseCard
-        programExercise={pe}
-        lastPerformance={lastPerf}
-        lastDonePending
-        readiness={null}
-        deloadActive={false}
-        unit="KG"
-      />,
-    );
-    const placeholder = screen.getByTestId('exercise-last-done-placeholder');
-    expect(placeholder).toBeEmptyDOMElement();
-    expect(placeholder).toHaveAttribute('aria-hidden', 'true');
-    expect(placeholder).toHaveClass('mt-1', 'min-h-4', 'text-xs');
-    expect(screen.queryByTestId('exercise-last-done')).not.toBeInTheDocument();
-  });
-
-  it('gives the filled line the same box as the placeholder', () => {
-    renderLastDone(2);
-    expect(screen.getByTestId('exercise-last-done')).toHaveClass('mt-1', 'min-h-4', 'text-xs');
   });
 });
 
@@ -151,23 +119,23 @@ describe('ExerciseCard last session date (issue #480)', () => {
   it('dates the last session in the browser zone it is given', () => {
     // 23:30 UTC on 16 October is already 17 October in Auckland.
     renderInZone('2026-10-16T23:30:00Z', 'Pacific/Auckland');
-    expect(screen.getByText(/Last session/)).toHaveTextContent('(10/17)');
+    expect(screen.getByText('Last').closest('div')).toHaveAttribute('title', '10/17');
   });
 
   it('uses the given zone, not the request zone, for the same instant', () => {
     // 03:00 UTC on 17 October is still 16 October in Los Angeles.
     renderInZone('2026-10-17T03:00:00Z', 'America/Los_Angeles');
-    expect(screen.getByText(/Last session/)).toHaveTextContent('(10/16)');
+    expect(screen.getByText('Last').closest('div')).toHaveAttribute('title', '10/16');
   });
 
   it('keeps the request zone until a zone is given', () => {
     renderInZone('2026-10-17T03:00:00Z', null);
-    expect(screen.getByText(/Last session/)).toHaveTextContent('(10/17)');
+    expect(screen.getByText('Last').closest('div')).toHaveAttribute('title', '10/17');
   });
 });
 
 describe('ExerciseCard mobile title layout', () => {
-  it('keeps a long exercise title on one horizontally scrollable line', () => {
+  it('wraps a long exercise title instead of cutting it', () => {
     const longName = 'An exceptionally long incline dumbbell press exercise name';
     const longExercise = { ...exo, name: longName };
     const longProgramExercise = { ...pe, exercise: longExercise };
@@ -182,16 +150,14 @@ describe('ExerciseCard mobile title layout', () => {
       />,
     );
 
-    expect(screen.getByTestId('exercise-title-scroll')).toHaveClass('overflow-x-auto');
-    expect(screen.getByRole('heading', { level: 2, name: longName })).toHaveClass(
-      'w-max',
-      'whitespace-nowrap',
-    );
+    const title = screen.getByRole('heading', { level: 2, name: longName });
+    expect(title).toHaveClass('break-words');
+    expect(title).not.toHaveClass('truncate', 'whitespace-nowrap');
   });
 });
 
 describe('ExerciseCard actions button', () => {
-  it('is a full tap target next to the scrollable title', () => {
+  it('keeps its size next to a long title', () => {
     render(
       <ExerciseCard
         programExercise={pe}
@@ -203,12 +169,7 @@ describe('ExerciseCard actions button', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: 'Exercise actions' })).toHaveClass(
-      'min-h-tap',
-      'min-w-tap',
-      'shrink-0',
-    );
-    expect(screen.getByTestId('exercise-title-scroll')).toHaveClass('min-w-0', 'flex-1');
+    expect(screen.getByRole('button', { name: 'Exercise actions' })).toHaveClass('shrink-0');
   });
 
   it('stays in the header but disabled while the menu is unavailable', () => {
@@ -226,7 +187,6 @@ describe('ExerciseCard actions button', () => {
     // Same box as in input mode, so the header height does not change.
     const resting = screen.getByRole('button', { name: 'Exercise actions' });
     expect(resting).toBeDisabled();
-    expect(resting).toHaveClass('min-h-tap', 'min-w-tap');
     fireEvent.click(resting);
     expect(onOpenMenu).not.toHaveBeenCalled();
 
@@ -279,10 +239,9 @@ describe('ExerciseCard readiness explainer', () => {
   });
 });
 
-// Issue #224: the exercise's own notes/cue is surfaced as an always-visible
-// muted line under the header (the form reminder while logging), distinct from
-// the per-set quick-note field and the collapsible program-notes block.
-describe('ExerciseCard exercise cue', () => {
+// Issue #224: the exercise's own notes (the form reminder) live in the details
+// under the logger, distinct from the per-set note.
+describe('ExerciseDetails exercise cue', () => {
   const CUE = 'keep elbows tucked, pause 1s at the bottom';
 
   function renderWithExoNotes(notes: string | null, category: Exercise['category'] = 'COMPOUND') {
@@ -291,15 +250,7 @@ describe('ExerciseCard exercise cue', () => {
       ...pe,
       exercise: exoWithNotes,
     };
-    return render(
-      <ExerciseCard
-        programExercise={peWithNotes}
-        lastPerformance={lastPerf}
-        readiness={null}
-        deloadActive={false}
-        unit="KG"
-      />,
-    );
+    return render(<ExerciseDetails programExercise={peWithNotes} />);
   }
 
   it('shows the cue line when the exercise has notes', () => {
@@ -310,9 +261,6 @@ describe('ExerciseCard exercise cue', () => {
   it('shows nothing (no empty element) when the exercise has no notes', () => {
     renderWithExoNotes(null);
     expect(screen.queryByText(CUE)).not.toBeInTheDocument();
-    // No collapsible notes block either when neither program nor exercise notes
-    // exist (this card's pe.notes is null).
-    expect(screen.queryByText(/Notes \/ mind-muscle cue/)).not.toBeInTheDocument();
   });
 
   it('shows the cue for a cardio exercise too', () => {
@@ -356,7 +304,7 @@ function renderCardioCard(cardio: SerializedLastPerformance['cardio'] | undefine
 describe('ExerciseCard cardio last-performance', () => {
   it('shows duration, distance and avgHr for a cardio exercise with history', () => {
     renderCardioCard({ durationSec: 1800, distanceM: 5000, avgHr: 152 });
-    expect(screen.getByText(/Last session/)).toBeInTheDocument();
+    expect(screen.getByText('Last')).toBeInTheDocument();
     expect(screen.getByText('30:00 · 5 km · 152 bpm')).toBeInTheDocument();
   });
 
@@ -369,14 +317,14 @@ describe('ExerciseCard cardio last-performance', () => {
 
   it('shows nothing (no crash) for a cardio exercise with no prior history', () => {
     renderCardioCard(undefined);
-    expect(screen.queryByText(/Last session/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Last')).not.toBeInTheDocument();
   });
 
   it('shows nothing when the last session for the exercise had no cardio set', () => {
     // Defensive: a strength record on a cardio-categorized card must not render
     // a misleading load line; the cardio branch gates on the cardio totals.
     renderCardioCard(null);
-    expect(screen.queryByText(/Last session/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Last')).not.toBeInTheDocument();
   });
 });
 
@@ -403,7 +351,7 @@ describe('ExerciseCard cardio target', () => {
 
   it('shows the duration and distance target of the workout row', () => {
     renderTarget({ targetDurationSec: 1200, targetDistanceM: 5000 });
-    expect(screen.getByText('Target: 20 min · 5 km')).toBeInTheDocument();
+    expect(screen.getByText('20 min · 5 km')).toBeInTheDocument();
     expect(screen.queryByText(/1 set/)).not.toBeInTheDocument();
   });
 
@@ -418,14 +366,14 @@ describe('ExerciseCard cardio target', () => {
       targetHrMin: 140,
       targetHrMax: 150,
     });
-    expect(screen.getByText('Target: 20 min · 5 km')).toBeInTheDocument();
+    expect(screen.getByText('20 min · 5 km')).toBeInTheDocument();
     expect(screen.queryByText(/RPE 6/)).not.toBeInTheDocument();
     expect(screen.queryByText(/bpm/)).not.toBeInTheDocument();
   });
 
   it('shows a duration-only target', () => {
     renderTarget({ targetDurationSec: 1200, targetDistanceM: null });
-    expect(screen.getByText('Target: 20 min')).toBeInTheDocument();
+    expect(screen.getByText('20 min')).toBeInTheDocument();
   });
 
   // Slice 3: the machine settings are part of the plan line (the logger's
@@ -448,13 +396,12 @@ describe('ExerciseCard cardio target', () => {
         unit="KG"
       />,
     );
-    expect(screen.getByText('Target: 20 min · 5 km/h · 2% incline · level 6')).toBeInTheDocument();
+    expect(screen.getByText('20 min · 5 km/h · 2% incline · level 6')).toBeInTheDocument();
     expect(screen.queryByText(/RPE 5/)).not.toBeInTheDocument();
   });
 
-  it('keeps the existing cardio line when the row has no target', () => {
+  it('shows no target when the row has none', () => {
     renderTarget({ targetDurationSec: null, targetDistanceM: null });
-    expect(screen.getByText('1 set · Rest 120s')).toBeInTheDocument();
-    expect(screen.queryByText(/^Target:/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Target')).not.toBeInTheDocument();
   });
 });

@@ -1,12 +1,8 @@
 export const exercises = {
   title: '種目一覧',
-  savedCount: '{count, plural, =0 {登録済みの種目はありません。} other {#種目を登録済み}}',
   search: '種目名で検索',
   emptyTitle: '種目がありません',
-  emptyDescription: 'プログラムで使う種目を登録してください。',
   noMatchTitle: '一致する種目がありません',
-  noMatchDescription: '「{query}」に一致する種目がありません。別の言葉で検索してください。',
-  restSeconds: '休憩 {seconds} 秒',
   editTitle: '種目を編集',
   addTitle: '種目を追加',
   formDescription: '名前、筋群、分類を入力してください。',
@@ -81,8 +77,6 @@ export const exercises = {
     noGym: 'ジムと器具を登録すると、そこで実施できる種目に絞れます。',
     manageGyms: 'ジムと器具',
     clear: '絞り込みを解除',
-    noResultsTitle: '条件に合う種目がありません',
-    noResultsDescription: '検索語、筋群、ジムの器具のすべてに合う種目がありません。',
     resultCount: '{count, plural, =0 {表示できる種目がありません。} other {#種目を表示}}',
   },
   muscleGroups: {

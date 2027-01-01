@@ -4,39 +4,26 @@ import type { MessageShape } from '@/i18n/message-types';
 export const coach = {
   title: 'Coach',
   description: 'Resumen semanal de tu entrenamiento con IA.',
-  chatTitle: 'Chat',
-  chatDescription: 'Habla con tu coach con tus datos de entrenamiento como contexto.',
   conversation: 'Conversación',
   client: {
     generating: 'Generando (10-20 s)...',
-    request: 'Pedir un resumen semanal',
     empty: 'Aún no hay ningún resumen. Pide el primero arriba.',
     unknownError: 'Error desconocido',
     tooManyDebriefs: 'Has pedido demasiados resúmenes. Inténtalo más tarde.',
     keyMissing: 'Falta la clave de {provider}',
-    keySetup: 'Configura {variable} en .env para activar el coach.',
     applied: 'Aplicado',
-    debriefFrom: 'Resumen del {date}',
     weekOf: 'Semana del {date}',
   },
   chat: {
-    apiKey: 'Configura {variable} en .env para activar el chat.',
     liveSession: 'Sesión en curso adjunta.',
     new: 'Nuevo',
     placeholder: 'Escribe a tu coach...',
     send: 'Enviar',
-    liveSessionDescription:
-      'El coach ve las series registradas hasta ahora y los objetivos del programa para este entrenamiento.',
-    emptySession:
-      '¿Una duda a mitad del entrenamiento? Pregunta por tu próxima serie, una carga que no te convence o un cambio de ejercicio.',
     empty:
       'Pregunta cómo superar un estancamiento, por el volumen de entrenamiento, la progresión, la recuperación o cómo adaptarte a una lesión.',
-    advisory:
-      'El chat aconseja, pero no puede editar tus datos. Aplica los cambios tú mismo en la página de programas o desde el resumen semanal.',
   },
   context: {
     title: 'Lo que ve tu coach',
-    teaser: 'El contexto de entrenamiento detrás de cada resumen. Toca para ampliar.',
     history: 'Historial de entrenamiento',
     goals: 'Objetivos',
     achieved: 'conseguido',
@@ -67,7 +54,8 @@ export const coach = {
     title: 'Nota para tu coach',
     description:
       'Añade el contexto que no muestran los datos de entrenamiento, como una lesión, una enfermedad o un viaje.',
-    placeholder: 'p. ej. Me molesta el hombro, esta semana ve con calma con los ejercicios de empuje.',
+    placeholder:
+      'p. ej. Me molesta el hombro, esta semana ve con calma con los ejercicios de empuje.',
     clear: 'Borrar',
     save: 'Guardar',
     saved: 'Nota guardada.',

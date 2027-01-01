@@ -4,38 +4,27 @@ import type { MessageShape } from '@/i18n/message-types';
 export const coach = {
   title: 'AI 教练',
   description: '每周 AI 训练总结与分析。',
-  chatTitle: '教练对话',
-  chatDescription: '与 AI 教练交流，教练会结合你的训练数据提供建议。',
   conversation: '对话记录',
   client: {
     generating: '正在生成（约 10～20 秒）...',
-    request: '生成每周训练总结',
     empty: '暂无训练总结。点击上方按钮生成第一份总结。',
     unknownError: '未知错误',
     keyMissing: '缺少 {provider} API 密钥',
-    keySetup: '请在 .env 中设置 {variable} 以启用 AI 教练。',
     applied: '已应用',
-    debriefFrom: '{date} 的训练总结',
     weekOf: '{date} 所在周',
 
     tooManyDebriefs: '请求训练总结过于频繁，请稍后重试。',
   },
   chat: {
-    apiKey: '请在 .env 中设置 {variable} 以启用教练对话。',
     liveSession: '已关联正在进行的训练。',
     new: '新对话',
     placeholder: '向 AI 教练发送消息...',
     send: '发送',
-    liveSessionDescription: '教练可以参考本次训练已记录的组数、负重和训练计划目标。',
-    emptySession: '训练中遇到问题？可以询问下一组如何安排、负重是否合适，或者是否需要更换动作。',
     empty:
       '可以询问如何突破训练平台期、调整训练容量、实现渐进超负荷、改善恢复，或根据伤病情况调整训练。',
-    advisory:
-      '教练对话仅提供建议，不能直接修改你的数据。请自行在训练计划页面调整，或通过每周训练总结应用建议。',
   },
   context: {
     title: '教练可以参考的数据',
-    teaser: '查看每次训练总结所依据的训练数据，点击展开详情。',
     history: '训练历史',
     goals: '训练目标',
     achieved: '已达成',

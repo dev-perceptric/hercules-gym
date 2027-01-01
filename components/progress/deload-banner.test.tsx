@@ -24,48 +24,25 @@ describe('DeloadBanner (recommendation state)', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('lists the stalled lifts by name', () => {
-    render(
-      <DeloadBanner
-        reasons={[
-          { kind: 'stalled-lifts', exerciseNames: ['Bench press', 'Squat'] },
-        ]}
-        deloadUntil={null}
-      />,
-    );
-    expect(screen.getByText('A deload week looks due')).toBeInTheDocument();
-    expect(
-      screen.getByText('2 lifts have stalled: Bench press, Squat.'),
-    ).toBeInTheDocument();
-  });
-
-  it('explains a chronically low readiness average', () => {
-    render(
-      <DeloadBanner
-        reasons={[
-          { kind: 'low-readiness', averageReadiness: 1.7, checkins: 5 },
-        ]}
-        deloadUntil={null}
-      />,
-    );
-    expect(
-      screen.getByText(
-        'Your readiness has averaged 1.7/5 over your last 5 check-ins.',
-      ),
-    ).toBeInTheDocument();
-  });
-
-  it('shows one line per reason when both triggers hold', () => {
-    render(
-      <DeloadBanner
-        reasons={[
-          { kind: 'stalled-lifts', exerciseNames: ['Squat', 'Deadlift'] },
-          { kind: 'low-readiness', averageReadiness: 2, checkins: 4 },
-        ]}
-        deloadUntil={null}
-      />,
-    );
-    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+  it('offers to start the recovery week, whatever the reason', () => {
+    for (const reason of [
+      { kind: 'stalled-lifts', exerciseNames: ['Bench press', 'Squat'] },
+      { kind: 'low-readiness', averageReadiness: 1.7, checkins: 5 },
+    ] as const) {
+      const { unmount } = render(
+        <DeloadBanner
+          reasons={[
+            reason.kind === 'stalled-lifts'
+              ? { ...reason, exerciseNames: [...reason.exerciseNames] }
+              : reason,
+          ]}
+          deloadUntil={null}
+        />,
+      );
+      expect(screen.getByRole('heading', { name: 'Recovery week' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Start' })).toBeInTheDocument();
+      unmount();
+    }
   });
 
   it('starts the deload via POST /api/deload and refreshes', async () => {
@@ -83,7 +60,7 @@ describe('DeloadBanner (recommendation state)', () => {
       />,
     );
 
-    await user.click(screen.getByRole('button', { name: 'Start a deload week' }));
+    await user.click(screen.getByRole('button', { name: 'Start' }));
 
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/deload',
@@ -96,12 +73,9 @@ describe('DeloadBanner (recommendation state)', () => {
 describe('DeloadBanner (active state)', () => {
   it('shows the end date and an end button while a deload is active', () => {
     render(<DeloadBanner reasons={[]} deloadUntil="2026-06-18T12:00:00.000Z" />);
-    expect(screen.getByText('Deload week in progress')).toBeInTheDocument();
-    expect(screen.getByText(/Until Jun 18/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'End deload now' })).toBeInTheDocument();
-    expect(
-      screen.queryByRole('button', { name: 'Start a deload week' }),
-    ).not.toBeInTheDocument();
+    expect(screen.getByText('Jun 18')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Finish' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Start' })).not.toBeInTheDocument();
   });
 
   it('takes precedence over the recommendation copy when both apply', () => {
@@ -111,19 +85,19 @@ describe('DeloadBanner (active state)', () => {
         deloadUntil="2026-06-18T12:00:00.000Z"
       />,
     );
-    expect(screen.getByText('Deload week in progress')).toBeInTheDocument();
-    expect(screen.queryByText('A deload week looks due')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Finish' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Start' })).not.toBeInTheDocument();
   });
 
   it('ends the deload via DELETE /api/deload and refreshes', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ deloadUntil: null }), { status: 200 }),
-    );
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response(JSON.stringify({ deloadUntil: null }), { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
     const user = userEvent.setup();
     render(<DeloadBanner reasons={[]} deloadUntil="2026-06-18T12:00:00.000Z" />);
 
-    await user.click(screen.getByRole('button', { name: 'End deload now' }));
+    await user.click(screen.getByRole('button', { name: 'Finish' }));
 
     expect(fetchMock).toHaveBeenCalledWith('/api/deload', { method: 'DELETE' });
     expect(refresh).toHaveBeenCalled();

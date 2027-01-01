@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import userEvent from '@testing-library/user-event';
 import { StravaImport } from './strava-import';
 import { ImportSection } from './import-section';
@@ -156,9 +157,7 @@ describe('StravaImport', () => {
       screen.getByText('1 file in a format Hercules Gym does not read will be skipped'),
     ).toBeInTheDocument();
     expect(screen.getByText('1 file over 5 MB will be skipped')).toBeInTheDocument();
-    expect(
-      screen.getByText('1 file that could not be read will be skipped'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('1 file that could not be read will be skipped')).toBeInTheDocument();
     // The files left out are listed, named after activities.csv when known.
     expect(screen.getByText('Corrupt One (5.gpx)')).toBeInTheDocument();
     expect(screen.getByText('8.json')).toBeInTheDocument();
@@ -222,7 +221,9 @@ describe('StravaImport', () => {
     release();
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     await waitFor(() =>
-      expect(screen.queryByText('Import limit reached, continuing in 21 s')).not.toBeInTheDocument(),
+      expect(
+        screen.queryByText('Import limit reached, continuing in 21 s'),
+      ).not.toBeInTheDocument(),
     );
     expect(screen.getByRole('status')).toHaveTextContent(/^Checking/);
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
@@ -363,11 +364,9 @@ describe('ImportSection with Strava as the source', () => {
     const user = userEvent.setup();
     render(<ImportSection />);
 
-    await user.click(screen.getByRole('combobox', { name: /source app/i }));
+    await user.click(screen.getByRole('combobox', { name: 'Import' }));
     await user.click(await screen.findByRole('option', { name: 'Strava' }));
 
-    expect(screen.getByRole('heading', { name: 'Import from Strava' })).toBeInTheDocument();
-    expect(screen.getByText(/Download or Delete Your Account/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Choose the Strava archive' })).toBeInTheDocument();
     expect(document.querySelectorAll('input[type="file"]')).toHaveLength(1);
 

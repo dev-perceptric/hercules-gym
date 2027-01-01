@@ -5,8 +5,6 @@ export const history = {
   title: '训练历史',
   noFiltered: '没有符合当前筛选条件的已完成训练。',
   emptyTitle: '暂无训练记录',
-  emptyDescription: '完成第一次训练后，你可以在这里查看训练容量、组数和时长。',
-  firstSession: '记录第一次训练',
   freeSession: '自由训练',
   cardio: '有氧运动',
   loggedByAgent: '由 AI 智能体记录',

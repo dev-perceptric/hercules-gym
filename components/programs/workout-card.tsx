@@ -3,12 +3,12 @@
 import { useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Copy, MoreHorizontal, Plus, Pencil, Printer, Trash2 } from 'lucide-react';
+import { Copy, Dumbbell, MoreHorizontal, Plus, Pencil, Printer, Trash2 } from 'lucide-react';
 import type { Exercise, ProgramExercise, Workout } from '@/lib/prisma-client';
 import { toast } from 'sonner';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { SectionTitle } from '@/components/shared/headings';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -291,24 +291,21 @@ export function WorkoutCard({ workout, catalog }: Props) {
 
   return (
     <Card>
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-2">
+      <CardHeader className="pb-2">
+        <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <CardTitle className="text-base">{trainingName(workout.name)}</CardTitle>
-            <div className="mt-1 flex flex-wrap gap-1.5 text-xs text-muted-foreground">
-              {dayLabel && <Badge variant="secondary">{dayLabel}</Badge>}
-              <span>{common('counts.exercises', { count: workout.exercises.length })}</span>
-            </div>
+            <SectionTitle icon={Dumbbell}>{trainingName(workout.name)}</SectionTitle>
+            {dayLabel && <p className="ml-8 text-sm text-muted-foreground">{dayLabel}</p>}
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
-                className="min-h-tap min-w-tap"
+                className="-mr-3 shrink-0"
                 aria-label={t('actions')}
               >
-                <MoreHorizontal className="size-4" />
+                <MoreHorizontal aria-hidden />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -342,14 +339,12 @@ export function WorkoutCard({ workout, catalog }: Props) {
         </div>
       </CardHeader>
 
-      <CardContent className="flex flex-col gap-2 pt-0">
-        {workout.exercises.length === 0 ? (
-          <p className="text-xs text-muted-foreground">{t('empty')}</p>
-        ) : (
+      <CardContent className="flex flex-col gap-2">
+        {workout.exercises.length > 0 && (
           // z-0 makes the list its own stacking context: a dragged row is above
           // its neighbours but stays below the sticky app header.
           <div ref={containerRef} className="relative z-0">
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col divide-y divide-border">
               {supersetView.ordered.map((pe, index) => {
                 const previous = supersetView.ordered[index - 1];
                 const alreadyPairedWithPrevious =
@@ -428,18 +423,15 @@ export function WorkoutCard({ workout, catalog }: Props) {
         )}
 
         <Button
-          variant="outline"
-          size="sm"
+          variant="ghost"
           onClick={() => setAddExoOpen(true)}
-          className="min-h-tap self-start"
+          aria-label={exerciseT('add')}
+          className="-ml-3 self-start px-3 text-brand"
           disabled={addChoices.length === 0}
         >
-          <Plus className="size-4" />
-          <span className="ml-2">{exerciseT('add')}</span>
+          <Plus aria-hidden />
+          {common('actions.add')}
         </Button>
-        {catalog.length === 0 && (
-          <p className="text-xs text-muted-foreground">{t('catalogEmpty')}</p>
-        )}
       </CardContent>
 
       <WorkoutFormDialog open={editOpen} onOpenChange={setEditOpen} mode="edit" workout={workout} />

@@ -1,8 +1,7 @@
-import { Settings as SettingsIcon } from 'lucide-react';
+import { CircleUser, Shield } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { requireSession } from '@/lib/auth';
 import { db } from '@/lib/db';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { SettingsClient } from '@/components/settings/settings-client';
 import { ProfileSection } from '@/components/settings/profile-section';
 import { ImportSection } from '@/components/settings/import-section';
@@ -10,11 +9,15 @@ import { cardioDistanceUnit } from '@/lib/cardio';
 import { GymProfilesSection } from '@/components/settings/gym-profiles-section';
 import { McpSection } from '@/components/settings/mcp-section';
 import { parseStoredMcpScopes } from '@/lib/mcp/scopes';
+import { LogoutButton } from '@/components/auth/logout-button';
+import { BackupSection } from '@/components/settings/backup-section';
+import { PlateFallbackSection } from '@/components/settings/plate-fallback-section';
+import { Fold, Page, PageTitle, Rows } from '@/components/shared/headings';
 import { GYMCOACH_MCP_GRANTABLE_SCOPES } from '@/lib/mcp/server';
 
 export default async function SettingsPage() {
-  const t = await getTranslations('settings');
-  const common = await getTranslations('common');
+  const headings = await getTranslations('headings');
+  const food = await getTranslations('food');
   const auth = await requireSession();
   const [user, gyms, exercises, mcpTokens] = await Promise.all([
     db.user.findUnique({
@@ -56,25 +59,9 @@ export default async function SettingsPage() {
   ]);
 
   return (
-    <main className="flex-1 px-4 py-6">
-      <div className="mx-auto flex max-w-2xl flex-col gap-6">
-        <div className="flex items-center gap-3">
-          <SettingsIcon className="size-6" />
-          <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-        </div>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <h2 className="text-base font-semibold">{t('account')}</h2>
-          </CardHeader>
-          <CardContent className="text-sm">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-muted-foreground">{common('fields.email')}</span>
-              <span className="font-medium">{auth.email}</span>
-            </div>
-          </CardContent>
-        </Card>
-
+    <Page>
+      <PageTitle title={headings('settings')} />
+      <Rows>
         <ProfileSection
           initial={{
             displayName: user?.displayName ?? null,
@@ -88,15 +75,15 @@ export default async function SettingsPage() {
             effortScale: user?.effortScale ?? 'RIR',
           }}
         />
-
+        <SettingsClient />
         <GymProfilesSection
           initialGyms={gyms}
           activeGymId={user?.activeGymId ?? null}
           exercises={exercises}
         />
-
+        <PlateFallbackSection />
         <ImportSection distanceUnit={cardioDistanceUnit(user)} />
-
+        <BackupSection />
         <McpSection
           grantableScopes={GYMCOACH_MCP_GRANTABLE_SCOPES}
           initialTokens={mcpTokens.map((token) => ({
@@ -106,9 +93,14 @@ export default async function SettingsPage() {
             lastUsedAt: token.lastUsedAt?.toISOString() ?? null,
           }))}
         />
-
-        <SettingsClient />
-      </div>
-    </main>
+        <Fold icon={Shield} title={headings('privacy')}>
+          <p>{food('privacy')}</p>
+        </Fold>
+        <Fold icon={CircleUser} title={headings('account')}>
+          <p className="break-all">{auth.email}</p>
+          <LogoutButton />
+        </Fold>
+      </Rows>
+    </Page>
   );
 }

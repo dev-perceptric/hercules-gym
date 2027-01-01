@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openFold } from './helpers';
 
 // Each spec file registers through the app's real per-IP rate limit
 // (register:<ip>, 5 per 60s). A dedicated client IP per file keeps UI signups
@@ -19,6 +20,8 @@ test('a new user can sign up, log out and sign back in', async ({ page }) => {
   await expect(page).toHaveURL('/');
 
   // Log out (the logout control lives in the app shell)
+  await page.getByRole('link', { name: 'Settings' }).click();
+  await openFold(page, 'Account');
   await page.getByRole('button', { name: /log ?out|sign ?out/i }).click();
   await expect(page).toHaveURL(/\/login$/);
 

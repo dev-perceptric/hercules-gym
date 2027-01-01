@@ -1,25 +1,9 @@
 export const session = {
-  startTitle: 'セッションを開始',
-  activeProgram: '使用中のプログラム：{name}',
-  noActiveProgram: '使用中のプログラムがありません',
-  noActiveProgramDescription: 'プログラムを有効にするとセッションを開始できます。',
-  viewPrograms: 'プログラムを表示',
-  noSession: 'このプログラムにセッションがありません',
-  noSessionDescription: '開始前に、種目を含むセッションを追加してください。',
-  configureProgram: 'プログラムを設定',
-  startThis: 'このセッションを開始',
-  startEmpty: '種目を決めずに開始',
-  startEmptyDescription:
-    'プログラムを選ばずに開始し、トレーニングしながら種目一覧から追加できます。',
-  freestyleSession: '自由セッション',
-  freestyleEmptyTitle: '最初の種目を追加',
-  freestyleEmptyDescription: '記録を始める種目を選んでください。種目メニューから後で追加できます。',
   freestyleDiscard: '空のセッションを破棄',
   freestyleDiscardError: 'セッションを破棄できませんでした。',
   freestyleDiscardConfirm: 'このセッションを破棄しますか？ 記録はありません。',
   freestyleLoggedSets:
     'このセッションで{count, plural, other {#セット}}を記録済みです。終了すると概要に表示されます。',
-  starting: '開始中…',
   startError: 'セッションを開始できませんでした。',
   planToday: {
     title: '今日のメニューを提案',
@@ -42,20 +26,15 @@ export const session = {
     noAvailableExercise:
       '登録済みの種目のうち、このジムで実施できるものがありません。別のジムを選ぶか、設定の器具情報を見直してください。',
     rateLimited: '要求回数が上限に達しました。少し時間をおいてお試しください。',
-    previewDescription: 'メニューはセッションを開始すると保存されます。',
     start: 'このセッションを開始',
     regenerate: '作り直す',
     exerciseSets: '{sets}セット × {min}〜{max}回',
     exerciseCardio: '{minutes}分',
     adjustedTitle: '入力範囲に合わせて{count, plural, other {#件}}の数値を調整しました',
-    adjustedDescription:
-      'AIが返した値が設定範囲を外れていたため、許容される最も近い値に修正しました。指定負荷を増やす調整は行っていません。',
     adjustedItem: '{exercise} · {field}：{received} → {used}',
     notInGym: 'このジムで実施できない種目があります。メニューを作り直してください。',
   },
   trainingGym: '今回のジム',
-  trainingGymDescription:
-    '後でジムを切り替えても、選んだ器具情報は今回のセッションに引き継がれます。',
   noExercises: 'このセッションに種目がありません。',
   exerciseProgress: '種目 {current}/{total} · {name}',
   exerciseStripLabel: '今回の種目',
@@ -64,6 +43,7 @@ export const session = {
   superset: 'スーパーセット {label}',
   deloadWeek: '負荷軽減週',
   quit: '完了せずに退出',
+  editSets: 'セットを編集',
   askCoach: 'コーチに相談',
   previous: '前へ',
   next: '次へ',
@@ -90,7 +70,6 @@ export const session = {
     skip: 'スキップ',
   },
   autoregulation: {
-    nextSet: '次のセットの自動調整',
     reasons: {
       'hold-load': '前のセットが目標どおりだったため、同じ重量にします。',
       'adjust-reps': '重量を維持し、目標の{scale}に合うよう回数を調整します。',
@@ -101,33 +80,21 @@ export const session = {
   },
   returnToTraining: {
     title: '再開時の負荷調整',
-    exerciseReintro:
-      '前回この種目を実施したのは{days}日前です。他の種目で筋肉を使っていても、この種目の動きに慣れ直す必要があります。',
-    recentReturnAfterGap:
-      '直近の実施は最近ですが、その前に{days}日空いているため、再開時の負荷調整を続けます。',
-    muscleReintro:
-      '主に使う筋群の本セットが6週間以上記録されていません。今回は量と強度を抑えます。',
     targets: '今日のセット数：{sets}。目標{scale}：{value}。',
     startWeight: '開始重量の目安：{weight}。',
     bodyweightStart: '追加重量を付けず、自重で開始します。',
     chooseLoad: '最初のセットは動きを確認できる軽い重量を選んでください。',
     ceiling: '今日は過去の記録にもとづく上限（{weight}）を超えないでください。',
-    calibrate:
-      '最初のセット後に実感した{scale}を記録してください。それをもとに次のセットを提案します。',
   },
   readiness: {
     open: 'コンディションを記録（任意）',
     update: 'コンディションの記録を更新',
     title: 'どの程度回復していますか？',
     description: '任意で1（低い）〜5（高い）を入力できます。コーチはこの値を負荷の調整に使います。',
-    overall: '全体のコンディション',
     sleep: '睡眠の質',
     details: '筋肉痛やメモを追加（任意）',
     soreness: '筋群ごとの筋肉痛',
-    sorenessDescription:
-      '筋肉痛のある筋群のみ、1（痛みなし）〜5（非常に強い）で評価してください。同じ値をもう一度押すと選択を解除します。',
     note: 'メモ',
-    notePlaceholder: 'コーチに伝えたいこと（任意）',
     rateBoth: 'コンディションと睡眠の両方を評価してください。',
     invalid: 'コンディションの入力値を確認してください。',
     saved: 'コンディションを保存しました。コーチの提案に反映されます。',
@@ -142,7 +109,6 @@ export const session = {
     cardioExample: '例：25分で5 km走った',
     parsing: '読み取り中…',
     parse: 'AIで読み取る',
-    parseHelp: '内容を下の欄に入力します。確認後に記録してください。',
     parseError: '内容を読み取れませんでした。100x8@9 などの形式をお試しください。',
     duration: '所要時間（分:秒）',
     durationExample: '例：12:30 または 12.30',
@@ -171,7 +137,6 @@ export const session = {
     dropSet: 'ドロップセット',
     warmup: 'ウォームアップ',
     note: 'セットのメモ（任意）',
-    notePlaceholder: '例：手首に痛み、途中で減量、余裕あり',
     logSet: 'セットを記録',
     decreaseReps: '回数を1減らす',
     increaseReps: '回数を1増やす',
@@ -183,15 +148,12 @@ export const session = {
     minutes: '{count}分',
     sets: 'セット数',
     volume: '総負荷量',
-    volumeFormula: '総負荷量は各セットの「重量 × 回数」の合計です。総回数：{reps}回。',
     records: '今回の自己記録',
-    bests: '前回から更新した記録',
     heaviest: '最高重量',
     bestOneRm: '最高推定1RM',
     exercises: '種目数',
     exerciseProgress: '種目ごとの推移',
     note: 'セッションのメモ（任意）',
-    notePlaceholder: '全体の感触、痛み、改善点など',
     noteSaveError: 'メモを保存できませんでした。',
     setProgress: '{done}/{target}セット',
     maxWeight: ' · 最大 {weight}',
@@ -219,7 +181,6 @@ export const session = {
       '目安の重量を表示しています。記録するときはウォームアップを選択してください。重量は組める構成に切り下げています。',
   },
   setsList: {
-    noneDuringRest: 'セットはまだありません。休憩後にセット{number}を記録できます。',
     set: 'セット{number}',
     warmup: '（ウォームアップ）',
     drop: '（ドロップセット）',
@@ -227,7 +188,6 @@ export const session = {
     note: 'メモ',
     delete: 'セットを削除',
     current: 'セット{number} · 実施中',
-    upcoming: 'セット{number} · 予定',
     weightPr: '重量記録',
     oneRmPr: '推定1RM記録',
     weightPrTitle: '前回以降の最高重量',
@@ -321,17 +281,12 @@ export const session = {
     actions: '種目の操作',
     notAvailable: 'このジムでは実施できません',
     cardioPrescription: '{sets, plural, other {#セット}} · 休憩{seconds}秒',
-    cardioTarget: '目標：{target}',
     strengthPrescription:
       '{sets}セット × {reps}回 · {effort} · 休憩{seconds}秒{tempo, select, none {} other { · テンポ {tempo}}}',
-    lastSession: '前回のセッション（{date}）',
     lastDone: '{days, plural, =0 {前回は今日} =1 {前回は昨日} other {前回は#日前}}',
     lastDoneNever: '実施記録なし',
     bodyweightReps: '自重で{reps}回',
-    weightedReps: '{weight} × {reps}回',
-    suggestion: '提案：',
     bodyweight: '自重',
-    suggestionHelp: '提案の計算方法',
     notes: 'メモ・意識する部位',
     readiness: {
       planned: '重量を下げる · 予定した負荷軽減週',
@@ -343,10 +298,6 @@ export const session = {
     help: {
       progression:
         'すべての本セットで{weight}を{reps}回できたため、重量を{delta}増やし、回数を範囲の下限に戻します。',
-      readinessHold:
-        '回復が不十分なため、今日は{weight}で据え置きます。重量は変えず、回数を増やしてみてください。',
-      readinessDeload: '回復が進んでいないため、{weight}から重量を下げて軽めに実施します。',
-      plannedDeload: '予定していた負荷軽減週なので、{weight}より約10%軽くします。',
       hold: '同じ重量で前回より回数を増やし、全セットで{reps}回に達したら重量を上げます。',
     },
   },

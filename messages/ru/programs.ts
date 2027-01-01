@@ -5,28 +5,10 @@ export const programs = {
   title: 'Программы',
   count:
     '{count, plural, =0 {Нет программ} one {# программа} few {# программы} many {# программ} other {# программы}}.',
-  generateWithAi: 'Создать с ИИ',
   create: 'Создать',
-  noProgram: 'Нет программ',
-  noProgramDescription: 'Создайте первую программу, чтобы начать тренировку.',
   active: 'Активна',
-  startedOn: '{phase} · начало: {date}',
-  listSummary:
-    '{workouts, plural, one {# тренировка} few {# тренировки} many {# тренировок} other {# тренировки}} · {logged, plural, one {# выполненная} few {# выполненные} many {# выполненных} other {# выполненные}}',
-  newProgram: 'Новая программа',
-  startFromTemplate: 'Начать с шаблона',
-  templateTeaser:
-    'Используйте готовую программу (5/3/1, GZCLP, nSuns, PPL, верх/низ) в исходном виде.',
-  browse: 'Выбрать',
-  templateDescription:
-    'Создайте известную программу в исходном виде. ИИ-тренер будет давать советы в её рамках и не станет незаметно менять структуру.',
-  aiProgram: 'Программа от ИИ',
   programName: 'Название программы',
-  programNamePlaceholder: 'например: Гипертрофия 2026 - фаза 1',
   phase: 'Фаза',
-  phasePlaceholder: 'например: гипертрофия, сила, метаболический стресс',
-  descriptionOptional: 'Описание (необязательно)',
-  createProgram: 'Создать программу',
   creating: 'Создание...',
   created: 'Программа создана.',
   updated: 'Программа обновлена.',
@@ -40,9 +22,7 @@ export const programs = {
   deactivate: 'Деактивировать',
   editProgram: 'Изменить программу',
   sessions: 'Тренировки',
-  addSession: 'Добавить тренировку',
   noSessions: 'Нет тренировок',
-  noSessionsDescription: 'Добавьте первую тренировку, например «Верх» или «Низ».',
   deleteTitle: 'Удалить программу?',
   deleteDescription:
     'Программа «{name}» будет удалена вместе с запланированными тренировками и упражнениями. Выполненная история сохранится без связи с программой.',
@@ -52,7 +32,6 @@ export const programs = {
   duplicateError: 'Не удалось продублировать программу.',
   copySuffix: '(копия)',
   templateCreated: 'Программа создана из шаблона.',
-  templateUse: 'Использовать шаблон',
   dayCount: '{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}',
   workout: {
     actions: 'Действия с тренировкой',
@@ -68,7 +47,6 @@ export const programs = {
     day: 'День (необязательно)',
     flexible: 'Без фиксированного дня',
     empty: 'Нет запланированных упражнений. Добавьте их кнопкой ниже.',
-    catalogEmpty: 'Каталог пуст. Сначала добавьте упражнение в разделе «Упражнения».',
     supersetUpdateError: 'Не удалось изменить суперсет.',
     reorderError: 'Не удалось сохранить новый порядок.',
     reorderStale:
@@ -102,8 +80,6 @@ export const programs = {
     autoregulationMode: 'Режим следующего подхода',
     preserveRir: 'Сохранять RIR',
     preserveReps: 'Сохранять повторы',
-    preserveRirShort: 'Авто RIR',
-    preserveRepsShort: 'Авто повторы',
     preserveRirHelp: 'Сохраняет усилие: повторы могут снижаться по мере утомления.',
     preserveRepsHelp: 'Сохраняет повторы: вес может снижаться по мере утомления.',
     fatigueRate: 'Утомление за подход',
@@ -120,7 +96,6 @@ export const programs = {
     unpair: 'Разъединить суперсет',
     superset: 'Суперсет {label}',
     prescription: '{sets} подх. × {reps} повт. · {effort} · отдых {seconds} с',
-    tempoValue: ' · темп {tempo}',
     cardioDuration: 'Длительность (мин)',
     cardioDistance: 'Дистанция ({unit}, необязательно)',
     cardioDurationError: 'Введите длительность в минутах, не более 1440.',
@@ -167,18 +142,13 @@ export const programs = {
       'Опишите цель, расписание, опыт и ограничения. Результат можно изменить перед сохранением.',
     placeholder:
       'например: гипертрофия, 4 тренировки в неделю, сплит верх/низ, ограничить жимы над головой.',
-    generating: 'Генерация (10-30 с)...',
     review: 'Проверка и редактирование',
-    reviewDescription:
-      'Измените нужные параметры и создайте программу. Сначала она будет неактивной.',
     generationError: 'Не удалось сгенерировать программу.',
     saveError: 'Не удалось сохранить сгенерированную программу.',
     removeWorkout: 'Удалить тренировку',
     removeExercise: 'Удалить упражнение',
     adjustedTitle:
       '{count, plural, one {Исправлено # значение} few {Исправлено # значения} many {Исправлено # значений} other {Исправлено # значения}} под допустимые диапазоны',
-    adjustedDescription:
-      'ИИ вернул значения, которые Hercules Gym не принимает. Каждое заменено ближайшим допустимым значением, но никогда не более тяжёлым назначением. Проверьте их перед созданием программы.',
     adjustedItem: '{workout} / {exercise} - {field}: {received} → {used}',
   },
 } satisfies MessageShape<typeof english>;

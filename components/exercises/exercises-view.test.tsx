@@ -165,10 +165,7 @@ describe('ExercisesView catalog card at mobile width (issue #330)', () => {
 
   it('labels the equipment with the compact form, not the long badge text', () => {
     render(<ExercisesView exercises={[exercise({ id: 'e1', equipmentType: 'OTHER' })]} />);
-    // Equipment and rest form one non-wrapping unit, so the separator cannot orphan.
-    const label = screen.getByText('Any equipment');
-    expect(label.parentElement).toHaveClass('whitespace-nowrap');
-    expect(label.parentElement).toHaveTextContent('Any equipment · rest 120s');
+    expect(screen.getByText('Any equipment')).toBeInTheDocument();
     expect(screen.queryByText('Other / unrestricted')).not.toBeInTheDocument();
   });
 

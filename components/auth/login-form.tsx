@@ -10,13 +10,7 @@ import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { purgeUserCaches } from '@/lib/pwa-cache';
 import { scrubCredentialsFromAddressBar } from '@/lib/credential-url';
 
@@ -92,11 +86,10 @@ export function LoginForm() {
     <Card className="w-full max-w-sm">
       <CardHeader>
         <CardTitle>{t('login.title')}</CardTitle>
-        <CardDescription>{t('login.description')}</CardDescription>
       </CardHeader>
       <CardContent>
         {showDemo && (
-          <div className="mb-4 space-y-2 rounded-md border border-dashed bg-muted/50 p-3">
+          <div className="mb-8 space-y-3">
             <p className="text-sm font-medium">{t('login.demoTitle')}</p>
             <p className="text-sm text-muted-foreground">
               {demoEmail} / {demoPassword}
@@ -115,12 +108,7 @@ export function LoginForm() {
         {/* method="post": a submit that fires before hydration is a native one,
             and the default GET would put the password in the URL, the browser
             history and the server access log (#593). */}
-        <form
-          method="post"
-          onSubmit={handleSubmit(onSubmit)}
-          className="space-y-4"
-          noValidate
-        >
+        <form method="post" onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
           <div className="space-y-2">
             <Label htmlFor="email">{common('fields.email')}</Label>
             <Input
@@ -133,9 +121,7 @@ export function LoginForm() {
               aria-invalid={errors.email ? 'true' : 'false'}
               {...register('email')}
             />
-            {errors.email && (
-              <p className="text-sm text-destructive">{errors.email.message}</p>
-            )}
+            {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
           </div>
 
           <div className="space-y-2">
@@ -160,7 +146,7 @@ export function LoginForm() {
 
           <Button
             type="submit"
-            className="min-h-tap w-full text-base"
+            className="min-h-tap w-full text-lg font-semibold"
             disabled={isSubmitting}
           >
             {isSubmitting ? t('login.submitting') : t('login.submit')}

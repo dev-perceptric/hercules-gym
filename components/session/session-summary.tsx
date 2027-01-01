@@ -2,11 +2,12 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ChevronLeft, Check, Trophy } from 'lucide-react';
+import { Check, ChevronLeft, Dumbbell, Trophy } from 'lucide-react';
 import type { Exercise, ProgramExercise, Session, WeightUnit } from '@/lib/prisma-client';
+import { SectionTitle } from '@/components/shared/headings';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
@@ -106,6 +107,7 @@ export function SessionSummary({
   finishing,
 }: Props) {
   const t = useTranslations('session.summary');
+  const headings = useTranslations('headings');
   const locale = useLocale();
   const distanceUnit = useDistanceUnit();
   const exerciseName = useExerciseName();
@@ -117,7 +119,6 @@ export function SessionSummary({
   const totalSets = sets.filter((s) => !s.isWarmup).length;
   // Cardio sets (issue #133) store reps = 1 / weight = 0 by convention, so
   // they are excluded from the rep count (and contribute 0 to the volume).
-  const totalReps = sets.reduce((acc, s) => acc + (s.durationSec != null ? 0 : s.reps), 0);
   const totalVolume = sets.reduce(
     (acc, s) => acc + (s.durationSec != null ? 0 : s.weight * s.reps),
     0,
@@ -170,40 +171,38 @@ export function SessionSummary({
 
   return (
     <main className="flex flex-1 flex-col">
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 py-6">
-        <Button variant="ghost" size="sm" onClick={onBack} className="self-start">
-          <ChevronLeft className="size-4" />
-          <span className="ml-1">{t('back')}</span>
-        </Button>
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-12 px-5 py-8">
+        <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={onBack}
+            aria-label={t('back')}
+            className="-ml-3 rounded-full"
+          >
+            <ChevronLeft className="!size-6" aria-hidden />
+          </Button>
+          <h1 className="text-3xl font-bold tracking-tight">{headings('summary')}</h1>
+        </div>
 
-        <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-
-        <div className="grid grid-cols-3 gap-3">
+        <dl className="grid grid-cols-3 gap-6">
           <Stat label={t('duration')} value={t('minutes', { count: durationMin })} />
           <Stat label={t('sets')} value={totalSets} />
           <Stat
             label={t('volume')}
             value={formatWeight(totalVolume, unit, { decimals: 0, locale })}
           />
-        </div>
-        <p className="text-xs text-muted-foreground">{t('volumeFormula', { reps: totalReps })}</p>
+        </dl>
 
         {sessionPRs.length > 0 && (
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Trophy className="size-4 text-brand" />
-                {t('records')}
-              </CardTitle>
-              <CardDescription>{t('bests')}</CardDescription>
+              <SectionTitle icon={Trophy}>{headings('records')}</SectionTitle>
             </CardHeader>
             <CardContent className="pt-0">
               <ul className="divide-y divide-border">
                 {sessionPRs.map((pr) => (
-                  <li
-                    key={pr.exerciseId}
-                    className="flex items-center justify-between gap-2 py-2 text-sm"
-                  >
+                  <li key={pr.exerciseId} className="flex items-center justify-between gap-3 py-4">
                     <span className="min-w-0 truncate font-medium">
                       {exerciseName(pr.exerciseName)}
                     </span>
@@ -231,22 +230,21 @@ export function SessionSummary({
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-base">{t('exercises')}</CardTitle>
-            <CardDescription>{t('exerciseProgress')}</CardDescription>
+            <SectionTitle icon={Dumbbell}>{headings('exercises')}</SectionTitle>
           </CardHeader>
           <CardContent className="pt-0">
             <ul className="divide-y divide-border">
               {exerciseStats.map((s) => (
-                <li key={s.pe.id} className="flex items-center justify-between gap-2 py-2 text-sm">
-                  <div className="flex min-w-0 items-center gap-2">
+                <li key={s.pe.id} className="flex items-center justify-between gap-3 py-4">
+                  <div className="flex min-w-0 items-center gap-4">
                     {s.complete ? (
-                      <Check className="size-4 text-brand" />
+                      <Check className="size-5 flex-shrink-0 text-brand" />
                     ) : (
-                      <span className="size-4 flex-shrink-0 rounded-full border border-muted-foreground/40" />
+                      <span className="size-5 flex-shrink-0 rounded-full border border-muted-foreground/40" />
                     )}
                     <span className="truncate">{exerciseName(s.pe.exercise.name)}</span>
                   </div>
-                  <span className="flex-shrink-0 text-xs text-muted-foreground">
+                  <span className="flex-shrink-0 text-sm text-muted-foreground">
                     {t('setProgress', { done: s.doneSets, target: s.targetSets })}
                     {s.cardioLabel
                       ? ` · ${s.cardioLabel}`
@@ -267,21 +265,21 @@ export function SessionSummary({
         </Card>
 
         <div className="space-y-2">
-          <Label htmlFor="session-notes">{t('note')}</Label>
+          <Label htmlFor="session-notes">{headings('note')}</Label>
           <Textarea
             id="session-notes"
             rows={3}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder={t('notePlaceholder')}
           />
         </div>
 
         <Button
           onClick={handleClose}
           disabled={finishing}
-          className="h-16 w-full text-base font-semibold"
+          className="h-16 w-full text-lg font-semibold"
         >
+          <Check aria-hidden />
           {finishing ? t('finishing') : t('finish')}
         </Button>
       </div>
@@ -302,11 +300,9 @@ function cardioRecap(durationSec: number, distanceM: number, unit: DistanceUnit)
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <Card>
-      <CardContent className="flex flex-col items-center justify-center py-4">
-        <p className="text-xs text-muted-foreground">{label}</p>
-        <p className="text-xl font-semibold">{value}</p>
-      </CardContent>
-    </Card>
+    <div className="flex min-w-0 flex-col gap-1">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="break-words text-2xl font-bold tabular-nums">{value}</dd>
+    </div>
   );
 }

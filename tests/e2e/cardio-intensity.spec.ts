@@ -126,7 +126,7 @@ test('a cardio exercise carries an RPE and a heart rate target in a program', as
   expect(sessionRes.ok()).toBeTruthy();
   const session = await sessionRes.json();
   await page.goto(`/session/${session.id}`);
-  await expect(page.getByText('Target: 20 min', { exact: true })).toBeVisible();
+  await expect(page.getByText('20 min', { exact: true })).toBeVisible();
   await expect(page.getByTestId('cardio-intensity-target')).toHaveText(
     'Target intensity: RPE 6 · 140-150 bpm',
   );

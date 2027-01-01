@@ -3,16 +3,9 @@ import type { MessageShape } from '@/i18n/message-types';
 
 export const exercises = {
   title: 'Oefeningen',
-  savedCount:
-    '{count, plural, =0 {Geen oefeningen opgeslagen.} one {# oefening opgeslagen.} other {# oefeningen opgeslagen.}}',
   search: 'Oefeningen zoeken op naam',
   emptyTitle: 'Geen oefeningen',
-  emptyDescription:
-    'De catalogus is leeg. Voeg je eerste oefening toe om die in een programma te gebruiken.',
   noMatchTitle: 'Geen oefeningen gevonden',
-  noMatchDescription:
-    'Geen oefening heeft een naam die overeenkomt met “{query}”. Probeer een andere zoekterm.',
-  restSeconds: 'rust {seconds}s',
   editTitle: 'Oefening bewerken',
   addTitle: 'Oefening toevoegen',
   formDescription: 'Vul de naam, spiergroep en categorie in.',
@@ -93,9 +86,6 @@ export const exercises = {
       'Sla een sportschool met het materiaal op om alleen de oefeningen te zien die je daar kunt doen.',
     manageGyms: 'Sportscholen en materiaal',
     clear: 'Filters wissen',
-    noResultsTitle: 'Geen oefeningen voor deze filters',
-    noResultsDescription:
-      'Niets in de catalogus past tegelijk bij de zoekopdracht, de spieren en het materiaal van de sportschool.',
     resultCount:
       '{count, plural, =0 {Geen oefeningen getoond.} one {# oefening getoond.} other {# oefeningen getoond.}}',
   },

@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useTransition } from 'react';
 import { useTranslations } from 'next-intl';
-import { Download, Filter, X } from 'lucide-react';
+import { Download, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Select,
@@ -40,17 +40,12 @@ export function HistoryFilters({ programs, selectedProgramId, selectedMonth }: P
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-        <Filter className="size-4" />
-        <span>{t('title')}</span>
-      </div>
-
+    <div className="flex items-center gap-3">
       <Select
         value={selectedProgramId ?? 'all'}
         onValueChange={(value) => updateProgram(value === 'all' ? undefined : value)}
       >
-        <SelectTrigger className="h-9 w-auto min-w-[10rem]" disabled={isPending}>
+        <SelectTrigger className="min-w-0 flex-1" aria-label={t('program')} disabled={isPending}>
           <SelectValue placeholder={t('program')} />
         </SelectTrigger>
         <SelectContent>
@@ -66,19 +61,19 @@ export function HistoryFilters({ programs, selectedProgramId, selectedMonth }: P
       {selectedProgramId && (
         <Button
           variant="ghost"
-          size="sm"
+          size="icon"
+          aria-label={t('clear')}
           onClick={() => updateProgram(undefined)}
           disabled={isPending}
         >
-          <X className="size-4" />
-          <span className="ml-1">{t('clear')}</span>
+          <X aria-hidden />
         </Button>
       )}
 
-      <Button variant="outline" size="sm" asChild className="ml-auto" title={t('csvTitle')}>
+      <Button variant="secondary" asChild title={t('csvTitle')}>
         <a href={buildHistoryCsvHref(selectedProgramId)} download>
-          <Download className="size-4" />
-          <span className="ml-1">CSV</span>
+          <Download aria-hidden />
+          CSV
         </a>
       </Button>
     </div>

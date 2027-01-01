@@ -4,39 +4,26 @@ import type { MessageShape } from '@/i18n/message-types';
 export const coach = {
   title: 'Coach',
   description: 'Resumo semanal do seu treino feito por IA.',
-  chatTitle: 'Chat',
-  chatDescription: 'Converse com seu coach tendo seus dados de treino como contexto.',
   conversation: 'Conversa',
   client: {
     generating: 'Gerando (10-20 s)...',
-    request: 'Pedir um resumo semanal',
     empty: 'Ainda não há nenhum resumo. Peça o primeiro acima.',
     unknownError: 'Erro desconhecido',
     tooManyDebriefs: 'Você pediu resumos demais. Tente novamente mais tarde.',
     keyMissing: 'Chave de {provider} ausente',
-    keySetup: 'Defina {variable} no .env para ativar o coach.',
     applied: 'Aplicado',
-    debriefFrom: 'Resumo de {date}',
     weekOf: 'Semana de {date}',
   },
   chat: {
-    apiKey: 'Defina {variable} no .env para ativar o chat.',
     liveSession: 'Sessão em andamento anexada.',
     new: 'Nova',
     placeholder: 'Mande uma mensagem para o seu coach...',
     send: 'Enviar',
-    liveSessionDescription:
-      'O coach vê as séries registradas até agora e as metas do programa para este treino.',
-    emptySession:
-      'Dúvida no meio do treino? Pergunte sobre a próxima série, uma carga que parece estranha ou a troca de um exercício.',
     empty:
       'Pergunte como sair de um platô, sobre volume de treino, progressão, recuperação ou como adaptar o treino a uma lesão.',
-    advisory:
-      'O chat dá conselhos, mas não pode editar seus dados. Aplique as mudanças você mesmo na página de programas ou a partir do resumo semanal.',
   },
   context: {
     title: 'O que o seu coach vê',
-    teaser: 'O contexto de treino por trás de cada resumo. Toque para expandir.',
     history: 'Histórico de treino',
     goals: 'Metas',
     achieved: 'atingida',
@@ -67,7 +54,8 @@ export const coach = {
     title: 'Nota para o seu coach',
     description:
       'Adicione o contexto que os dados de treino não mostram, como uma lesão, uma doença ou uma viagem.',
-    placeholder: 'ex.: Meu ombro está incomodando, pegue leve nos exercícios de empurrar esta semana.',
+    placeholder:
+      'ex.: Meu ombro está incomodando, pegue leve nos exercícios de empurrar esta semana.',
     clear: 'Limpar',
     save: 'Salvar',
     saved: 'Nota salva.',

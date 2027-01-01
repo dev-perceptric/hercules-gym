@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openFold } from './helpers';
 
 // Progress photos (issue #269): upload a photo on the progress page and see
 // it in the gallery. The card renders even with no training data, so a fresh
@@ -10,9 +11,7 @@ const TINY_PNG = Buffer.from(
   'base64',
 );
 
-test('a lifter can upload a progress photo and see it in the gallery', async ({
-  page,
-}) => {
+test('a lifter can upload a progress photo and see it in the gallery', async ({ page }) => {
   // Register through the API with a unique X-Forwarded-For so this spec keeps
   // its own per-IP register rate-limit bucket (the suite's parallel signups
   // otherwise exhaust the 5/min budget), mirroring the other specs.
@@ -28,16 +27,10 @@ test('a lifter can upload a progress photo and see it in the gallery', async ({
 
   await page.goto('/progress');
   // Scope to the Progress photos card (the page has several cards).
-  const card = page
-    .locator('div.rounded-xl', {
-      has: page.getByRole('heading', { name: 'Progress photos' }),
-    })
-    .first();
-  await expect(card.getByRole('heading', { name: 'Progress photos' })).toBeVisible();
-  await expect(card.getByText(/no progress photos yet/i)).toBeVisible();
+  const card = await openFold(page, 'Photos');
 
   // Upload the tiny PNG with a note.
-  await card.getByLabel('Photo').setInputFiles({
+  await card.getByLabel('Photos').setInputFiles({
     name: 'front.png',
     mimeType: 'image/png',
     buffer: TINY_PNG,
@@ -48,10 +41,9 @@ test('a lifter can upload a progress photo and see it in the gallery', async ({
   // The thumbnail appears, served through the ownership-scoped image route.
   const thumbnail = card.locator('img[src*="/api/progress-photos/"]').first();
   await expect(thumbnail).toBeVisible();
-  await expect(card.getByText(/no progress photos yet/i)).toBeHidden();
 
-  // Delete it again (accepting the confirm dialog): back to the empty state.
+  // Delete it again (accepting the confirm dialog): the gallery is empty.
   page.on('dialog', (dialog) => void dialog.accept());
   await card.getByRole('button', { name: /delete photo of/i }).click();
-  await expect(card.getByText(/no progress photos yet/i)).toBeVisible();
+  await expect(thumbnail).toHaveCount(0);
 });

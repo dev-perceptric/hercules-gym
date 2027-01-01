@@ -74,6 +74,7 @@ describe('SetsList PR badge', () => {
   it('shows a weight PR badge when a logged set beats the prior best load', () => {
     render(
       <SetsList
+        unit="KG"
         programExercise={pe}
         sets={[pendingSet({ localId: 'a', setNumber: 1, weight: 110, reps: 5 })]}
         isInputActive={false}
@@ -87,6 +88,7 @@ describe('SetsList PR badge', () => {
   it('does not show a PR badge when the set ties the prior best', () => {
     render(
       <SetsList
+        unit="KG"
         programExercise={pe}
         sets={[pendingSet({ localId: 'a', setNumber: 1, weight: 100, reps: 5 })]}
         isInputActive={false}
@@ -104,7 +106,13 @@ describe('SetsList effort scale (issue #390)', () => {
 
   it('shows the logged effort as RIR by default', () => {
     render(
-      <SetsList programExercise={pe} sets={sets} isInputActive={false} onDeleteSet={() => {}} />,
+      <SetsList
+        unit="KG"
+        programExercise={pe}
+        sets={sets}
+        isInputActive={false}
+        onDeleteSet={() => {}}
+      />,
     );
     expect(screen.getByText(/× 5 · RIR 2/)).toBeInTheDocument();
   });
@@ -112,7 +120,13 @@ describe('SetsList effort scale (issue #390)', () => {
   it('shows the same set as RPE when the lifter uses RPE', () => {
     render(
       <EffortScaleProvider scale="RPE">
-        <SetsList programExercise={pe} sets={sets} isInputActive={false} onDeleteSet={() => {}} />
+        <SetsList
+          unit="KG"
+          programExercise={pe}
+          sets={sets}
+          isInputActive={false}
+          onDeleteSet={() => {}}
+        />
       </EffortScaleProvider>,
     );
     expect(screen.getByText(/× 5 · RPE 8/)).toBeInTheDocument();
@@ -137,6 +151,7 @@ describe('SetsList machine settings (issue #558, slice 3)', () => {
   it('shows the speed and the incline of a cardio set', () => {
     render(
       <SetsList
+        unit="KG"
         programExercise={pe}
         sets={[treadmill]}
         isInputActive={false}
@@ -150,6 +165,7 @@ describe('SetsList machine settings (issue #558, slice 3)', () => {
     render(
       <DistanceUnitProvider unit="mi">
         <SetsList
+          unit="KG"
           programExercise={pe}
           sets={[{ ...treadmill, distanceM: 1609.34, inclinePct: null, resistanceLevel: 6 }]}
           isInputActive={false}
@@ -163,6 +179,7 @@ describe('SetsList machine settings (issue #558, slice 3)', () => {
   it('leaves a cardio set without settings as it read before', () => {
     render(
       <SetsList
+        unit="KG"
         programExercise={pe}
         sets={[{ ...treadmill, distanceM: 2500, speedKmh: null, inclinePct: null }]}
         isInputActive={false}

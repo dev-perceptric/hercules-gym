@@ -4,39 +4,26 @@ import type { MessageShape } from '@/i18n/message-types';
 export const coach = {
   title: 'Coach',
   description: 'Débrief IA hebdomadaire de vos entraînements.',
-  chatTitle: 'Chat',
-  chatDescription: 'Discutez avec votre coach, vos données d’entraînement en contexte.',
   conversation: 'Conversation',
   client: {
     generating: 'Génération (10-20 s)...',
-    request: 'Demander un débrief hebdomadaire',
     empty: 'Aucun débrief pour l’instant. Lancez le premier ci-dessus.',
     unknownError: 'Erreur inconnue',
     tooManyDebriefs: 'Vous avez demandé trop de débriefs. Réessayez plus tard.',
     keyMissing: 'Clé {provider} manquante',
-    keySetup: 'Définissez {variable} dans .env pour activer le coach.',
     applied: 'Appliqué',
-    debriefFrom: 'Débrief du {date}',
     weekOf: 'Semaine du {date}',
   },
   chat: {
-    apiKey: 'Définissez {variable} dans .env pour activer le chat.',
     liveSession: 'Séance en cours attachée.',
     new: 'Nouveau',
     placeholder: 'Écrivez à votre coach...',
     send: 'Envoyer',
-    liveSessionDescription:
-      'Le coach voit les séries déjà enregistrées et les objectifs du programme pour cette séance.',
-    emptySession:
-      'Une question en pleine séance ? Demandez conseil sur votre prochaine série, une charge qui semble anormale ou un changement d’exercice.',
     empty:
       'Posez vos questions : sortir d’un plateau, volume d’entraînement, progression, récupération ou adaptation à une blessure.',
-    advisory:
-      'Le chat conseille mais ne modifie pas vos données. Appliquez les changements vous-même depuis la page Programmes ou depuis le débrief hebdomadaire.',
   },
   context: {
     title: 'Ce que voit votre coach',
-    teaser: 'Le contexte d’entraînement derrière chaque débrief. Touchez pour développer.',
     history: 'Historique d’entraînement',
     goals: 'Objectifs',
     achieved: 'atteint',

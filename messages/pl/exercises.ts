@@ -3,14 +3,9 @@ import type { MessageShape } from '@/i18n/message-types';
 
 export const exercises = {
   title: 'Ćwiczenia',
-  savedCount:
-    '{count, plural, =0 {Brak zapisanych ćwiczeń.} one {Zapisano # ćwiczenie.} few {Zapisano # ćwiczenia.} many {Zapisano # ćwiczeń.} other {Zapisano # ćwiczenia.}}',
   search: 'Szukaj ćwiczeń po nazwie',
   emptyTitle: 'Brak ćwiczeń',
-  emptyDescription: 'Katalog jest pusty. Dodaj pierwsze ćwiczenie, aby użyć go w programie.',
   noMatchTitle: 'Brak pasujących ćwiczeń',
-  noMatchDescription: 'Żadna nazwa ćwiczenia nie pasuje do „{query}”. Spróbuj innego wyszukiwania.',
-  restSeconds: 'przerwa {seconds} s',
   editTitle: 'Edytuj ćwiczenie',
   addTitle: 'Dodaj ćwiczenie',
   formDescription: 'Podaj nazwę, partię mięśniową i kategorię.',
@@ -90,9 +85,6 @@ export const exercises = {
     noGym: 'Zapisz siłownię i jej sprzęt, aby widzieć tylko ćwiczenia, które możesz tam wykonać.',
     manageGyms: 'Siłownie i sprzęt',
     clear: 'Wyczyść filtry',
-    noResultsTitle: 'Żadne ćwiczenie nie pasuje do tych filtrów',
-    noResultsDescription:
-      'Nic w katalogu nie pasuje jednocześnie do wyszukiwania, mięśni i sprzętu siłowni.',
     resultCount:
       '{count, plural, =0 {Brak wyświetlanych ćwiczeń.} one {Wyświetlono # ćwiczenie.} few {Wyświetlono # ćwiczenia.} many {Wyświetlono # ćwiczeń.} other {Wyświetlono # ćwiczenia.}}',
   },

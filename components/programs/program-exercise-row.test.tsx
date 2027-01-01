@@ -163,7 +163,6 @@ describe('ProgramExerciseRow prescription (issue #558)', () => {
         catalog={[]}
       />,
     );
-    expect(prescription()).toBe('3 sets × 8-12 reps · RIR 2 · rest 90s · tempo 3-1-1');
-    expect(screen.getByText('RIR auto')).toBeInTheDocument();
+    expect(prescription()).toBe('3 sets × 8-12 reps · RIR 2 · rest 90s');
   });
 });

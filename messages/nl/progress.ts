@@ -4,20 +4,12 @@ import type { MessageShape } from '@/i18n/message-types';
 export const progress = {
   title: 'Voortgang',
   emptyTitle: 'Nog geen voortgang om te tonen',
-  emptyDescription:
-    "Log een paar sessies en je grafieken en PR's verschijnen hier, over de laatste {weeks} weken.",
-  firstSession: 'Log je eerste sessie',
   dashboard: {
-    maxLoad: 'Max. gewicht en geschatte 1RM',
     chooseExercise: 'Kies een oefening',
     maxLoadSeries: 'Max. gewicht ({unit})',
     oneRmSeries: 'Geschatte 1RM ({unit})',
-    trainingLoads: 'Trainingsgewichten',
     load: 'Gewicht',
-    weeklyVolume: 'Weekvolume per spiergroep',
     stalled: 'Stilstaande oefeningen',
-    landmarks: 'Volumerichtlijnen',
-    recap: 'Overzicht laatste 12 weken',
     exercise: 'Oefening',
     sessions: 'Sessies',
     loadRange: 'Gewicht begin → eind',
@@ -25,23 +17,11 @@ export const progress = {
     inRange: 'Binnen bereik',
     aboveMrv: 'Boven MRV',
     noProgress: 'Geen vooruitgang in geschatte 1RM over de laatste {count} sessies.',
-    noProgressAdvice:
-      'Geen vooruitgang in geschatte 1RM over de laatste {count} sessies. Overweeg een deload, een ander herhalingsbereik of een andere oefening.',
-    noExerciseData: 'Geen gegevens voor deze oefening.',
     show: 'Tonen',
     hide: 'Verbergen',
-    loadingDescription:
-      'Percentages van je beste geschatte 1RM ({value}), afgerond op een gewicht dat je kunt laden. Hulpmiddel voor je planning, geen voorschrift.',
     oneRmPercent: '% van e1RM',
-    weeklyVolumeDescription: 'Volume = som van gewicht × herhalingen (alleen werksets).',
-    noWeeklyData: 'Geen weekgegevens.',
     weekLabel: 'W{week}',
-    landmarksDescription:
-      'Werksets in {week} tegenover je referentieband (MEV-MRV) per spiergroep. Standaard {mev}-{mrv} sets per week; bewerk een groep om je eigen band in te stellen. Algemene vuistregel voor hypertrofie, geen voorschrift.',
-    custom: 'eigen',
     default: 'standaard',
-    frequency: '{count}x/week',
-    noRecapData: 'Geen oefening met genoeg gegevens.',
     stalledBadge: 'Stilstand',
     deltaLoad: 'Δ gewicht',
   },
@@ -49,13 +29,8 @@ export const progress = {
     title: 'Lichaamsgewicht',
     current: 'Huidig: {weight}',
     label: 'Lichaamsgewicht ({unit})',
-    log: 'Loggen',
     empty: 'Nog geen lichaamsgewicht gelogd. Log een eerste meting om de trend te starten.',
-    second: 'Log een tweede meting om de trend te zien.',
-    onDate: 'op {date}',
     goalLabel: 'Doel ({unit})',
-    goalSet: 'Doel instellen',
-    goalRemove: 'Doel verwijderen',
     goalLine: 'Doel',
     goal: 'Doel: {weight}',
     goalToLose: 'nog {weight} eraf',
@@ -72,10 +47,7 @@ export const progress = {
     title: 'Lichaamsmaten',
     site: 'Meetpunt',
     value: 'Waarde ({unit})',
-    log: 'Loggen',
     empty: 'Nog geen meting van {site}. Log er een om de trend te starten.',
-    second: 'Log een tweede meting van {site} om de trend te zien.',
-    onDate: 'op {date}',
     invalid: 'Vul een positieve meting in.',
     logged: 'Meting gelogd.',
     logError: 'Kon de meting niet loggen.',
@@ -107,22 +79,12 @@ export const progress = {
       'Deze week: {minutes} min{distance, select, none {} other { · {distance} {unit}}}{current, select, none {} other { · {sessions, plural, one {# sessie} other {# sessies}}}} · Totaal over {weeks} weken: {totalMinutes} min{totalDistance, select, none {} other {, {totalDistance} {unit}}}.',
   },
   deload: {
-    activeTitle: 'Deloadweek bezig',
-    activeDescription:
-      "Tot {date} zijn de voorgestelde gewichten zo'n 10% lichter. Daarna gaat de normale progressie automatisch verder.",
     end: 'Deload nu beëindigen',
-    dueTitle: 'Tijd voor een deloadweek, zo te zien',
-    dueDescription:
-      "Een deload verlaagt de voorgestelde gewichten 7 dagen lang met zo'n 10%; daarna gaat de normale progressie verder. Je kunt hem eerder beëindigen.",
     start: 'Deloadweek starten',
     started: 'Deloadweek gestart. De voorgestelde gewichten gaan 7 dagen omlaag.',
     ended: 'Deload beëindigd. De voorstellen volgen weer de normale progressie.',
     startError: 'Kon de deloadweek niet starten.',
     endError: 'Kon de deload niet beëindigen.',
-    stalledReason:
-      '{count, plural, one {# oefening staat stil: {names}.} other {# oefeningen staan stil: {names}.}}',
-    readinessReason:
-      'Je gereedheid was gemiddeld {average}/5 over je laatste {checkins, plural, one {# check-in} other {# check-ins}}.',
   },
   records: {
     title: 'Records',
@@ -134,7 +96,7 @@ export const progress = {
     title: 'Trainingsregelmaat',
     description:
       'Trainingsdagen per week over de laatste {weeks} weken{target, select, none {.} other { (doel {target}/week).}}',
-    streak: 'huidige reeks ({weeks, plural, one {# week} other {# weken}})',
+    streak: '{weeks, plural, one {week} other {weken}}',
     aria: 'Trainingsdagen per week',
     weekTitle: '{week}: {days, plural, one {# trainingsdag} other {# trainingsdagen}}',
   },
@@ -199,10 +161,8 @@ export const progress = {
 
   photos: {
     title: 'Voortgangsfoto’s',
-    photo: 'Foto',
     date: 'Datum',
     note: 'Notitie (optioneel)',
-    notePlaceholder: 'bijv. einde van de cut',
     chooseFirst: 'Kies eerst een foto.',
     uploadError: 'Kon de foto niet uploaden.',
     added: 'Foto toegevoegd.',

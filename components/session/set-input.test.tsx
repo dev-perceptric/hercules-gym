@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import userEvent from '@testing-library/user-event';
 import type { Exercise, ProgramExercise } from '@/lib/prisma-client';
 import { SetInput } from './set-input';
@@ -185,10 +186,6 @@ describe('SetInput quick entry', () => {
       />,
     );
 
-    expect(screen.getByText(/100 KG × 11 · RIR 2/i)).toBeInTheDocument();
-    expect(
-      screen.getByText('Keep the load and adjust reps to preserve the target RIR.'),
-    ).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /log the set/i }));
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({ weight: 100, reps: 11, rir: 2 }),
@@ -621,7 +618,10 @@ describe('SetInput effort scale (issue #390)', () => {
     expect(screen.getByText('RIR (reps in reserve)')).toBeInTheDocument();
     expect(chipLabels()).toEqual(['0', '1', '2', '3']);
     // The pre-fill is the target RIR (2).
-    expect(screen.getByTestId('effort-level-label')).toHaveTextContent('RIR 2: 2 reps left');
+    expect(screen.getByRole('button', { name: 'RIR 2: 2 reps left' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 
   it('names each chip for a screen reader with its value and plain-language level', () => {
@@ -632,7 +632,12 @@ describe('SetInput effort scale (issue #390)', () => {
       within(chips)
         .getAllByRole('button')
         .map((chip) => chip.getAttribute('aria-label')),
-    ).toEqual(['RIR 0: No reps left', 'RIR 1: 1 rep left', 'RIR 2: 2 reps left', 'RIR 3: 3 reps left']);
+    ).toEqual([
+      'RIR 0: No reps left',
+      'RIR 1: 1 rep left',
+      'RIR 2: 2 reps left',
+      'RIR 3: 3 reps left',
+    ]);
     expect(within(chips).getByRole('button', { name: 'RIR 0: No reps left' })).toHaveTextContent(
       '0',
     );
@@ -648,36 +653,10 @@ describe('SetInput effort scale (issue #390)', () => {
       'aria-pressed',
       'true',
     );
-    expect(screen.getByTestId('effort-level-label')).toHaveTextContent('RPE 8: 2 reps left');
-  });
-
-  it('names the RPE target in the reason for the next set', () => {
-    render(
-      <EffortScaleProvider scale="RPE">
-        <SetInput
-          programExercise={pe}
-          existingSets={[]}
-          lastPerformance={undefined}
-          readiness={null}
-          deloadActive={false}
-          unit="KG"
-          recommendation={{
-            mode: 'PRESERVE_RIR',
-            weight: 100,
-            reps: 11,
-            rir: 2,
-            reason: 'adjust-reps',
-            predictedRepsAtSameLoad: 11,
-            fatigueLoss: 1,
-            confidence: 'medium',
-          }}
-          onSubmit={vi.fn()}
-        />
-      </EffortScaleProvider>,
+    expect(screen.getByRole('button', { name: 'RPE 8: 2 reps left' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
     );
-    expect(
-      screen.getByText('Keep the load and adjust reps to preserve the target RPE.'),
-    ).toBeInTheDocument();
   });
 
   it('stores the RIR behind the RPE chip the lifter picks', async () => {
@@ -686,12 +665,18 @@ describe('SetInput effort scale (issue #390)', () => {
     const chips = screen.getByTestId('effort-chips');
 
     await user.click(within(chips).getByRole('button', { name: 'RPE 9: 1 rep left' }));
-    expect(screen.getByTestId('effort-level-label')).toHaveTextContent('RPE 9: 1 rep left');
+    expect(screen.getByRole('button', { name: 'RPE 9: 1 rep left' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     await user.click(screen.getByRole('button', { name: /log the set/i }));
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ rir: 1 }));
 
     await user.click(within(chips).getByRole('button', { name: 'RPE 10: No reps left' }));
-    expect(screen.getByTestId('effort-level-label')).toHaveTextContent('RPE 10: No reps left');
+    expect(screen.getByRole('button', { name: 'RPE 10: No reps left' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     await user.click(screen.getByRole('button', { name: /log the set/i }));
     expect(onSubmit).toHaveBeenLastCalledWith(expect.objectContaining({ rir: 0 }));
   });
@@ -765,7 +750,13 @@ describe('SetInput cardio target prefill', () => {
 
     await user.click(screen.getByRole('button', { name: /log the set/i }));
     expect(onSubmit).toHaveBeenCalledWith(
-      expect.objectContaining({ weight: 0, reps: 1, rir: null, durationSec: 1200, distanceM: null }),
+      expect.objectContaining({
+        weight: 0,
+        reps: 1,
+        rir: null,
+        durationSec: 1200,
+        distanceM: null,
+      }),
     );
   });
 
@@ -812,7 +803,7 @@ describe('SetInput cardio target prefill', () => {
         />
       </>,
     );
-    expect(screen.getByText('Target: 20 min · 5 km')).toBeInTheDocument();
+    expect(screen.getByText('20 min · 5 km')).toBeInTheDocument();
     expect(screen.getAllByText(/RPE 6/)).toHaveLength(1);
     expect(screen.getAllByText(/140-150 bpm/)).toHaveLength(1);
     expect(screen.getByTestId('cardio-intensity-target')).toHaveTextContent(

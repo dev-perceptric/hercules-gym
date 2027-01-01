@@ -1,13 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getFormatter, getLocale, getTimeZone, getTranslations } from 'next-intl/server';
-import { ArrowLeft, Calendar, Clock, Download, Dumbbell, Pencil } from 'lucide-react';
+import { Download, Pencil, Wrench } from 'lucide-react';
 import { db } from '@/lib/db';
 import { requireSession } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { muscleGroupMessageKeys } from '@/i18n/enum-keys';
 import { applyBodyweight, best1RM, totalVolume } from '@/lib/stats';
 import {
   cardioDistanceUnit,
@@ -41,7 +39,7 @@ import { TrackDecoupling } from '@/components/history/track-decoupling';
 import { sessionHrTrackSchema } from '@/lib/schemas/watch-file';
 import { getExerciseDisplayName } from '@/i18n/exercise-names';
 import { getTrainingDisplayName } from '@/i18n/training-names';
-import { programDisplayName } from '@/lib/generated-sessions';
+import { Fold, Page, PageTitle, Rows } from '@/components/shared/headings';
 import { dateKeyInTimeZone, resolveCalendarTimeZone } from '@/lib/history-calendar';
 
 interface Params {
@@ -64,12 +62,12 @@ function buildBackHref(params: { month?: string; day?: string; programId?: strin
 
 export default async function HistorySessionPage(props: Params) {
   const t = await getTranslations('history');
+  const headings = await getTranslations('headings');
   const detail = await getTranslations('history.detail');
   const common = await getTranslations('common');
   const watchT = await getTranslations('history.watchFile');
   const copyT = await getTranslations('history.copy');
   const shareT = await getTranslations('history.shareImage');
-  const exerciseT = await getTranslations('exercises');
   const locale = await getLocale();
   const format = await getFormatter();
   const params = await props.params;
@@ -292,16 +290,343 @@ export default async function HistorySessionPage(props: Params) {
     : [];
 
   return (
-    <main className="flex-1 px-4 py-6">
-      <div className="mx-auto flex max-w-2xl flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <Button asChild variant="ghost" size="sm" className="-ml-2">
-            <Link href={buildBackHref(searchParams)}>
-              <ArrowLeft className="size-4" />
-              <span className="ml-1">{t('title')}</span>
+    <Page>
+      <PageTitle
+        title={sessionTitle}
+        back={{ href: buildBackHref(searchParams), label: common('actions.back') }}
+      >
+        {/* Edit (issue #389): date, duration and sets of a FINISHED session. */}
+        {session.finishedAt != null && (
+          <Button asChild variant="ghost" size="icon" className="-mr-3 rounded-full">
+            <Link href={`/history/${session.id}/edit`} aria-label={t('edit.button')}>
+              <Pencil aria-hidden />
             </Link>
           </Button>
-          <div className="flex flex-wrap items-center justify-end gap-2">
+        )}
+      </PageTitle>
+
+      <section className="-mt-6 flex flex-col gap-8">
+        <p className="text-muted-foreground">
+          {format.dateTime(session.startedAt, {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            timeZone,
+          })}
+          {durationMin != null && ` · ${t('minutes', { count: durationMin })}`}
+        </p>
+        <dl className="grid grid-cols-[auto_auto_auto] gap-6">
+          <Stat label={detail('sets')} value={String(workingSetCount)} />
+          <Stat label={detail('exercises')} value={String(exerciseCount)} />
+          <Stat
+            label={detail('totalVolume')}
+            value={formatWeight(volume, unit, { decimals: 0, locale })}
+          />
+        </dl>
+      </section>
+
+      {hasHeartRate && (
+        <Card data-testid="session-heart-rate">
+          <CardContent className="py-4 text-sm">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm text-muted-foreground">{watchT('heading')}</p>
+              <RemoveWatchFileButton sessionId={session.id} />
+            </div>
+            <dl className="mt-1 grid grid-cols-2 gap-3">
+              <div>
+                <dt className="text-xs text-muted-foreground">{watchT('avgHr')}</dt>
+                <dd className="font-medium">
+                  {session.avgHr != null ? watchT('bpm', { value: session.avgHr }) : '-'}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted-foreground">{watchT('maxHr')}</dt>
+                <dd className="font-medium">
+                  {session.maxHr != null ? watchT('bpm', { value: session.maxHr }) : '-'}
+                </dd>
+              </div>
+            </dl>
+            <ActivityTrackChart track={hrTrack} />
+          </CardContent>
+        </Card>
+      )}
+
+      {session.notes && (
+        <Card>
+          <CardContent className="py-4 text-sm">
+            <p className="mb-1 text-sm text-muted-foreground">{detail('notes')}</p>
+            <p className="whitespace-pre-line">{session.notes}</p>
+          </CardContent>
+        </Card>
+      )}
+
+      {exerciseOrder.length === 0 ? (
+        <p className="text-muted-foreground">{detail('noSets')}</p>
+      ) : (
+        <ul className="flex flex-col gap-12">
+          {exerciseOrder.map((exerciseId) => {
+            const entry = setsByExercise.get(exerciseId);
+            if (!entry) return null;
+            const isCardio = entry.exercise.category === 'CARDIO';
+            const enrichedExoSets = applyBodyweight(
+              entry.sets.map((s) => ({
+                weight: s.weight,
+                reps: s.reps,
+                isWarmup: s.isWarmup,
+                durationSec: s.durationSec,
+                usesBodyweight: entry.exercise.usesBodyweight,
+              })),
+              bodyweight,
+            );
+            const exoVolume = totalVolume(enrichedExoSets);
+            const e1rm = best1RM(enrichedExoSets);
+            // Cardio recap (issue #133): totals across the WORKING sets, with
+            // derived pace and speed (issue #177) appended when a distance was
+            // covered (omitted for duration-only cardio). Warmups are excluded
+            // (issue #183), matching the working-set convention used elsewhere.
+            const { durationSec: cardioDurationTotal, distanceM: cardioDistanceTotal } =
+              sumCardioWorkingSets(entry.sets);
+            // Machine settings (issue #558, slice 3): the column only exists
+            // when a set of the exercise was logged with one.
+            const showMachine = isCardio && entry.sets.some((s) => hasMachineSettings(s));
+            // Heart rate per set from the attached watch file (issue #576):
+            // the column only exists when a set of this exercise has it, so
+            // a session without a watch file renders exactly as before.
+            const showSetHr = entry.sets.some((s) => s.watchAvgHr != null && s.watchMaxHr != null);
+            const cardioTotal = isCardio
+              ? [
+                  formatCardioSet(cardioDurationTotal, cardioDistanceTotal, distanceUnit),
+                  formatPace(cardioDurationTotal, cardioDistanceTotal, distanceUnit),
+                  formatSpeed(cardioDurationTotal, cardioDistanceTotal, distanceUnit),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')
+              : null;
+            return (
+              <li key={exerciseId}>
+                <Card>
+                  <CardHeader className="pb-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <h2 className="text-xl font-semibold">
+                        {getExerciseDisplayName(entry.exercise.name, locale)}
+                      </h2>
+                    </div>
+                    <div className="mt-1 flex gap-3 text-xs text-muted-foreground">
+                      {cardioTotal ? (
+                        <span>{detail('total', { value: cardioTotal })}</span>
+                      ) : (
+                        <span>
+                          {detail('volume', {
+                            value: formatWeight(exoVolume, unit, {
+                              decimals: 0,
+                              group: false,
+                              locale,
+                            }),
+                          })}
+                        </span>
+                      )}
+                      {e1rm > 0 && (
+                        <span>
+                          {detail('oneRm', {
+                            value: formatWeight(e1rm, unit, {
+                              decimals: 1,
+                              fixed: true,
+                              group: false,
+                              locale,
+                            }),
+                          })}
+                        </span>
+                      )}
+                    </div>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    {isCardio ? (
+                      <table className="w-full">
+                        <thead>
+                          <tr className="border-b text-left text-sm text-muted-foreground">
+                            <th className="py-3 font-medium">#</th>
+                            <th className="py-3 font-medium">{detail('duration')}</th>
+                            <th className="py-3 font-medium">{detail('distance')}</th>
+                            <th className="py-3 font-medium">{detail('pace')}</th>
+                            <th className="py-3 font-medium">{detail('avgHr')}</th>
+                            <th className="py-3 font-medium">{detail('maxHr')}</th>
+                            {showMachine && (
+                              <th className="py-3 font-medium">{detail('machine')}</th>
+                            )}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {entry.sets.map((s) => {
+                            const pace =
+                              s.durationSec != null
+                                ? formatPace(s.durationSec, s.distanceM, distanceUnit)
+                                : null;
+                            return (
+                              <tr key={s.id} className="border-b border-border/40">
+                                <td className="py-3">{s.setNumber}</td>
+                                <td className="py-3">
+                                  {s.durationSec != null ? formatDuration(s.durationSec) : '-'}
+                                </td>
+                                <td className="py-3">
+                                  {s.distanceM != null && s.distanceM > 0
+                                    ? formatDistance(s.distanceM, distanceUnit)
+                                    : '-'}
+                                </td>
+                                <td className="py-3">{pace ?? '-'}</td>
+                                {/* What the user logged or imported wins; the
+                                      watch file only fills an empty cell. */}
+                                <td className="py-3">
+                                  {(s.avgHr ?? s.watchAvgHr) != null
+                                    ? `${s.avgHr ?? s.watchAvgHr} bpm`
+                                    : '-'}
+                                </td>
+                                <td className="py-3">
+                                  {(s.maxHr ?? s.watchMaxHr) != null
+                                    ? `${s.maxHr ?? s.watchMaxHr} bpm`
+                                    : '-'}
+                                </td>
+                                {showMachine && (
+                                  <td className="py-3" data-testid="set-machine-settings">
+                                    {formatMachineSettings(s, machineFormat) ?? '-'}
+                                  </td>
+                                )}
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    ) : null}
+                    {isCardio &&
+                      entry.sets.map((s) => {
+                        if (!Array.isArray(s.track) || s.track.length === 0) return null;
+                        const track = s.track as { t: number; d?: number; hr?: number }[];
+                        return (
+                          <div key={`track-${s.id}`}>
+                            <ActivityTrackChart track={track} />
+                            <TrackDecoupling track={track} />
+                          </div>
+                        );
+                      })}
+                    {!isCardio && (
+                      <table className="w-full">
+                        <thead>
+                          <tr className="border-b text-left text-sm text-muted-foreground">
+                            <th className="py-3 font-medium">#</th>
+                            <th className="py-3 font-medium">{detail('load')}</th>
+                            <th className="py-3 font-medium">{detail('reps')}</th>
+                            <th className="py-3 font-medium">{effortScale}</th>
+                            <th className="py-3 font-medium">{detail('type')}</th>
+                            {showSetHr && (
+                              <th className="py-3 text-right font-medium">{detail('setHr')}</th>
+                            )}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {entry.sets.map((s) => {
+                            const isBw = entry.exercise.usesBodyweight && bodyweight;
+                            const effective = isBw ? bodyweight + s.weight : s.weight;
+                            return (
+                              <tr
+                                key={s.id}
+                                className={
+                                  s.isWarmup ? 'text-muted-foreground' : 'border-b border-border/40'
+                                }
+                              >
+                                <td className="py-3">{s.setNumber}</td>
+                                <td className="py-3">
+                                  {isBw ? (
+                                    <span>
+                                      {formatWeight(effective, unit, {
+                                        decimals: 2,
+                                        group: false,
+                                        locale,
+                                      })}
+                                      <span className="ml-1 text-xs text-muted-foreground">
+                                        ({s.weight >= 0 ? '+' : ''}
+                                        {formatWeight(s.weight, unit, {
+                                          decimals: 2,
+                                          withUnit: false,
+                                          group: false,
+                                          locale,
+                                        })}{' '}
+                                        {detail('external')})
+                                      </span>
+                                    </span>
+                                  ) : effective === 0 ? (
+                                    detail('bodyweight')
+                                  ) : (
+                                    formatWeight(effective, unit, {
+                                      decimals: 2,
+                                      group: false,
+                                      locale,
+                                    })
+                                  )}
+                                </td>
+                                <td className="py-3">{s.reps}</td>
+                                <td className="py-3">{formatEffortValue(effortScale, s.rir)}</td>
+                                <td className="py-3 text-xs">
+                                  {s.isWarmup
+                                    ? detail('warmup')
+                                    : s.isDropSet
+                                      ? detail('dropSet')
+                                      : detail('working')}
+                                </td>
+                                {showSetHr && (
+                                  <td
+                                    className="py-3 text-right text-xs tabular-nums"
+                                    data-testid="set-heart-rate"
+                                  >
+                                    {s.watchAvgHr != null && s.watchMaxHr != null ? (
+                                      <span
+                                        title={detail('setHrLabel', {
+                                          avg: s.watchAvgHr,
+                                          max: s.watchMaxHr,
+                                        })}
+                                        aria-label={detail('setHrLabel', {
+                                          avg: s.watchAvgHr,
+                                          max: s.watchMaxHr,
+                                        })}
+                                      >
+                                        {s.watchAvgHr}/{s.watchMaxHr}
+                                      </span>
+                                    ) : (
+                                      '-'
+                                    )}
+                                  </td>
+                                )}
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    )}
+                    {entry.sets.some((s) => s.notes) && (
+                      <div className="mt-2 space-y-1 text-xs text-muted-foreground">
+                        {entry.sets
+                          .filter((s) => s.notes)
+                          .map((s) => (
+                            <p key={s.id}>
+                              <span className="font-medium">
+                                {detail('setNote', { number: s.setNumber })}{' '}
+                              </span>
+                              {s.notes}
+                            </p>
+                          ))}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      <Rows>
+        <Fold icon={Wrench} title={headings('tools')}>
+          <div className="flex flex-col gap-3 [&>*]:w-full">
             {workoutText && <CopyWorkoutButton text={workoutText} />}
             {shareCard && <ShareImageButton card={shareCard} />}
             {canSaveAsWorkout && (
@@ -315,15 +640,6 @@ export default async function HistorySessionPage(props: Params) {
                 defaultName={sessionTitle}
                 effortScale={effortScale}
               />
-            )}
-            {/* Edit (issue #389): date, duration and sets of a FINISHED session. */}
-            {session.finishedAt != null && (
-              <Button asChild variant="outline" size="sm">
-                <Link href={`/history/${session.id}/edit`}>
-                  <Pencil className="size-4" />
-                  <span className="ml-1">{t('edit.button')}</span>
-                </Link>
-              </Button>
             )}
             <AttachWatchFileButton sessionId={session.id} timeZone={timeZone} />
             {hasCardio && (
@@ -342,378 +658,17 @@ export default async function HistorySessionPage(props: Params) {
               startedAt={session.startedAt}
             />
           </div>
-        </div>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <h1 className="text-2xl font-bold tracking-tight">{sessionTitle}</h1>
-            <div className="mt-1 flex flex-wrap gap-1.5">
-              {session.program && (
-                <Badge variant="secondary">
-                  {programDisplayName(session.program, common('generatedSessionsProgram'), (name) =>
-                    getTrainingDisplayName(name, locale),
-                  )}
-                </Badge>
-              )}
-              <Badge variant="outline" className="gap-1">
-                <Calendar className="size-3" />
-                {format.dateTime(session.startedAt, {
-                  day: '2-digit',
-                  month: 'long',
-                  year: 'numeric',
-                  hour: '2-digit',
-                  minute: '2-digit',
-                  timeZone,
-                })}
-              </Badge>
-              {durationMin != null && (
-                <Badge variant="outline" className="gap-1">
-                  <Clock className="size-3" />
-                  {t('minutes', { count: durationMin })}
-                </Badge>
-              )}
-            </div>
-          </CardHeader>
-          <CardContent className="grid grid-cols-2 gap-3 pt-0 text-sm sm:grid-cols-3">
-            <Stat label={detail('sets')} value={String(workingSetCount)} />
-            <Stat label={detail('exercises')} value={String(exerciseCount)} />
-            <Stat
-              label={detail('totalVolume')}
-              value={formatWeight(volume, unit, { decimals: 0, locale })}
-            />
-          </CardContent>
-        </Card>
-
-        {hasHeartRate && (
-          <Card data-testid="session-heart-rate">
-            <CardContent className="py-4 text-sm">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                  {watchT('heading')}
-                </p>
-                <RemoveWatchFileButton sessionId={session.id} />
-              </div>
-              <dl className="mt-1 grid grid-cols-2 gap-3">
-                <div>
-                  <dt className="text-xs text-muted-foreground">{watchT('avgHr')}</dt>
-                  <dd className="font-medium">
-                    {session.avgHr != null ? watchT('bpm', { value: session.avgHr }) : '-'}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-muted-foreground">{watchT('maxHr')}</dt>
-                  <dd className="font-medium">
-                    {session.maxHr != null ? watchT('bpm', { value: session.maxHr }) : '-'}
-                  </dd>
-                </div>
-              </dl>
-              <ActivityTrackChart track={hrTrack} />
-            </CardContent>
-          </Card>
-        )}
-
-        {session.notes && (
-          <Card>
-            <CardContent className="py-4 text-sm">
-              <p className="mb-1 text-xs uppercase tracking-wide text-muted-foreground">
-                {detail('notes')}
-              </p>
-              <p className="whitespace-pre-line">{session.notes}</p>
-            </CardContent>
-          </Card>
-        )}
-
-        {exerciseOrder.length === 0 ? (
-          <Card>
-            <CardContent className="py-8 text-center text-sm text-muted-foreground">
-              {detail('noSets')}
-            </CardContent>
-          </Card>
-        ) : (
-          <ul className="flex flex-col gap-3">
-            {exerciseOrder.map((exerciseId) => {
-              const entry = setsByExercise.get(exerciseId);
-              if (!entry) return null;
-              const isCardio = entry.exercise.category === 'CARDIO';
-              const enrichedExoSets = applyBodyweight(
-                entry.sets.map((s) => ({
-                  weight: s.weight,
-                  reps: s.reps,
-                  isWarmup: s.isWarmup,
-                  durationSec: s.durationSec,
-                  usesBodyweight: entry.exercise.usesBodyweight,
-                })),
-                bodyweight,
-              );
-              const exoVolume = totalVolume(enrichedExoSets);
-              const e1rm = best1RM(enrichedExoSets);
-              // Cardio recap (issue #133): totals across the WORKING sets, with
-              // derived pace and speed (issue #177) appended when a distance was
-              // covered (omitted for duration-only cardio). Warmups are excluded
-              // (issue #183), matching the working-set convention used elsewhere.
-              const { durationSec: cardioDurationTotal, distanceM: cardioDistanceTotal } =
-                sumCardioWorkingSets(entry.sets);
-              // Machine settings (issue #558, slice 3): the column only exists
-              // when a set of the exercise was logged with one.
-              const showMachine = isCardio && entry.sets.some((s) => hasMachineSettings(s));
-              // Heart rate per set from the attached watch file (issue #576):
-              // the column only exists when a set of this exercise has it, so
-              // a session without a watch file renders exactly as before.
-              const showSetHr = entry.sets.some(
-                (s) => s.watchAvgHr != null && s.watchMaxHr != null,
-              );
-              const cardioTotal = isCardio
-                ? [
-                    formatCardioSet(cardioDurationTotal, cardioDistanceTotal, distanceUnit),
-                    formatPace(cardioDurationTotal, cardioDistanceTotal, distanceUnit),
-                    formatSpeed(cardioDurationTotal, cardioDistanceTotal, distanceUnit),
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')
-                : null;
-              return (
-                <li key={exerciseId}>
-                  <Card>
-                    <CardHeader className="pb-2">
-                      <div className="flex items-start justify-between gap-2">
-                        <h2 className="text-base font-semibold">
-                          {getExerciseDisplayName(entry.exercise.name, locale)}
-                        </h2>
-                        <Badge variant="secondary" className="text-xs">
-                          {exerciseT(
-                            `muscleGroups.${muscleGroupMessageKeys[entry.exercise.muscleGroup]}`,
-                          )}
-                        </Badge>
-                      </div>
-                      <div className="mt-1 flex gap-3 text-xs text-muted-foreground">
-                        {cardioTotal ? (
-                          <span>{detail('total', { value: cardioTotal })}</span>
-                        ) : (
-                          <span>
-                            {detail('volume', {
-                              value: formatWeight(exoVolume, unit, {
-                                decimals: 0,
-                                group: false,
-                                locale,
-                              }),
-                            })}
-                          </span>
-                        )}
-                        {e1rm > 0 && (
-                          <span>
-                            {detail('oneRm', {
-                              value: formatWeight(e1rm, unit, {
-                                decimals: 1,
-                                fixed: true,
-                                group: false,
-                                locale,
-                              }),
-                            })}
-                          </span>
-                        )}
-                      </div>
-                    </CardHeader>
-                    <CardContent className="pt-0">
-                      {isCardio ? (
-                        <table className="w-full text-sm">
-                          <thead>
-                            <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
-                              <th className="py-1.5 font-medium">#</th>
-                              <th className="py-1.5 font-medium">{detail('duration')}</th>
-                              <th className="py-1.5 font-medium">{detail('distance')}</th>
-                              <th className="py-1.5 font-medium">{detail('pace')}</th>
-                              <th className="py-1.5 font-medium">{detail('avgHr')}</th>
-                              <th className="py-1.5 font-medium">{detail('maxHr')}</th>
-                              {showMachine && (
-                                <th className="py-1.5 font-medium">{detail('machine')}</th>
-                              )}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {entry.sets.map((s) => {
-                              const pace =
-                                s.durationSec != null
-                                  ? formatPace(s.durationSec, s.distanceM, distanceUnit)
-                                  : null;
-                              return (
-                                <tr key={s.id} className="border-b border-border/40">
-                                  <td className="py-1.5">{s.setNumber}</td>
-                                  <td className="py-1.5">
-                                    {s.durationSec != null ? formatDuration(s.durationSec) : '-'}
-                                  </td>
-                                  <td className="py-1.5">
-                                    {s.distanceM != null && s.distanceM > 0
-                                      ? formatDistance(s.distanceM, distanceUnit)
-                                      : '-'}
-                                  </td>
-                                  <td className="py-1.5">{pace ?? '-'}</td>
-                                  {/* What the user logged or imported wins; the
-                                      watch file only fills an empty cell. */}
-                                  <td className="py-1.5">
-                                    {(s.avgHr ?? s.watchAvgHr) != null
-                                      ? `${s.avgHr ?? s.watchAvgHr} bpm`
-                                      : '-'}
-                                  </td>
-                                  <td className="py-1.5">
-                                    {(s.maxHr ?? s.watchMaxHr) != null
-                                      ? `${s.maxHr ?? s.watchMaxHr} bpm`
-                                      : '-'}
-                                  </td>
-                                  {showMachine && (
-                                    <td className="py-1.5" data-testid="set-machine-settings">
-                                      {formatMachineSettings(s, machineFormat) ?? '-'}
-                                    </td>
-                                  )}
-                                </tr>
-                              );
-                            })}
-                          </tbody>
-                        </table>
-                      ) : null}
-                      {isCardio &&
-                        entry.sets.map((s) => {
-                          if (!Array.isArray(s.track) || s.track.length === 0) return null;
-                          const track = s.track as { t: number; d?: number; hr?: number }[];
-                          return (
-                            <div key={`track-${s.id}`}>
-                              <ActivityTrackChart track={track} />
-                              <TrackDecoupling track={track} />
-                            </div>
-                          );
-                        })}
-                      {!isCardio && (
-                        <table className="w-full text-sm">
-                          <thead>
-                            <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
-                              <th className="py-1.5 font-medium">#</th>
-                              <th className="py-1.5 font-medium">{detail('load')}</th>
-                              <th className="py-1.5 font-medium">{detail('reps')}</th>
-                              <th className="py-1.5 font-medium">{effortScale}</th>
-                              <th className="py-1.5 font-medium">{detail('type')}</th>
-                              {showSetHr && (
-                                <th className="py-1.5 text-right font-medium">
-                                  {detail('setHr')}
-                                </th>
-                              )}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {entry.sets.map((s) => {
-                              const isBw = entry.exercise.usesBodyweight && bodyweight;
-                              const effective = isBw ? bodyweight + s.weight : s.weight;
-                              return (
-                                <tr
-                                  key={s.id}
-                                  className={
-                                    s.isWarmup
-                                      ? 'text-muted-foreground'
-                                      : 'border-b border-border/40'
-                                  }
-                                >
-                                  <td className="py-1.5">{s.setNumber}</td>
-                                  <td className="py-1.5">
-                                    {isBw ? (
-                                      <span>
-                                        {formatWeight(effective, unit, {
-                                          decimals: 2,
-                                          group: false,
-                                          locale,
-                                        })}
-                                        <span className="ml-1 text-xs text-muted-foreground">
-                                          ({s.weight >= 0 ? '+' : ''}
-                                          {formatWeight(s.weight, unit, {
-                                            decimals: 2,
-                                            withUnit: false,
-                                            group: false,
-                                            locale,
-                                          })}{' '}
-                                          {detail('external')})
-                                        </span>
-                                      </span>
-                                    ) : effective === 0 ? (
-                                      detail('bodyweight')
-                                    ) : (
-                                      formatWeight(effective, unit, {
-                                        decimals: 2,
-                                        group: false,
-                                        locale,
-                                      })
-                                    )}
-                                  </td>
-                                  <td className="py-1.5">{s.reps}</td>
-                                  <td className="py-1.5">
-                                    {formatEffortValue(effortScale, s.rir)}
-                                  </td>
-                                  <td className="py-1.5 text-xs">
-                                    {s.isWarmup
-                                      ? detail('warmup')
-                                      : s.isDropSet
-                                        ? detail('dropSet')
-                                        : detail('working')}
-                                  </td>
-                                  {showSetHr && (
-                                    <td
-                                      className="py-1.5 text-right text-xs tabular-nums"
-                                      data-testid="set-heart-rate"
-                                    >
-                                      {s.watchAvgHr != null && s.watchMaxHr != null ? (
-                                        <span
-                                          title={detail('setHrLabel', {
-                                            avg: s.watchAvgHr,
-                                            max: s.watchMaxHr,
-                                          })}
-                                          aria-label={detail('setHrLabel', {
-                                            avg: s.watchAvgHr,
-                                            max: s.watchMaxHr,
-                                          })}
-                                        >
-                                          {s.watchAvgHr}/{s.watchMaxHr}
-                                        </span>
-                                      ) : (
-                                        '-'
-                                      )}
-                                    </td>
-                                  )}
-                                </tr>
-                              );
-                            })}
-                          </tbody>
-                        </table>
-                      )}
-                      {entry.sets.some((s) => s.notes) && (
-                        <div className="mt-2 space-y-1 text-xs text-muted-foreground">
-                          {entry.sets
-                            .filter((s) => s.notes)
-                            .map((s) => (
-                              <p key={s.id}>
-                                <span className="font-medium">
-                                  {detail('setNote', { number: s.setNumber })}{' '}
-                                </span>
-                                {s.notes}
-                              </p>
-                            ))}
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
-    </main>
+        </Fold>
+      </Rows>
+    </Page>
   );
 }
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center gap-2">
-      <Dumbbell className="size-4 shrink-0 text-muted-foreground" />
-      <div className="min-w-0">
-        <p className="text-xs text-muted-foreground">{label}</p>
-        <p className="truncate font-medium">{value}</p>
-      </div>
+    <div className="flex min-w-0 flex-col gap-1">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="whitespace-nowrap text-xl font-bold tabular-nums">{value}</dd>
     </div>
   );
 }

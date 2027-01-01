@@ -5,10 +5,7 @@ export const history = {
   title: 'Verlauf',
   noFiltered: 'Keine abgeschlossene Einheit passt zu diesen Filtern.',
   emptyTitle: 'Noch keine Einheiten geloggt',
-  emptyDescription:
-    'Beende dein erstes Workout und es erscheint hier mit Volumen, Sätzen und Dauer.',
-  firstSession: 'Erste Einheit loggen',
-  freeSession: 'Freie Einheit',
+  freeSession: 'Freies Training',
   cardio: 'Kardio',
   loggedByAgent: 'Von einem KI-Agenten eingetragen',
   volumeShort: '{weight} Vol.',

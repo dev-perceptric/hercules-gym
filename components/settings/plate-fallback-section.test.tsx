@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import userEvent from '@testing-library/user-event';
 import * as nextIntl from 'next-intl';
 import { PlateFallbackSection } from './plate-fallback-section';
@@ -62,17 +63,6 @@ describe('PlateFallbackSection', () => {
     const stored = loadPreferences();
     expect(stored.platesKg).toEqual([25, 20]);
     expect(stored.vibration).toBe(false);
-  });
-
-  it('describes each plates field with the separator hint', async () => {
-    render(<PlateFallbackSection />);
-
-    expect(await screen.findByLabelText('Plates per side (kg)')).toHaveAccessibleDescription(
-      'Separate plates with a comma and a space.',
-    );
-    expect(screen.getByLabelText('Plates per side (lb)')).toHaveAccessibleDescription(
-      'Separate plates with a comma and a space.',
-    );
   });
 
   describe('in a comma-decimal locale (issue #514)', () => {

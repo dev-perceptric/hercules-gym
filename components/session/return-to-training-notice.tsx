@@ -20,30 +20,12 @@ export function ReturnToTrainingNotice({ recommendation, unit, usesBodyweight }:
   const effortScale = useEffortScale();
   if (!recommendation || recommendation.mode === 'normal') return null;
 
-  const preservedPriorGap =
-    recommendation.mode === 'exercise-reintro' &&
-    recommendation.returnGapDays != null &&
-    recommendation.exerciseGapDays != null &&
-    recommendation.returnGapDays > recommendation.exerciseGapDays;
-  const description =
-    recommendation.mode === 'exercise-reintro'
-      ? preservedPriorGap
-        ? t('recentReturnAfterGap', { days: recommendation.returnGapDays! })
-        : t('exerciseReintro', {
-            days: recommendation.returnGapDays ?? recommendation.exerciseGapDays ?? 42,
-          })
-      : t('muscleReintro');
-
   return (
-    <section
-      data-testid="return-to-training-notice"
-      className="rounded-md border border-amber-300/70 bg-amber-50 px-3 py-3 text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100"
-    >
+    <section data-testid="return-to-training-notice" className="text-amber-800 dark:text-amber-300">
       <div className="flex items-start gap-2.5">
-        <RotateCcw className="mt-0.5 size-4 shrink-0" aria-hidden />
-        <div className="min-w-0 space-y-1 text-xs leading-relaxed sm:text-sm">
+        <RotateCcw className="mt-0.5 size-5 shrink-0" aria-hidden />
+        <div className="min-w-0 space-y-1">
           <p className="font-semibold">{t('title')}</p>
-          <p>{description}</p>
           <p className="font-medium">
             {t('targets', {
               sets: recommendation.targetSets,
@@ -75,7 +57,6 @@ export function ReturnToTrainingNotice({ recommendation, unit, usesBodyweight }:
               })}
             </p>
           )}
-          <p>{t('calibrate', { scale: effortScale })}</p>
         </div>
       </div>
     </section>

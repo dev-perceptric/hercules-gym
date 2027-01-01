@@ -4,28 +4,10 @@ import type { MessageShape } from '@/i18n/message-types';
 export const programs = {
   title: 'Programmi',
   count: '{count, plural, =0 {Nessun programma} one {# programma} other {# programmi}}.',
-  generateWithAi: 'Genera con IA',
   create: 'Crea',
-  noProgram: 'Nessun programma',
-  noProgramDescription: 'Crea il tuo primo programma per poter iniziare una sessione.',
   active: 'Attivo',
-  startedOn: '{phase} · iniziato il {date}',
-  listSummary:
-    '{workouts, plural, one {# sessione} other {# sessioni}} · {logged, plural, one {# sessione registrata} other {# sessioni registrate}}',
-  newProgram: 'Nuovo programma',
-  startFromTemplate: 'Parti da un modello',
-  templateTeaser:
-    'Segui un programma collaudato (5/3/1, GZCLP, nSuns, PPL, Upper/Lower) così come è scritto.',
-  browse: 'Sfoglia',
-  templateDescription:
-    'Crea un programma noto così come è scritto. Il coach con IA ti consiglia al suo interno: non ristrutturerà il programma senza dirtelo.',
-  aiProgram: 'Programma con IA',
   programName: 'Nome del programma',
-  programNamePlaceholder: 'Es. Ipertrofia 2026 - Fase 1',
   phase: 'Fase',
-  phasePlaceholder: 'Es. Ipertrofia, Forza, Stress metabolico',
-  descriptionOptional: 'Descrizione (facoltativa)',
-  createProgram: 'Crea programma',
   creating: 'Creazione...',
   created: 'Programma creato.',
   updated: 'Programma aggiornato.',
@@ -39,10 +21,7 @@ export const programs = {
   deactivate: 'Disattiva',
   editProgram: 'Modifica programma',
   sessions: 'Sessioni',
-  addSession: 'Aggiungi una sessione',
   noSessions: 'Nessuna sessione',
-  noSessionsDescription:
-    'Aggiungi una prima sessione per strutturare questo programma (es. Parte superiore, Parte inferiore).',
   deleteTitle: 'Eliminare questo programma?',
   deleteDescription:
     '«{name}» verrà eliminato insieme alle sue sessioni e agli esercizi programmati. Lo storico di allenamento verrà conservato senza programma associato.',
@@ -52,7 +31,6 @@ export const programs = {
   duplicateError: 'Impossibile duplicare il programma.',
   copySuffix: '(copia)',
   templateCreated: 'Programma creato dal modello.',
-  templateUse: 'Usa questo modello',
   dayCount: '{count, plural, one {# giorno} other {# giorni}}',
   workout: {
     actions: 'Azioni della sessione',
@@ -68,7 +46,6 @@ export const programs = {
     day: 'Giorno (facoltativo)',
     flexible: 'Flessibile',
     empty: 'Nessun esercizio programmato. Usa il pulsante qui sotto per aggiungerne.',
-    catalogEmpty: 'Il catalogo è vuoto. Aggiungi prima un esercizio in Catalogo.',
     supersetUpdateError: 'Impossibile aggiornare la superserie.',
     reorderError: 'Impossibile salvare il nuovo ordine.',
     reorderStale:
@@ -102,8 +79,6 @@ export const programs = {
     autoregulationMode: 'Modalità serie successiva',
     preserveRir: 'Mantieni il RIR',
     preserveReps: 'Mantieni le rip.',
-    preserveRirShort: 'RIR auto',
-    preserveRepsShort: 'Rip. auto',
     preserveRirHelp:
       'Mantiene stabile lo sforzo; le ripetizioni possono calare con l’accumulo di fatica.',
     preserveRepsHelp:
@@ -122,7 +97,6 @@ export const programs = {
     unpair: 'Separa la superserie',
     superset: 'Superserie {label}',
     prescription: '{sets} serie × {reps} rip. · {effort} · recupero {seconds} s',
-    tempoValue: ' · tempo {tempo}',
     cardioDuration: 'Durata (min)',
     cardioDistance: 'Distanza ({unit}, facoltativa)',
     cardioDurationError: 'Inserisci una durata in minuti, al massimo 1440.',
@@ -170,17 +144,13 @@ export const programs = {
       'Descrivi il tuo obiettivo, i tuoi orari, la tua esperienza e i tuoi limiti. Puoi modificare il risultato prima di salvarlo.',
     placeholder:
       'Es. Ipertrofia, 4 sessioni/settimana, split upper/lower, con poco lavoro di spinta sopra la testa.',
-    generating: 'Generazione in corso (10-30 s)...',
     review: 'Rivedi e modifica',
-    reviewDescription: 'Ritocca quello che vuoi, poi crea il programma. Parte inattivo.',
     generationError: 'Generazione non riuscita.',
     saveError: 'Impossibile salvare il programma generato.',
     removeWorkout: 'Rimuovi allenamento',
     removeExercise: 'Rimuovi esercizio',
     adjustedTitle:
       '{count, plural, one {# valore corretto} other {# valori corretti}} per rientrare negli intervalli consentiti',
-    adjustedDescription:
-      'L’IA ha restituito valori che Hercules Gym non accetta. Ognuno è stato portato al valore consentito più vicino, mai verso una prescrizione più pesante. Controllali prima di creare il programma.',
     adjustedItem: '{workout} / {exercise} - {field}: {received} → {used}',
   },
 } satisfies MessageShape<typeof english>;

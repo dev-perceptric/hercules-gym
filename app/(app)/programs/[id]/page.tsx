@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { requireSession } from '@/lib/auth';
+import { Page } from '@/components/shared/headings';
 import { ProgramDetailView } from '@/components/programs/program-detail-view';
 import { EffortScaleProvider } from '@/components/shared/effort-scale-provider';
 import { DistanceUnitProvider } from '@/components/shared/distance-unit-provider';
@@ -45,12 +46,12 @@ export default async function ProgramDetailPage(props: Props) {
   ]);
 
   return (
-    <main className="flex-1 px-4 py-6">
+    <Page>
       <EffortScaleProvider scale={user?.effortScale ?? 'RIR'}>
         <DistanceUnitProvider unit={cardioDistanceUnit(user)}>
           <ProgramDetailView program={program} catalog={exercisesCatalog} />
         </DistanceUnitProvider>
       </EffortScaleProvider>
-    </main>
+    </Page>
   );
 }

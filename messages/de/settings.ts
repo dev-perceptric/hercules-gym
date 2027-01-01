@@ -4,27 +4,15 @@ import type { MessageShape } from '@/i18n/message-types';
 export const settings = {
   title: 'Einstellungen',
   account: 'Konto',
-  appearance: 'Erscheinungsbild',
   session: 'Einheit',
-  deviceOnly: 'Diese Einstellungen werden nur auf diesem Gerät gespeichert.',
   vibration: 'Vibration',
-  vibrationDescription: 'Loggen von Sätzen und Ende des Timers.',
   timerSound: 'Timer-Endesignal',
-  timerSoundDescription: 'Spielt einen kurzen 880-Hz-Ton am Ende der Pause.',
   restFlash: 'Bildschirm blinken, wenn Pause vorbei ist',
-  restFlashDescription:
-    'Blinkt den Bildschirm am Ende der Pause, für ein lautes Gym. Bei reduzierter Bewegung ändert der Bildschirm die Farbe ohne zu blinken.',
   readiness: 'Bereitschaft/Kater meine vorgeschlagenen Gewichte anpassen lassen',
-  readinessDescription:
-    'Wenn an, kann ein aktueller Bereitschafts-Check-in das vorgeschlagene Gewicht halten oder senken. Wenn aus, folgen Vorschläge reiner programmierter Progression.',
-  plateCalculator: 'Scheiben-Rechner',
-  plateCalculatorDescription:
-    'Stangengewicht und verfügbare Scheiben pro Seite, verwendet vom Workout-Scheiben-Rechner, wenn kein gespeichertes Gym aktiv ist. Setze die Werte für die Einheit, in der du trainierst.',
   equipment: 'Ausrüstung ({unit})',
   barWeight: 'Stangengewicht ({unit})',
   platesPerSide: 'Scheiben pro Seite ({unit})',
   platesPlaceholder: 'z.B. 25, 20, 15, 10, 5, 2,5, 1,25',
-  platesHint: 'Trenne die Scheiben durch Komma und Leerzeichen.',
   gyms: {
     title: 'Gyms und Ausrüstung',
     description:
@@ -37,9 +25,6 @@ export const settings = {
     dumbbells: 'Kurzhanteln (kg)',
     plates: 'Verfügbare Scheiben (kg, pro Seite)',
     bars: 'Stangengewichte (kg)',
-    exerciseAvailability: 'Übungen und Maschinen',
-    exerciseAvailabilityDescription:
-      'Markiere fehlende Ausrüstung. Für Maschinen und Kabel optional jedes wählbare Stapelgewicht eingeben.',
     searchExercises: 'Übungen suchen',
     available: 'Verfügbar',
     machineWeights: 'Wählbare Gewichte (kg)',
@@ -72,11 +57,7 @@ export const settings = {
     weeklyFrequencyLabel: 'Einheiten / Woche',
     weeklyFrequencyRange: 'Zwischen 1 und 14.',
     unit: 'Gewichtseinheit',
-    unitDescription:
-      'Ändert, wie Gewichte angezeigt und eingegeben werden. Deine Daten werden immer in kg gespeichert, daher verändert ein Wechsel niemals vergangene Einheiten.',
     effortScale: 'Anstrengungsskala',
-    effortScaleDescription:
-      'Ändert, wie die Anstrengung angezeigt und eingegeben wird. Sätze speichern immer die Wiederholungen in Reserve (RPE = 10 - RIR), daher verändert ein Wechsel niemals vergangene Einheiten.',
     effortRir: 'RIR (Wiederholungen in Reserve)',
     effortRpe: 'RPE (empfundene Anstrengung)',
     notSet: 'Nicht gesetzt',
@@ -94,8 +75,6 @@ export const settings = {
     kilograms: 'Kilogramm (kg)',
     pounds: 'Pfund (lb)',
     distanceUnit: 'Distanzeinheit',
-    distanceUnitDescription:
-      'Ändert, wie Distanz, Tempo und Geschwindigkeit beim Cardio angezeigt und eingegeben werden. Distanzen werden immer in Metern gespeichert, daher verändert ein Wechsel niemals vergangene Einheiten. Automatisch folgt der Gewichtseinheit: Meilen bei Pfund, Kilometer bei Kilogramm.',
     distanceAuto: 'Automatisch (folgt der Gewichtseinheit)',
     kilometers: 'Kilometer (km)',
     miles: 'Meilen (mi)',
@@ -128,12 +107,6 @@ export const settings = {
     importFailed: 'Import fehlgeschlagen.',
     confirm: 'Import bestätigen',
     previewOf: 'Vorschau von {file}',
-    cardioTitle: '{kind}-Aktivität importieren',
-    appTitle: 'Von {app} importieren',
-    cardioDescription:
-      'Bring ein Kardio-Workout: {hint}. Zeige es hier in der Vorschau, dann bestätige.',
-    appDescription:
-      'Bring deinen Trainingsverlauf aus der {app}-App: {hint}, zeige ihn hier in der Vorschau, dann bestätige.',
     activitiesSummary:
       '{count, plural, one {# Aktivität} other {# Aktivitäten}} zu importieren{skipped, plural, =0 {} other { · # übersprungen}}',
     possibleDuplicate: 'mögliches Duplikat',
@@ -187,8 +160,7 @@ export const settings = {
       reading: 'Export wird gelesen: {read} von {total} MB',
       sending: 'Paket {done} von {total} wird gesendet',
       waiting: 'Importlimit erreicht, weiter in {seconds} s',
-      nothingFound:
-        'In dieser Datei wurde keine Einheit und kein Körpergewichtseintrag gefunden.',
+      nothingFound: 'In dieser Datei wurde keine Einheit und kein Körpergewichtseintrag gefunden.',
       noExportXml:
         'Dieses Archiv enthält keine export.xml. Wähle die export.zip, die die Health-App erstellt hat.',
       unreadable: 'Diese Datei konnte nicht gelesen werden.',
@@ -196,8 +168,7 @@ export const settings = {
         'Dieses Archiv enthält mehr als {limit, number} Dateien und kann hier nicht gelesen werden.',
       tooLarge:
         'Dieser Export ist zu groß, um hier gelesen zu werden: Entpackt umfassen seine Daten mehr als {limit} GB.',
-      workouts:
-        '{count, plural, one {# Kardio-Einheit} other {# Kardio-Einheiten}} zu importieren',
+      workouts: '{count, plural, one {# Kardio-Einheit} other {# Kardio-Einheiten}} zu importieren',
       byType: '{name}: {count}',
       duplicates:
         '{count, plural, one {# Einheit, die schon in deinem Verlauf steht, wird übersprungen} other {# Einheiten, die schon in deinem Verlauf stehen, werden übersprungen}}',
@@ -211,8 +182,7 @@ export const settings = {
         'Auch {count, plural, one {# Körpergewichtseintrag} other {# Körpergewichtseinträge}} importieren',
       bodyMassDuplicates:
         '{count, plural, one {# Körpergewichtseintrag an einem bereits erfassten Tag wird übersprungen} other {# Körpergewichtseinträge an bereits erfassten Tagen werden übersprungen}}',
-      done:
-        '{sessions, plural, one {# Einheit} other {# Einheiten}} importiert{weights, plural, =0 {} one {, # Körpergewichtseintrag} other {, # Körpergewichtseinträge}}{skipped, plural, =0 {.} other { (# übersprungen).}}',
+      done: '{sessions, plural, one {# Einheit} other {# Einheiten}} importiert{weights, plural, =0 {} one {, # Körpergewichtseintrag} other {, # Körpergewichtseinträge}}{skipped, plural, =0 {.} other { (# übersprungen).}}',
     },
     strava: {
       description:
@@ -249,8 +219,7 @@ export const settings = {
       unreadableFiles:
         '{count, plural, one {# Datei konnte nicht gelesen werden und wird übersprungen} other {# Dateien konnten nicht gelesen werden und werden übersprungen}}',
       skippedFiles: 'Dateien, die übersprungen werden',
-      done:
-        '{sessions, plural, one {# Aktivität importiert} other {# Aktivitäten importiert}}{skipped, plural, =0 {.} other { (# übersprungen).}}',
+      done: '{sessions, plural, one {# Aktivität importiert} other {# Aktivitäten importiert}}{skipped, plural, =0 {.} other { (# übersprungen).}}',
     },
   },
   mcp: {
@@ -262,8 +231,6 @@ export const settings = {
     created: 'MCP-Verbindung erstellt.',
     createError: 'MCP-Verbindung konnte nicht erstellt werden.',
     permissions: 'Berechtigungen zum Ändern gespeicherter Daten',
-    permissionsDescription:
-      'Lesen ist immer erlaubt. Aktiviere nur, was diese Verbindung ändern darf; der Agent zeigt jede Änderung trotzdem zuerst zur Bestätigung an. Berechtigungen lassen sich später nicht ändern: Erstelle stattdessen eine neue Verbindung.',
     scopes: {
       programsWrite: {
         name: 'Programme',
@@ -277,8 +244,7 @@ export const settings = {
       },
       profileWrite: {
         name: 'Profil',
-        description:
-          'Profileigenschaften wie dein aktuelles Körpergewicht aktualisieren.',
+        description: 'Profileigenschaften wie dein aktuelles Körpergewicht aktualisieren.',
       },
       sessionsWrite: {
         name: 'Trainingsverlauf',
@@ -292,7 +258,6 @@ export const settings = {
     copied: 'Connector-URL kopiert.',
     copy: 'Connector-URL kopieren',
     activeKeys: 'Aktive Verbindungen',
-    noKeys: 'Noch keine MCP-Verbindungen.',
     grants: 'Darf ändern: {scopes}',
     readOnly: 'Nur lesen',
     lastUsed: 'verwendet {date}',

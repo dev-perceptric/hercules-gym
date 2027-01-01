@@ -6,9 +6,9 @@ import { Copy, History, KeyRound, Loader2, Plug, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
+import { Fold } from '@/components/shared/headings';
 import { MCP_SCOPES, type McpScope } from '@/lib/mcp/scopes';
 
 export interface McpTokenSummary {
@@ -45,6 +45,7 @@ interface Props {
 
 export function McpSection({ grantableScopes, initialTokens }: Props) {
   const t = useTranslations('settings.mcp');
+  const headings = useTranslations('headings');
   const format = useFormatter();
   const [tokens, setTokens] = useState(initialTokens);
   const [name, setName] = useState('ChatGPT');
@@ -116,123 +117,105 @@ export function McpSection({ grantableScopes, initialTokens }: Props) {
   }
 
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <h2 className="flex items-center gap-2 text-base font-semibold">
-          <Plug className="size-4" />
-          {t('title')}
-        </h2>
-        <p className="text-xs text-muted-foreground">{t('description')}</p>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
-          <label className="grid gap-1.5">
-            <span className="text-sm font-medium">{t('keyName')}</span>
-            <Input value={name} maxLength={80} onChange={(event) => setName(event.target.value)} />
-          </label>
-          <Button onClick={createToken} disabled={creating || name.trim().length === 0}>
-            {creating ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <KeyRound className="size-4" />
-            )}
-            <span className="ml-2">{t('create')}</span>
-          </Button>
-        </div>
+    <Fold icon={Plug} title={headings('connections')}>
+      <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
+        <label className="grid gap-1.5">
+          <span className="text-sm font-medium">{t('keyName')}</span>
+          <Input value={name} maxLength={80} onChange={(event) => setName(event.target.value)} />
+        </label>
+        <Button onClick={createToken} disabled={creating || name.trim().length === 0}>
+          {creating ? <Loader2 className="size-4 animate-spin" /> : <KeyRound className="size-4" />}
+          <span>{t('create')}</span>
+        </Button>
+      </div>
 
-        <fieldset className="grid gap-2 rounded-md border p-3">
-          <legend className="px-1 text-sm font-medium">{t('permissions')}</legend>
-          <p className="text-xs text-muted-foreground">{t('permissionsDescription')}</p>
-          {grantableScopes.filter(isLabelled).map((scope) => {
-            const key = SCOPE_MESSAGE_KEYS[scope];
-            return (
-              <label key={scope} className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-sm font-medium">{t(`scopes.${key}.name`)}</p>
-                  <p className="text-xs text-muted-foreground">{t(`scopes.${key}.description`)}</p>
-                </div>
-                <Switch
-                  checked={scopes.includes(scope)}
-                  onCheckedChange={(enabled) => toggleScope(scope, enabled)}
-                  aria-label={t(`scopes.${key}.name`)}
-                />
-              </label>
-            );
-          })}
-        </fieldset>
-
-        {connectorUrl && (
-          <div className="rounded-md border border-emerald-500/40 bg-emerald-500/5 p-3">
-            <p className="text-sm font-medium">{t('readyTitle')}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{t('readyDescription')}</p>
-            <div className="mt-3 flex gap-2">
-              <Input value={connectorUrl} readOnly className="min-w-0 font-mono text-xs" />
-              <Button
-                type="button"
-                variant="outline"
-                size="icon"
-                onClick={copyConnectorUrl}
-                title={t('copy')}
-              >
-                <Copy className="size-4" />
-              </Button>
-            </div>
-          </div>
-        )}
-
-        <div className="grid gap-2">
-          <p className="text-sm font-medium">{t('activeKeys')}</p>
-          {tokens.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t('noKeys')}</p>
-          ) : (
-            tokens.map((token) => (
-              <div key={token.id} className="grid gap-2 rounded-md border p-3">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium">{token.name}</p>
-                    <p className="font-mono text-xs text-muted-foreground">{token.tokenPrefix}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {scopeNames(token.scopes).length > 0
-                        ? t('grants', {
-                            scopes: format.list(scopeNames(token.scopes), {
-                              type: 'conjunction',
-                              style: 'narrow',
-                            }),
-                          })
-                        : t('readOnly')}
-                      {token.lastUsedAt
-                        ? ` · ${t('lastUsed', {
-                            date: format.dateTime(new Date(token.lastUsedAt), {
-                              day: '2-digit',
-                              month: '2-digit',
-                              year: 'numeric',
-                            }),
-                          })}`
-                        : ''}
-                    </p>
-                  </div>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => revokeToken(token.id)}
-                    disabled={revokingId === token.id}
-                    title={t('revoke')}
-                  >
-                    {revokingId === token.id ? (
-                      <Loader2 className="size-4 animate-spin" />
-                    ) : (
-                      <Trash2 className="size-4" />
-                    )}
-                  </Button>
-                </div>
-                <McpTokenActivity tokenId={token.id} />
+      <fieldset className="grid gap-4">
+        <legend className="mb-3 text-base font-semibold">{t('permissions')}</legend>
+        {grantableScopes.filter(isLabelled).map((scope) => {
+          const key = SCOPE_MESSAGE_KEYS[scope];
+          return (
+            <label key={scope} className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-medium">{t(`scopes.${key}.name`)}</p>
               </div>
-            ))
-          )}
+              <Switch
+                checked={scopes.includes(scope)}
+                onCheckedChange={(enabled) => toggleScope(scope, enabled)}
+                aria-label={t(`scopes.${key}.name`)}
+              />
+            </label>
+          );
+        })}
+      </fieldset>
+
+      {connectorUrl && (
+        <div className="">
+          <p className="text-sm font-medium">{t('readyTitle')}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{t('readyDescription')}</p>
+          <div className="mt-3 flex gap-2">
+            <Input value={connectorUrl} readOnly className="min-w-0 font-mono text-xs" />
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={copyConnectorUrl}
+              title={t('copy')}
+            >
+              <Copy className="size-4" />
+            </Button>
+          </div>
         </div>
-      </CardContent>
-    </Card>
+      )}
+
+      <div className="grid gap-2">
+        {tokens.length > 0 && <h3 className="text-base font-semibold">{t('activeKeys')}</h3>}
+        {tokens.length > 0 &&
+          tokens.map((token) => (
+            <div key={token.id} className="grid gap-2 py-3">
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium">{token.name}</p>
+                  <p className="font-mono text-xs text-muted-foreground">{token.tokenPrefix}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {scopeNames(token.scopes).length > 0
+                      ? t('grants', {
+                          scopes: format.list(scopeNames(token.scopes), {
+                            type: 'conjunction',
+                            style: 'narrow',
+                          }),
+                        })
+                      : t('readOnly')}
+                    {token.lastUsedAt
+                      ? ` · ${t('lastUsed', {
+                          date: format.dateTime(new Date(token.lastUsedAt), {
+                            day: '2-digit',
+                            month: '2-digit',
+                            year: 'numeric',
+                          }),
+                        })}`
+                      : ''}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => revokeToken(token.id)}
+                  disabled={revokingId === token.id}
+                  title={t('revoke')}
+                >
+                  {revokingId === token.id ? (
+                    <Loader2 className="size-4 animate-spin" />
+                  ) : (
+                    <Trash2 className="size-4" />
+                  )}
+                </Button>
+              </div>
+              <McpTokenActivity tokenId={token.id} />
+            </div>
+          ))}
+      </div>
+    </Fold>
   );
 }
 

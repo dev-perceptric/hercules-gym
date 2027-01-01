@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import userEvent from '@testing-library/user-event';
 import { ReadinessCheckin } from './readiness-checkin';
 
@@ -17,10 +18,7 @@ function lastFetchBody(fetchMock: ReturnType<typeof vi.fn>) {
 
 describe('ReadinessCheckin', () => {
   beforeEach(() => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) }),
-    );
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) }));
   });
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -34,18 +32,15 @@ describe('ReadinessCheckin', () => {
     // is unchanged; only the artificial inter-event delay is dropped.
     const user = userEvent.setup({ delay: null });
     render(<ReadinessCheckin />);
-    await user.click(
-      screen.getByRole('button', { name: /readiness check-in \(optional\)/i }),
-    );
     return user;
   }
 
   it('submits only readiness + sleep on the quick path (no soreness/note)', async () => {
     const user = await openForm();
 
-    await user.click(screen.getByRole('button', { name: 'Overall readiness: 4' }));
-    await user.click(screen.getByRole('button', { name: 'Sleep quality: 3' }));
-    await user.click(screen.getByRole('button', { name: 'Save check-in' }));
+    await user.click(screen.getByRole('button', { name: 'Energy: 4' }));
+    await user.click(screen.getByRole('button', { name: 'Sleep: 3' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
 
     const fetchMock = global.fetch as unknown as ReturnType<typeof vi.fn>;
     expect(fetchMock).toHaveBeenCalledWith('/api/readiness', expect.anything());
@@ -54,8 +49,8 @@ describe('ReadinessCheckin', () => {
 
   it('does not submit and warns when readiness or sleep is missing', async () => {
     const user = await openForm();
-    await user.click(screen.getByRole('button', { name: 'Overall readiness: 4' }));
-    await user.click(screen.getByRole('button', { name: 'Save check-in' }));
+    await user.click(screen.getByRole('button', { name: 'Energy: 4' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
 
     const fetchMock = global.fetch as unknown as ReturnType<typeof vi.fn>;
     expect(fetchMock).not.toHaveBeenCalled();
@@ -63,10 +58,8 @@ describe('ReadinessCheckin', () => {
 
   it('keeps the soreness/note section collapsed until the user opens it', async () => {
     await openForm();
-    expect(screen.queryByText('Per-muscle soreness')).not.toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: /add soreness \/ note \(optional\)/i }),
-    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Chest soreness: 3' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Soreness' })).toBeInTheDocument();
   });
 
   // Raised timeout as a belt-and-suspenders for the heaviest interaction case
@@ -76,17 +69,15 @@ describe('ReadinessCheckin', () => {
   it('submits a partial soreness map and a note when filled in', { timeout: 15000 }, async () => {
     const user = await openForm();
 
-    await user.click(screen.getByRole('button', { name: 'Overall readiness: 5' }));
-    await user.click(screen.getByRole('button', { name: 'Sleep quality: 4' }));
-    await user.click(
-      screen.getByRole('button', { name: /add soreness \/ note \(optional\)/i }),
-    );
+    await user.click(screen.getByRole('button', { name: 'Energy: 5' }));
+    await user.click(screen.getByRole('button', { name: 'Sleep: 4' }));
+    await user.click(screen.getByRole('button', { name: 'Soreness' }));
 
     // Rate only two groups; the rest stay unrated and must be absent.
     await user.click(screen.getByRole('button', { name: 'Chest soreness: 3' }));
     await user.click(screen.getByRole('button', { name: 'Quads soreness: 5' }));
     await user.type(screen.getByLabelText('Note'), 'Left shoulder tight.');
-    await user.click(screen.getByRole('button', { name: 'Save check-in' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
 
     const fetchMock = global.fetch as unknown as ReturnType<typeof vi.fn>;
     expect(lastFetchBody(fetchMock)).toEqual({
@@ -100,16 +91,14 @@ describe('ReadinessCheckin', () => {
   it('clears a soreness rating when its current value is tapped again', async () => {
     const user = await openForm();
 
-    await user.click(screen.getByRole('button', { name: 'Overall readiness: 2' }));
-    await user.click(screen.getByRole('button', { name: 'Sleep quality: 2' }));
-    await user.click(
-      screen.getByRole('button', { name: /add soreness \/ note \(optional\)/i }),
-    );
+    await user.click(screen.getByRole('button', { name: 'Energy: 2' }));
+    await user.click(screen.getByRole('button', { name: 'Sleep: 2' }));
+    await user.click(screen.getByRole('button', { name: 'Soreness' }));
 
     const chest3 = screen.getByRole('button', { name: 'Chest soreness: 3' });
     await user.click(chest3); // set
     await user.click(chest3); // clear
-    await user.click(screen.getByRole('button', { name: 'Save check-in' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
 
     const fetchMock = global.fetch as unknown as ReturnType<typeof vi.fn>;
     // Empty soreness map must be omitted entirely, back to the quick payload.

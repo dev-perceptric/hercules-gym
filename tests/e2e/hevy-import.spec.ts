@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openFold } from './helpers';
 
 // Hevy CSV import (issue #113): switch the settings import section to Hevy,
 // upload an export, check the dry-run preview, confirm, and find the imported
@@ -29,22 +30,19 @@ test('a lifter can preview and confirm a Hevy CSV import', async ({ page }) => {
   expect(registerRes.ok()).toBeTruthy();
 
   await page.goto('/settings');
-  await expect(page.getByText('Import from Strong')).toBeVisible();
+  const section = await openFold(page, 'Import');
 
   // Switch the source app to Hevy: the unit toggle (Strong-only) disappears.
-  await page.getByLabel('Source app').click();
+  await section.getByRole('combobox', { name: 'Import' }).click();
   await page.getByRole('option', { name: 'Hevy' }).click();
-  await expect(page.getByText('Import from Hevy')).toBeVisible();
   await expect(page.getByText('Strong weight unit')).not.toBeVisible();
 
   // Upload the file: the dry-run preview appears, nothing imported yet.
-  await page
-    .locator('input[type="file"][accept=".csv,text/csv"]')
-    .setInputFiles({
-      name: 'hevy.csv',
-      mimeType: 'text/csv',
-      buffer: Buffer.from(HEVY_CSV, 'utf-8'),
-    });
+  await page.locator('input[type="file"][accept=".csv,text/csv"]').setInputFiles({
+    name: 'hevy.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from(HEVY_CSV, 'utf-8'),
+  });
 
   const preview = page.getByTestId('import-preview');
   await expect(preview).toBeVisible();

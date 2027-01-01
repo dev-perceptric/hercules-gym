@@ -3,10 +3,10 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { ClipboardList, Plus } from 'lucide-react';
 import { toast } from 'sonner';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Fold, Rows } from '@/components/shared/headings';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import type { ProgramTemplate } from '@/lib/programs/templates';
 
 interface Props {
@@ -19,6 +19,7 @@ interface Props {
 // it like any user-authored program.
 export function TemplatePicker({ templates }: Props) {
   const t = useTranslations('programs');
+  const common = useTranslations('common');
   const router = useRouter();
   const [creatingSlug, setCreatingSlug] = useState<string | null>(null);
 
@@ -45,38 +46,32 @@ export function TemplatePicker({ templates }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      {templates.map((template) => {
-        const dayCount = template.program.workouts.length;
-        return (
-          <Card key={template.slug}>
-            <CardHeader className="pb-2">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <h2 className="text-base font-semibold">{template.name}</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">{template.summary}</p>
-                </div>
-                <Badge variant="secondary" className="shrink-0">
-                  {t('dayCount', { count: dayCount })}
-                </Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-3">
-              <p className="text-xs text-muted-foreground">{template.attribution}</p>
-              <div className="flex justify-end">
-                <Button
-                  type="button"
-                  className="min-h-tap"
-                  disabled={creatingSlug !== null}
-                  onClick={() => instantiate(template)}
-                >
-                  {creatingSlug === template.slug ? t('creating') : t('templateUse')}
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        );
-      })}
-    </div>
+    <Rows>
+      {templates.map((template) => (
+        <Fold
+          key={template.slug}
+          icon={ClipboardList}
+          title={template.name}
+          value={t('dayCount', { count: template.program.workouts.length })}
+        >
+          <ul className="flex flex-col gap-2">
+            {template.program.workouts.map((workout, index) => (
+              <li key={index}>{workout.name}</li>
+            ))}
+          </ul>
+          {/* The credit owed to whoever wrote the program. */}
+          <p className="text-sm text-muted-foreground">{template.attribution}</p>
+          <Button
+            type="button"
+            className="h-14 text-base"
+            disabled={creatingSlug !== null}
+            onClick={() => instantiate(template)}
+          >
+            <Plus aria-hidden />
+            {common('actions.add')}
+          </Button>
+        </Fold>
+      ))}
+    </Rows>
   );
 }

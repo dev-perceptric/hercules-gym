@@ -2,21 +2,6 @@ import { dashboard as english } from '../en/dashboard';
 import type { MessageShape } from '@/i18n/message-types';
 
 export const dashboard = {
-  activeSession: 'Aktif seans',
-  sessionFallback: 'Seans',
-  startedOn: '{name} · başlangıç: {date}',
-  resumeSession: 'Seansa devam et',
-  noActiveProgram: 'Aktif program yok',
-  noActiveProgramDescription: 'Seans başlatmak için bir program etkinleştir.',
-  viewPrograms: 'Programları gör',
-  emptyProgram: 'Boş program',
-  emptyProgramDescription: 'Bu programda henüz seans yok: {name}.',
-  configureProgram: 'Programı ayarla',
-  startSession: 'Seans başlat',
-  startEmpty: 'Boş seans başlat',
-  activeProgram: 'Aktif program: {name}',
-  chooseSession: 'Bir seans seç',
-  programSessions: 'Programdaki seanslar',
   insight: {
     deloadTitle: 'Toparlanma zamanı gelmiş olabilir',
     stalledTitle:

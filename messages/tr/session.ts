@@ -2,27 +2,11 @@ import { session as english } from '../en/session';
 import type { MessageShape } from '@/i18n/message-types';
 
 export const session = {
-  startTitle: 'Seans başlat',
-  activeProgram: 'Aktif program: {name}',
-  noActiveProgram: 'Aktif program yok',
-  noActiveProgramDescription: 'Seans başlatabilmek için bir program etkinleştir.',
-  viewPrograms: 'Programları gör',
-  noSession: 'Bu programda seans yok',
-  noSessionDescription: 'Başlamadan önce egzersizleri olan en az bir seans ekle.',
-  configureProgram: 'Programı ayarla',
-  startThis: 'Bu seansı başlat',
-  startEmpty: 'Boş seans başlat',
-  startEmptyDescription: 'Program gerekmez. Antrenman sırasında kataloğundan egzersiz ekle.',
-  freestyleSession: 'Serbest seans',
-  freestyleEmptyTitle: 'İlk egzersizini ekle',
-  freestyleEmptyDescription:
-    'Kayda başlamak için bir egzersiz seç. Diğerlerini egzersiz menüsünden ekleyebilirsin.',
   freestyleDiscard: 'Bu boş seansı sil',
   freestyleDiscardError: 'Seans silinemedi.',
   freestyleDiscardConfirm: 'Bu seans silinsin mi? İçinde kayıtlı bir şey yok.',
   freestyleLoggedSets:
     '{count, plural, other {Bu seansta # set zaten kaydedildi}}. Özette görmek için seansı bitir.',
-  starting: 'Başlatılıyor...',
   startError: 'Seans başlatılamadı.',
   planToday: {
     title: 'Bugünkü seansımı planla',
@@ -45,21 +29,16 @@ export const session = {
     noAvailableExercise:
       'Kataloğundaki hiçbir egzersiz bu spor salonunda yapılamıyor. Başka bir salon seç veya ayarlardan ekipmanını gözden geçir.',
     rateLimited: 'Çok fazla istek. Lütfen biraz bekle.',
-    previewDescription: 'Bu seansı başlatana kadar hiçbir şey kaydedilmez.',
     start: 'Bu seansı başlat',
     regenerate: 'Yeniden oluştur',
     exerciseSets: '{sets} x {min}-{max} tekrar',
     exerciseCardio: '{minutes} dk',
     adjustedTitle:
       '{count, plural, one {# değer} other {# değer}} izin verilen aralıklara göre düzeltildi',
-    adjustedDescription:
-      'Yapay zeka, Hercules Gym’un kabul etmediği değerler döndürdü. Her biri izin verilen en yakın değere çekildi, asla daha ağır bir reçeteye değil.',
     adjustedItem: '{exercise} - {field}: {received} → {used}',
     notInGym: 'Bu seanstaki bir egzersiz artık bu salonda mevcut değil. Seansı yeniden oluştur.',
   },
   trainingGym: 'Bu seansın spor salonu',
-  trainingGymDescription:
-    'Seçilen ekipman, sonradan salon değiştirsen bile bu antrenmana bağlı kalır.',
   noExercises: 'Bu seansta egzersiz yok.',
   exerciseProgress: 'Egzersiz {current}/{total} · {name}',
   exerciseStripLabel: 'Antrenmandaki egzersizler',
@@ -68,6 +47,7 @@ export const session = {
   superset: 'Süperset {label}',
   deloadWeek: 'Deload haftası',
   quit: 'Bitirmeden çık',
+  editSets: 'Setleri düzenle',
   askCoach: 'Koça sor',
   previous: 'Önceki',
   next: 'Sonraki',
@@ -93,7 +73,6 @@ export const session = {
     skip: 'Geç',
   },
   autoregulation: {
-    nextSet: 'Otomatik sonraki set',
     reasons: {
       'hold-load': 'Önceki set hedefi tutturdu; aynı ağırlıkla devam et.',
       'adjust-reps': 'Ağırlığı koru ve hedef {scale} için tekrarı ayarla.',
@@ -105,18 +84,11 @@ export const session = {
   },
   returnToTraining: {
     title: 'Aradan sonra dönüş',
-    exerciseReintro:
-      'Bu egzersiz en son {days} gün önce yapıldı. Diğer hareketlerden gelen kas hazırlığı, bu egzersize özgü koordinasyonu tam olarak geri getirmez.',
-    recentReturnAfterGap:
-      'Son seans yakın zamanda yapıldı ama {days} günlük bir aradan sonra geldi, bu yüzden dönüş modu hâlâ açık.',
-    muscleReintro:
-      'Ana kas için altı haftadan uzun süredir kayıtlı çalışma seti yok. Bu seansta hacim ve efor düşürüldü.',
     targets: 'Bugünkü setler: {sets}. Hedef {scale}: {value}.',
     startWeight: 'Temkinli başlangıç ağırlığı: {weight}.',
     bodyweightStart: 'Ek ağırlık olmadan, vücut ağırlığıyla başla.',
     chooseLoad: 'İlk set için bilerek hafif bir deneme ağırlığı seç.',
     ceiling: 'Bugün geçmişe dayalı üst sınırı aşma: {weight}.',
-    calibrate: 'İlk setten sonra dürüst bir {scale} gir. Sonraki set önerisi sonuca göre uyarlanır.',
   },
   readiness: {
     open: "Hazırlık check-in'i (isteğe bağlı)",
@@ -124,14 +96,10 @@ export const session = {
     title: 'Ne kadar toparlanmış hissediyorsun?',
     description:
       'İsteğe bağlı. 1 (düşük) ile 5 (yüksek) arasında puan ver; koç bunu otomatik ayarlama için kullanır.',
-    overall: 'Genel hazırlık',
     sleep: 'Uyku kalitesi',
     details: 'Kas ağrısı / not ekle (isteğe bağlı)',
     soreness: 'Kas grubuna göre ağrı',
-    sorenessDescription:
-      'Yalnızca ağrıyan kas gruplarını puanla (1 dinç, 5 çok ağrılı). Temizlemek için aynı puana tekrar dokun.',
     note: 'Not',
-    notePlaceholder: 'Koçun bilmesi gereken bir şey (isteğe bağlı).',
     rateBoth: 'Önce hazırlık ve uykuyu puanla.',
     invalid: 'Check-in bilgileri geçersiz.',
     saved: 'Check-in kaydedildi. Koç bunu hesaba katacak.',
@@ -146,8 +114,6 @@ export const session = {
     cardioExample: 'örn. 25 dakikada 5 km koştum',
     parsing: 'Çözümleniyor...',
     parse: 'Yapay zekâ ile çözümle',
-    parseHelp:
-      'Aşağıdaki alanları kontrol etmen için doldurur; hiçbir zaman seti otomatik kaydetmez.',
     parseError: 'Bu çözümlenemedi. Kısa yazımı dene (örn. 100x8@9).',
     duration: 'Süre (dd:ss)',
     durationExample: 'örn. 12:30 ya da 12.30',
@@ -172,12 +138,10 @@ export const session = {
     reps: 'Tekrar',
     repsInReserve: 'RIR (yedekteki tekrar)',
     perceivedExertion: 'RPE (algılanan efor)',
-    effortLevel:
-      '{rir, plural, =0 {Yedekte tekrar yok} other {Yedekte # tekrar}}',
+    effortLevel: '{rir, plural, =0 {Yedekte tekrar yok} other {Yedekte # tekrar}}',
     dropSet: 'Drop set',
     warmup: 'Isınma',
     note: 'Kısa not (isteğe bağlı)',
-    notePlaceholder: 'örn. bilek ağrısı, set ortasında ağırlığı düşürdüm, kolay geldi',
     logSet: 'Seti kaydet',
 
     decreaseReps: '1 tekrar azalt',
@@ -190,15 +154,12 @@ export const session = {
     minutes: '{count} dk',
     sets: 'Setler',
     volume: 'Hacim',
-    volumeFormula: 'Hacim = Σ (ağırlık × tekrar), toplam {reps} tekrar.',
     records: 'Bu seanstaki kişisel rekorlar',
-    bests: 'Önceki seansa göre yeni en iyiler',
     heaviest: 'en yüksek ağırlık',
     bestOneRm: 'en iyi tahmini 1RM',
     exercises: 'Egzersizler',
     exerciseProgress: 'Egzersize göre ilerleme',
     note: 'Seans notu (isteğe bağlı)',
-    notePlaceholder: 'Genel his, ağrı, geliştirilecek noktalar...',
     noteSaveError: 'Notlar kaydedilemedi.',
     setProgress: '{done}/{target} set',
     maxWeight: ' · maks. {weight}',
@@ -226,7 +187,6 @@ export const session = {
       'Yalnızca öneridir. Isınma setlerini Isınma anahtarıyla kaydet. Ağırlıklar takılabilecek plakalara göre aşağı yuvarlanır.',
   },
   setsList: {
-    noneDuringRest: 'Henüz set yok. Dinlenmeden sonra {number}. seti kaydedebilirsin.',
     set: 'Set {number}',
     warmup: ' (ısınma)',
     drop: ' (drop)',
@@ -234,7 +194,6 @@ export const session = {
     note: 'not',
     delete: 'Seti sil',
     current: 'Set {number} · devam ediyor',
-    upcoming: 'Set {number} · sırada',
     weightPr: 'Ağırlık rekoru',
     oneRmPr: 'e1RM rekoru',
     weightPrTitle: 'Önceki seansından bu yana en yüksek ağırlık',
@@ -327,19 +286,14 @@ export const session = {
   exerciseCard: {
     actions: 'Egzersiz işlemleri',
     notAvailable: 'Bu salonda yok',
-    cardioTarget: 'Hedef: {target}',
     cardioPrescription: '{sets, plural, one {# set} other {# set}} · Dinlenme {seconds} sn',
     strengthPrescription:
       '{sets} set × {reps} tekrar · {effort} · Dinlenme {seconds} sn{tempo, select, none {} other { · Tempo {tempo}}}',
-    lastSession: 'Son seans ({date})',
     lastDone:
       '{days, plural, =0 {En son bugün yapıldı} =1 {En son dün yapıldı} one {En son # gün önce yapıldı} other {En son # gün önce yapıldı}}',
     lastDoneNever: 'Daha önce hiç yapılmadı',
     bodyweightReps: 'vücut ağırlığıyla {reps} tekrar',
-    weightedReps: '{weight} × {reps} tekrar',
-    suggestion: 'Öneri:',
     bodyweight: 'vücut ağırlığı',
-    suggestionHelp: 'Öneri nasıl hesaplanıyor',
     notes: 'Notlar / kas odağı ipucu',
     readiness: {
       planned: 'Daha hafif - planlı deload haftası',
@@ -351,12 +305,6 @@ export const session = {
     help: {
       progression:
         'Tüm çalışma setleri {weight} ile {reps} tekrara ulaştı: ağırlık {delta} artar ve tekrarlar aralığın altına döner.',
-      readinessHold:
-        'Toparlanma düşük, bu yüzden ağırlık bugün {weight} olarak kalıyor. Ağırlığı değil, tekrarı zorla.',
-      readinessDeload:
-        'Toparlanma çok düşük, bu yüzden daha hafif bir seans için ağırlık {weight} değerinden aşağı iner.',
-      plannedDeload:
-        'Bu planlı bir deload haftası, bu yüzden ağırlık {weight} değerinden yaklaşık %10 daha hafif.',
       hold: 'Aynı ağırlıkla devam et ve tekrarlarını artır. Tüm setler {reps} tekrara ulaşınca ağırlığı artır.',
     },
   },

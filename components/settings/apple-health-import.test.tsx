@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import userEvent from '@testing-library/user-event';
 import { AppleHealthImport } from './apple-health-import';
 import { ImportSection } from './import-section';
@@ -217,7 +218,10 @@ describe('AppleHealthImport', () => {
     };
     fetchMock
       .mockResolvedValueOnce(
-        ok({ ...empty, workouts: { importable: 498, duplicates: 2, conflicts: 0, byExercise: [] } }),
+        ok({
+          ...empty,
+          workouts: { importable: 498, duplicates: 2, conflicts: 0, byExercise: [] },
+        }),
       )
       .mockResolvedValueOnce(
         ok({ ...empty, workouts: { importable: 99, duplicates: 0, conflicts: 0, byExercise: [] } }),
@@ -230,7 +234,9 @@ describe('AppleHealthImport', () => {
     await waitFor(() => screen.getByTestId('import-preview'));
 
     // 601 workouts in the file, 599 sent: neither twin reaches the server.
-    const previewed = fetchMock.mock.calls.map((c) => bodyOf(c).workouts as Array<{ startedAt: string }>);
+    const previewed = fetchMock.mock.calls.map(
+      (c) => bodyOf(c).workouts as Array<{ startedAt: string }>,
+    );
     expect(previewed.map((b) => b.length)).toEqual([500, 99]);
     const sent = previewed.flat().map((w) => w.startedAt);
     expect(sent).not.toContain(twin(499).startedAt);
@@ -292,13 +298,20 @@ describe('AppleHealthImport', () => {
 
   it('says so when the file holds nothing to import, without calling the API', async () => {
     const user = userEvent.setup();
-    mockRead.mockResolvedValue({ workouts: [], skippedStrength: 0, skippedInvalid: 0, bodyMass: [] });
+    mockRead.mockResolvedValue({
+      workouts: [],
+      skippedStrength: 0,
+      skippedInvalid: 0,
+      bodyMass: [],
+    });
     render(<AppleHealthImport />);
 
     await user.upload(fileInput(), exportFile());
 
     await waitFor(() =>
-      expect(toast.error).toHaveBeenCalledWith('No workout or bodyweight entry found in this file.'),
+      expect(toast.error).toHaveBeenCalledWith(
+        'No workout or bodyweight entry found in this file.',
+      ),
     );
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -382,11 +395,9 @@ describe('ImportSection with Apple Health as the source', () => {
     const user = userEvent.setup();
     render(<ImportSection />);
 
-    await user.click(screen.getByRole('combobox', { name: /source app/i }));
+    await user.click(screen.getByRole('combobox', { name: 'Import' }));
     await user.click(await screen.findByRole('option', { name: 'Apple Health' }));
 
-    expect(screen.getByRole('heading', { name: 'Import from Apple Health' })).toBeInTheDocument();
-    expect(screen.getByText(/Export All Health Data/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /choose export\.zip/i })).toBeInTheDocument();
     expect(document.querySelectorAll('input[type="file"]')).toHaveLength(1);
 

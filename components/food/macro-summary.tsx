@@ -1,0 +1,70 @@
+'use client';
+
+import { useFormatter, useTranslations } from 'next-intl';
+import { Beef, Droplet, Flame, Wheat } from 'lucide-react';
+import { Progress } from '@/components/ui/progress';
+import type { Macros } from '@/lib/nutrition';
+
+const MACROS = [
+  { key: 'proteinG', label: 'protein', icon: Beef },
+  { key: 'carbsG', label: 'carbs', icon: Wheat },
+  { key: 'fatG', label: 'fat', icon: Droplet },
+] as const;
+
+function percent(value: number, target: number): number {
+  return Math.min(100, Math.round((value / target) * 100));
+}
+
+// The day in numbers: calories, then the three macros. Used by Today and Food.
+export function MacroSummary({ eaten, targets }: { eaten: Macros; targets: Macros | null }) {
+  const t = useTranslations('food');
+  const format = useFormatter();
+  return (
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-4">
+        <p className="flex items-baseline gap-2">
+          <Flame className="size-7 shrink-0 self-center text-brand" aria-hidden />
+          <span
+            className="text-5xl font-bold tabular-nums tracking-tight"
+            data-testid="food-calories"
+          >
+            {format.number(eaten.calories)}
+          </span>
+          <span className="text-lg text-muted-foreground" data-testid="food-target">
+            {targets ? `/ ${format.number(targets.calories)} ` : ''}
+            {t('kcal')}
+          </span>
+        </p>
+        {targets && (
+          <Progress
+            className="h-3"
+            aria-label={t('calories')}
+            value={percent(eaten.calories, targets.calories)}
+          />
+        )}
+      </div>
+      <dl className="grid grid-cols-3 gap-6">
+        {MACROS.map(({ key, label, icon: Icon }) => (
+          <div key={key} className="flex min-w-0 flex-col gap-2">
+            <dt className="flex items-center gap-1.5 text-sm text-muted-foreground">
+              <Icon className="size-4 shrink-0" aria-hidden />
+              {t(label)}
+            </dt>
+            <dd className="font-semibold tabular-nums">
+              {targets
+                ? t('gramsOf', { value: eaten[key], target: targets[key] })
+                : t('grams', { value: eaten[key] })}
+            </dd>
+            {targets && (
+              <Progress
+                className="h-1.5"
+                aria-label={t(label)}
+                value={percent(eaten[key], targets[key])}
+              />
+            )}
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}

@@ -12,8 +12,8 @@ import {
   type TodayFocus,
 } from '@/lib/schemas/today-workout-options';
 import type { TodayAdjustment, TodayWorkout } from '@/lib/schemas/today-workout';
+import { Fold } from '@/components/shared/headings';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -48,6 +48,7 @@ interface Draft {
 // draft id, so the server never saves the draft twice.
 export function PlanTodayCard({ gymId }: { gymId: string | null }) {
   const t = useTranslations('session');
+  const headings = useTranslations('headings');
   const common = useTranslations('common');
   const router = useRouter();
   const exerciseName = useExerciseName();
@@ -124,136 +125,95 @@ export function PlanTodayCard({ gymId }: { gymId: string | null }) {
   }
 
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Sparkles className="size-4" />
-          {t('planToday.title')}
-        </CardTitle>
-        <CardDescription className="text-xs">{t('planToday.description')}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3 pt-0">
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="plan-today-minutes">{t('planToday.minutes')}</Label>
-            <Select value={minutes} onValueChange={setMinutes} disabled={busy}>
-              <SelectTrigger id="plan-today-minutes">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {TODAY_MINUTES_OPTIONS.map((option) => (
-                  <SelectItem key={option} value={String(option)}>
-                    {t('planToday.minutesOption', { minutes: option })}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="plan-today-focus">{t('planToday.focus')}</Label>
-            <Select
-              value={focus}
-              onValueChange={(value) => setFocus(value as TodayFocus | typeof AUTO_FOCUS)}
-              disabled={busy}
-            >
-              <SelectTrigger id="plan-today-focus">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={AUTO_FOCUS}>{t('planToday.focusAuto')}</SelectItem>
-                {TODAY_FOCUS_VALUES.map((value) => (
-                  <SelectItem key={value} value={value}>
-                    {t(`planToday.focusOptions.${value}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-
-        {draft && (
-          <section
-            aria-label={draft.workout.name}
-            className="flex flex-col gap-2 rounded-md border p-3"
-          >
-            <div>
-              <h3 className="text-sm font-semibold">{draft.workout.name}</h3>
-              <p className="text-xs text-muted-foreground">{t('planToday.previewDescription')}</p>
-            </div>
-            <ol className="flex flex-col gap-1 text-sm">
-              {draft.workout.exercises.map((exercise, index) => (
-                <li key={index} className="flex justify-between gap-3">
-                  <span>{exerciseName(exercise.name)}</span>
-                  <span className="shrink-0 text-muted-foreground">
-                    {exercise.category === 'CARDIO' && exercise.targetDurationMin != null
-                      ? t('planToday.exerciseCardio', { minutes: exercise.targetDurationMin })
-                      : t('planToday.exerciseSets', {
-                          sets: exercise.targetSets,
-                          min: exercise.targetRepsMin,
-                          max: exercise.targetRepsMax,
-                        })}
-                  </span>
-                </li>
+    <Fold icon={Sparkles} title={headings('aiWorkout')}>
+      <div className="grid grid-cols-2 gap-3">
+        <div className="space-y-2">
+          <Label htmlFor="plan-today-minutes">{t('planToday.minutes')}</Label>
+          <Select value={minutes} onValueChange={setMinutes} disabled={busy}>
+            <SelectTrigger id="plan-today-minutes">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {TODAY_MINUTES_OPTIONS.map((option) => (
+                <SelectItem key={option} value={String(option)}>
+                  {t('planToday.minutesOption', { minutes: option })}
+                </SelectItem>
               ))}
-            </ol>
-            {draft.adjustments.length > 0 && (
-              <div
-                role="status"
-                className="rounded-md border border-amber-500/50 bg-amber-500/5 p-3 text-sm"
-              >
-                <p className="font-medium">
-                  {t('planToday.adjustedTitle', { count: draft.adjustments.length })}
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {t('planToday.adjustedDescription')}
-                </p>
-                <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs">
-                  {draft.adjustments.map((a) => (
-                    <li key={`${a.exerciseIndex}-${a.field}`}>
-                      {t('planToday.adjustedItem', {
-                        exercise: exerciseName(
-                          draft.workout.exercises[a.exerciseIndex]?.name ?? '',
-                        ),
-                        field: fieldLabel[a.field],
-                        received: a.received,
-                        // A removed cardio value has nothing in its place.
-                        used: a.used ?? '-',
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="plan-today-focus">{t('planToday.focus')}</Label>
+          <Select
+            value={focus}
+            onValueChange={(value) => setFocus(value as TodayFocus | typeof AUTO_FOCUS)}
+            disabled={busy}
+          >
+            <SelectTrigger id="plan-today-focus">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={AUTO_FOCUS}>{t('planToday.focusAuto')}</SelectItem>
+              {TODAY_FOCUS_VALUES.map((value) => (
+                <SelectItem key={value} value={value}>
+                  {t(`planToday.focusOptions.${value}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      {draft && (
+        <section aria-label={draft.workout.name} className="flex flex-col gap-4">
+          <h3 className="text-lg font-semibold">{draft.workout.name}</h3>
+          <ol className="flex flex-col gap-3">
+            {draft.workout.exercises.map((exercise, index) => (
+              <li key={index} className="flex justify-between gap-3">
+                <span>{exerciseName(exercise.name)}</span>
+                <span className="shrink-0 text-muted-foreground">
+                  {exercise.category === 'CARDIO' && exercise.targetDurationMin != null
+                    ? t('planToday.exerciseCardio', { minutes: exercise.targetDurationMin })
+                    : t('planToday.exerciseSets', {
+                        sets: exercise.targetSets,
+                        min: exercise.targetRepsMin,
+                        max: exercise.targetRepsMax,
                       })}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </section>
-        )}
+                </span>
+              </li>
+            ))}
+          </ol>
+          {draft.adjustments.length > 0 && (
+            <div role="status" className="text-sm">
+              <p className="font-medium">
+                {t('planToday.adjustedTitle', { count: draft.adjustments.length })}
+              </p>
+              <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs">
+                {draft.adjustments.map((a) => (
+                  <li key={`${a.exerciseIndex}-${a.field}`}>
+                    {t('planToday.adjustedItem', {
+                      exercise: exerciseName(draft.workout.exercises[a.exerciseIndex]?.name ?? ''),
+                      field: fieldLabel[a.field],
+                      received: a.received,
+                      // A removed cardio value has nothing in its place.
+                      used: a.used ?? '-',
+                    })}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
 
-        {error && (
-          <p role="alert" className="text-sm text-rose-600">
-            {error}
-          </p>
-        )}
+      {error && (
+        <p role="alert" className="text-sm text-rose-600">
+          {error}
+        </p>
+      )}
 
-        {draft ? (
-          <div className="grid grid-cols-2 gap-3">
-            <Button
-              onClick={plan}
-              disabled={busy}
-              variant="outline"
-              className="min-h-tap w-full text-base"
-            >
-              {planning ? (
-                <Loader2 className="size-5 animate-spin" />
-              ) : (
-                <RefreshCw className="size-5" />
-              )}
-              <span className="ml-2">{t('planToday.regenerate')}</span>
-            </Button>
-            <Button onClick={start} disabled={busy} className="min-h-tap w-full text-base">
-              {starting ? <Loader2 className="size-5 animate-spin" /> : <Play className="size-5" />}
-              <span className="ml-2">{starting ? t('starting') : t('planToday.start')}</span>
-            </Button>
-          </div>
-        ) : (
+      {draft ? (
+        <div className="grid grid-cols-2 gap-3">
           <Button
             onClick={plan}
             disabled={busy}
@@ -263,14 +223,26 @@ export function PlanTodayCard({ gymId }: { gymId: string | null }) {
             {planning ? (
               <Loader2 className="size-5 animate-spin" />
             ) : (
-              <Sparkles className="size-5" />
+              <RefreshCw className="size-5" />
             )}
-            <span className="ml-2">
-              {planning ? t('planToday.planning') : t('planToday.action')}
-            </span>
+            <span>{t('planToday.regenerate')}</span>
           </Button>
-        )}
-      </CardContent>
-    </Card>
+          <Button onClick={start} disabled={busy} className="min-h-tap w-full text-base">
+            {starting ? <Loader2 className="size-5 animate-spin" /> : <Play className="size-5" />}
+            <span>{common('actions.start')}</span>
+          </Button>
+        </div>
+      ) : (
+        <Button
+          onClick={plan}
+          disabled={busy}
+          variant="outline"
+          className="min-h-tap w-full text-base"
+        >
+          {planning ? <Loader2 className="size-5 animate-spin" /> : <Sparkles className="size-5" />}
+          <span>{planning ? t('planToday.planning') : common('actions.generate')}</span>
+        </Button>
+      )}
+    </Fold>
   );
 }

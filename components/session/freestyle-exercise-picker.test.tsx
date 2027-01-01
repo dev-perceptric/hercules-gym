@@ -44,7 +44,7 @@ beforeEach(() => {
 describe('FreestyleExercisePicker (issue #388)', () => {
   it('lists the catalog, favourites first, and filters by search', () => {
     renderPicker();
-    expect(screen.getByText('Add your first exercise')).toBeInTheDocument();
+    expect(screen.getByText('Exercises')).toBeInTheDocument();
     const names = screen.getAllByRole('button').map((button) => button.textContent);
     expect(names).toEqual(['Stationary Bike', 'Bench Press']);
 

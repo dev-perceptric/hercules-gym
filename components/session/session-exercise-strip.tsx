@@ -17,13 +17,16 @@ interface Props {
   startedProgramExerciseIds?: ReadonlySet<string>;
   exerciseProgress?: ReadonlyMap<string, { done: number; target: number }>;
   // Per-exercise rest states for displaying timer badges (issue #542, PR1).
-  exerciseStates?: ReadonlyMap<string, {
-    kind: 'input' | 'rest';
-    endsAt?: number;
-    pausedRemainingMs?: number | null;
-    navigatedImmediately?: boolean;
-    nextExerciseIdx?: number | null;
-  }>;
+  exerciseStates?: ReadonlyMap<
+    string,
+    {
+      kind: 'input' | 'rest';
+      endsAt?: number;
+      pausedRemainingMs?: number | null;
+      navigatedImmediately?: boolean;
+      nextExerciseIdx?: number | null;
+    }
+  >;
   // True when ANY exercise is resting (maintainer review): guards onOpen to prevent timer loss.
   anyResting?: boolean;
   onSelect: (index: number) => void;
@@ -90,7 +93,7 @@ export function SessionExerciseStrip({
 
   return (
     <div
-      className="-mx-4 mt-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="-mx-5 mt-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       role="group"
       aria-label={t('exerciseStripLabel')}
     >
@@ -125,7 +128,7 @@ export function SessionExerciseStrip({
               }`}
             >
               <span
-                className={`relative block h-14 w-[4.5rem] overflow-hidden rounded-md border bg-muted transition-colors sm:h-16 sm:w-20 ${
+                className={`relative block h-14 w-[4.5rem] overflow-hidden rounded-xl border bg-muted transition-colors sm:h-16 sm:w-20 ${
                   isCurrent
                     ? 'border-brand ring-2 ring-brand/35'
                     : 'border-border group-hover:border-brand/50'
@@ -157,73 +160,79 @@ export function SessionExerciseStrip({
                   </span>
                 )}
                 {/* Current exercise indicator when in input mode (issue #542, PR1) */}
-                {isCurrent && !isComplete && (() => {
-                  const state = exerciseStates?.get(programExercise.id);
-                  // Show active indicator only when in input mode (not resting)
-                  if (state?.kind === 'rest') return null;
+                {isCurrent &&
+                  !isComplete &&
+                  (() => {
+                    const state = exerciseStates?.get(programExercise.id);
+                    // Show active indicator only when in input mode (not resting)
+                    if (state?.kind === 'rest') return null;
 
-                  // Also check if blocked by superset transition rest from another exercise
-                  for (const [, otherState] of exerciseStates?.entries() ?? []) {
-                    if (
-                      otherState.kind === 'rest' &&
-                      'navigatedImmediately' in otherState &&
-                      otherState.navigatedImmediately &&
-                      'nextExerciseIdx' in otherState &&
-                      otherState.nextExerciseIdx === index
-                    ) {
-                      return null; // Don't show green dot, timer badge will show instead
-                    }
-                  }
-
-                  // Also check if a superset partner is resting (edge case)
-                  if (programExercise.supersetGroup != null) {
-                    for (const otherPE of exercises) {
+                    // Also check if blocked by superset transition rest from another exercise
+                    for (const [, otherState] of exerciseStates?.entries() ?? []) {
                       if (
-                        otherPE.id !== programExercise.id &&
-                        otherPE.supersetGroup === programExercise.supersetGroup
+                        otherState.kind === 'rest' &&
+                        'navigatedImmediately' in otherState &&
+                        otherState.navigatedImmediately &&
+                        'nextExerciseIdx' in otherState &&
+                        otherState.nextExerciseIdx === index
                       ) {
-                        const partnerState = exerciseStates?.get(otherPE.id);
-                        if (partnerState?.kind === 'rest') {
-                          return null; // Don't show green dot, timer badge will show instead
+                        return null; // Don't show green dot, timer badge will show instead
+                      }
+                    }
+
+                    // Also check if a superset partner is resting (edge case)
+                    if (programExercise.supersetGroup != null) {
+                      for (const otherPE of exercises) {
+                        if (
+                          otherPE.id !== programExercise.id &&
+                          otherPE.supersetGroup === programExercise.supersetGroup
+                        ) {
+                          const partnerState = exerciseStates?.get(otherPE.id);
+                          if (partnerState?.kind === 'rest') {
+                            return null; // Don't show green dot, timer badge will show instead
+                          }
                         }
                       }
                     }
-                  }
-                  return (
-                    <span className="absolute right-1 top-1 flex size-5 items-center justify-center rounded-full bg-green-500 text-white shadow-sm">
-                      <span className="size-2 rounded-full bg-white" aria-hidden />
-                    </span>
-                  );
-                })()}
+                    return (
+                      <span className="absolute right-1 top-1 flex size-5 items-center justify-center rounded-full bg-green-500 text-white shadow-sm">
+                        <span className="size-2 rounded-full bg-white" aria-hidden />
+                      </span>
+                    );
+                  })()}
                 {/* In-progress indicator: started but not current, not resting, not completed */}
-                {!isCurrent && !isComplete && (() => {
-                  const state = exerciseStates?.get(programExercise.id);
-                  const isStarted = startedProgramExerciseIds?.has(programExercise.id);
-                  // Show only if started and not resting
-                  if (!isStarted || state?.kind === 'rest') return null;
+                {!isCurrent &&
+                  !isComplete &&
+                  (() => {
+                    const state = exerciseStates?.get(programExercise.id);
+                    const isStarted = startedProgramExerciseIds?.has(programExercise.id);
+                    // Show only if started and not resting
+                    if (!isStarted || state?.kind === 'rest') return null;
 
-                  // Calculate progress percentage for pie chart
-                  const progress = exerciseProgress?.get(programExercise.id);
-                  const percentage = progress && progress.target > 0
-                    ? (progress.done / progress.target) * 100
-                    : 0;
-                  const degrees = (percentage / 100) * 360;
+                    // Calculate progress percentage for pie chart
+                    const progress = exerciseProgress?.get(programExercise.id);
+                    const percentage =
+                      progress && progress.target > 0 ? (progress.done / progress.target) * 100 : 0;
+                    const degrees = (percentage / 100) * 360;
 
-                  return (
-                    <span
-                      className="absolute right-1 top-1 size-5 rounded-full shadow-sm border-2 border-white dark:border-gray-800"
-                      style={{
-                        background: `conic-gradient(from 0deg, #f97316 0deg, #f97316 ${degrees}deg, #fed7aa ${degrees}deg, #fed7aa 360deg)`
-                      }}
-                      role={progress ? 'img' : undefined}
-                      aria-label={
-                        progress
-                          ? t('summary.setProgress', { done: progress.done, target: progress.target })
-                          : undefined
-                      }
-                    />
-                  );
-                })()}
+                    return (
+                      <span
+                        className="absolute right-1 top-1 size-5 rounded-full border-2 border-white shadow-sm dark:border-gray-800"
+                        style={{
+                          background: `conic-gradient(from 0deg, #f97316 0deg, #f97316 ${degrees}deg, #fed7aa ${degrees}deg, #fed7aa 360deg)`,
+                        }}
+                        role={progress ? 'img' : undefined}
+                        aria-label={
+                          progress
+                            ? t('summary.setProgress', {
+                                done: progress.done,
+                                target: progress.target,
+                              })
+                            : undefined
+                        }
+                      />
+                    );
+                  })()}
                 {/* State indicator badge (issue #542, PR1): timer countdown when resting */}
                 {(() => {
                   // Show timer badge if this exercise is resting OR if another exercise's
@@ -266,38 +275,42 @@ export function SessionExerciseStrip({
                   if (!state || state.kind !== 'rest' || !state.endsAt) return null;
 
                   // Calculate remaining time
-                  const remainingMs = state.pausedRemainingMs ??
-                    Math.max(0, state.endsAt - Date.now());
+                  const remainingMs =
+                    state.pausedRemainingMs ?? Math.max(0, state.endsAt - Date.now());
                   const remainingSec = Math.ceil(remainingMs / 1000);
                   const minutes = Math.floor(remainingSec / 60);
                   const seconds = remainingSec % 60;
-                  const display = minutes > 0
-                    ? `${minutes}:${seconds.toString().padStart(2, '0')}`
-                    : `${seconds}`;
+                  const display =
+                    minutes > 0
+                      ? `${minutes}:${seconds.toString().padStart(2, '0')}`
+                      : `${seconds}`;
 
                   return (
                     <span
                       data-testid="exercise-strip-timer-badge"
-                      className="absolute left-1 top-1 flex items-center gap-1 rounded-full bg-blue-500 pl-1 pr-1.5 py-0.5 text-xs font-medium text-white shadow-sm"
+                      className="absolute left-1 top-1 flex items-center gap-1 rounded-full bg-blue-500 py-0.5 pl-1 pr-1.5 text-xs font-medium text-white shadow-sm"
                       aria-label={t('exerciseResting', { time: display })}
                     >
                       <span className="relative flex size-3 items-center justify-center">
-                        <span className="absolute inset-0 rounded-full border border-white" aria-hidden />
+                        <span
+                          className="absolute inset-0 rounded-full border border-white"
+                          aria-hidden
+                        />
                         {/* Hour hand pointing to 4 (120 degrees) */}
                         <span
-                          className="absolute w-px h-1 bg-white"
+                          className="absolute h-1 w-px bg-white"
                           style={{
                             transformOrigin: 'bottom center',
-                            transform: 'translateY(-0.125rem) rotate(120deg)'
+                            transform: 'translateY(-0.125rem) rotate(120deg)',
                           }}
                           aria-hidden
                         />
                         {/* Minute hand pointing to 12 (0 degrees) */}
                         <span
-                          className="absolute w-px h-1.5 bg-white"
+                          className="absolute h-1.5 w-px bg-white"
                           style={{
                             transformOrigin: 'bottom center',
-                            transform: 'translateY(-0.1875rem) rotate(0deg)'
+                            transform: 'translateY(-0.1875rem) rotate(0deg)',
                           }}
                           aria-hidden
                         />

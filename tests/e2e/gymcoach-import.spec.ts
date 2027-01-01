@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openFold } from './helpers';
 
 // GymCoach native CSV import (issue #270): switch the settings import section
 // to GymCoach, upload a history-export-shaped CSV, check the dry-run preview,
@@ -30,22 +31,19 @@ test('a lifter can preview and confirm a GymCoach CSV import', async ({ page }) 
   expect(registerRes.ok()).toBeTruthy();
 
   await page.goto('/settings');
-  await expect(page.getByText('Import from Strong')).toBeVisible();
+  const section = await openFold(page, 'Import');
 
   // Switch the source to GymCoach CSV: the unit toggle (Strong-only) disappears.
-  await page.getByLabel('Source app').click();
+  await section.getByRole('combobox', { name: 'Import' }).click();
   await page.getByRole('option', { name: 'GymCoach CSV' }).click();
-  await expect(page.getByText('Import from GymCoach')).toBeVisible();
   await expect(page.getByText('Strong weight unit')).not.toBeVisible();
 
   // Upload the file: the dry-run preview appears, nothing imported yet.
-  await page
-    .locator('input[type="file"][accept=".csv,text/csv"]')
-    .setInputFiles({
-      name: 'gymcoach-history.csv',
-      mimeType: 'text/csv',
-      buffer: Buffer.from(GYMCOACH_CSV, 'utf-8'),
-    });
+  await page.locator('input[type="file"][accept=".csv,text/csv"]').setInputFiles({
+    name: 'gymcoach-history.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from(GYMCOACH_CSV, 'utf-8'),
+  });
 
   const preview = page.getByTestId('import-preview');
   await expect(preview).toBeVisible();

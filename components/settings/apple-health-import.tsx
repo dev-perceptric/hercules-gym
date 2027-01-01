@@ -299,7 +299,6 @@ export function AppleHealthImport({ sleep = defaultSleep }: Props) {
         className="hidden"
         onChange={onFilePicked}
       />
-      <p className="text-xs text-muted-foreground">{t('privacy')}</p>
 
       {busy && (
         <div className="space-y-2" role="status" data-testid="apple-health-progress">
@@ -323,7 +322,7 @@ export function AppleHealthImport({ sleep = defaultSleep }: Props) {
       )}
 
       {scan && preview && (
-        <div className="rounded-md border p-3 text-sm" data-testid="import-preview">
+        <div className="" data-testid="import-preview">
           <p className="font-medium">{t('workouts', { count: preview.importable })}</p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             {preview.byExercise.map((row) => (
@@ -350,11 +349,7 @@ export function AppleHealthImport({ sleep = defaultSleep }: Props) {
           {preview.bodyMassImportable > 0 && (
             <label className="mt-3 flex items-center justify-between gap-3">
               <span>{t('bodyMass', { count: preview.bodyMassImportable })}</span>
-              <Switch
-                checked={withBodyMass}
-                onCheckedChange={setWithBodyMass}
-                disabled={busy}
-              />
+              <Switch checked={withBodyMass} onCheckedChange={setWithBodyMass} disabled={busy} />
             </label>
           )}
           <div className="mt-3 flex gap-2">

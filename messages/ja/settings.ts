@@ -1,27 +1,15 @@
 export const settings = {
   title: '設定',
   account: 'アカウント',
-  appearance: '外観',
   session: 'セッション',
-  deviceOnly: 'これらの設定はこの端末にのみ保存されます。',
   vibration: '振動',
-  vibrationDescription: 'セットの記録時とタイマー終了時に振動します。',
   timerSound: 'タイマー終了音',
-  timerSoundDescription: '休憩の終わりに880 Hzの短い音を鳴らします。',
   restFlash: '休憩の終わりに画面を点滅させる',
-  restFlashDescription:
-    '音が聞こえにくい場所でも、休憩の終わりを画面で確認できます。端末で視覚効果の軽減を設定している場合は、点滅せずに色が変わります。',
   readiness: 'コンディションや筋肉痛に応じて提案重量を調整',
-  readinessDescription:
-    '有効にすると、直近のコンディション記録に応じて提案重量を据え置くか、下げます。無効にすると、プログラムに沿って重量を調整します。',
-  plateCalculator: 'プレート計算',
-  plateCalculatorDescription:
-    'ジムを選んでいない場合にプレート計算で使う、バーの重量と片側のプレートです。使用する重量単位で入力してください。',
   equipment: '器具（{unit}）',
   barWeight: 'バーの重量（{unit}）',
   platesPerSide: '片側のプレート（{unit}）',
   platesPlaceholder: '例：25, 20, 15, 10, 5, 2.5, 1.25',
-  platesHint: '重量はコンマと空白で区切ってください。',
   gyms: {
     title: 'ジムと器具',
     description:
@@ -34,9 +22,6 @@ export const settings = {
     dumbbells: 'ダンベル（kg）',
     plates: 'プレートの重量（kg、片側）',
     bars: 'バーの重量（kg）',
-    exerciseAvailability: '種目とマシン',
-    exerciseAvailabilityDescription:
-      '使えない器具を指定してください。マシンやケーブルでは、選べる重量を任意で登録できます。',
     searchExercises: '種目を検索',
     available: '利用可',
     machineWeights: '選べる重量（kg）',
@@ -68,11 +53,7 @@ export const settings = {
     weeklyFrequencyLabel: '週あたりのセッション数',
     weeklyFrequencyRange: '1〜14で入力してください。',
     unit: '重量の単位',
-    unitDescription:
-      '重量の表示と入力の単位を変更します。データはkgで保存するため、単位を変えても過去の記録は変わりません。',
     effortScale: '強度の指標',
-    effortScaleDescription:
-      '強度の表示と入力に使う指標を変更します。セットは余力回数で保存するため（RPE = 10 − RIR）、切り替えても過去の記録は変わりません。',
     effortRir: 'RIR（余力回数）',
     effortRpe: 'RPE（自覚的運動強度）',
     notSet: '未設定',
@@ -90,8 +71,6 @@ export const settings = {
     kilograms: 'キログラム（kg）',
     pounds: 'ポンド（lb）',
     distanceUnit: '距離の単位',
-    distanceUnitDescription:
-      '有酸素運動の距離、ペース、速度の表示と入力に使う単位を変更します。距離はメートルで保存するため、過去の記録は変わりません。自動設定では、ポンドならマイル、キログラムならキロメートルを使います。',
     distanceAuto: '自動（重量の単位に従う）',
     kilometers: 'キロメートル（km）',
     miles: 'マイル（mi）',
@@ -124,10 +103,6 @@ export const settings = {
     importFailed: '取り込みに失敗しました。',
     confirm: '取り込みを確定',
     previewOf: '{file}のプレビュー',
-    cardioTitle: '{kind}のアクティビティを取り込む',
-    appTitle: '{app}から取り込む',
-    cardioDescription: '有酸素運動の取り込み方法：{hint}。内容を確認してから確定してください。',
-    appDescription: '{app}の履歴の取り込み方法：{hint}。内容を確認してから確定してください。',
     activitiesSummary:
       '{count, plural, other {#件}}を取り込む{skipped, plural, =0 {} other { · 対象外#件}}',
     possibleDuplicate: '重複の可能性あり',
@@ -213,7 +188,8 @@ export const settings = {
       duplicates: '記録済みのアクティビティ{count, plural, other {#件}}を除外します',
       withoutFile:
         'ファイルがないアクティビティ（Stravaで手入力）{count, plural, other {#件}}を除外します',
-      unsupported: 'Hercules Gymが対応していない形式のファイル{count, plural, other {#件}}を除外します',
+      unsupported:
+        'Hercules Gymが対応していない形式のファイル{count, plural, other {#件}}を除外します',
       tooLarge: '5 MBを超えるファイル{count, plural, other {#件}}を除外します',
       unreadableFiles: '読み取れなかったファイル{count, plural, other {#件}}を除外します',
       skippedFiles: '取り込み対象外のファイル',
@@ -229,8 +205,6 @@ export const settings = {
     created: 'MCP接続を作成しました。',
     createError: 'MCP接続を作成できませんでした。',
     permissions: '保存データの変更権限',
-    permissionsDescription:
-      '読み取りは常に許可されます。この接続で変更を許可する項目を選んでください。変更の前にエージェントが確認を求めます。権限を変える場合は、新しい接続を作成してください。',
     scopes: {
       programsWrite: {
         name: 'プログラム',
@@ -256,7 +230,6 @@ export const settings = {
     copied: '接続用URLをコピーしました。',
     copy: '接続用URLをコピー',
     activeKeys: '有効な接続',
-    noKeys: 'MCP接続がありません。',
     grants: '変更可能：{scopes}',
     readOnly: '読み取り専用',
     lastUsed: '最終使用：{date}',

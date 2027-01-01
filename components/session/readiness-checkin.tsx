@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { HeartPulse } from 'lucide-react';
+import { Check, ChevronDown, HeartPulse } from 'lucide-react';
 import { toast } from 'sonner';
 import type { MuscleGroup } from '@/lib/prisma-client';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Fold } from '@/components/shared/headings';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -28,9 +28,9 @@ const MUSCLE_GROUPS = Object.keys(muscleGroupMessageKeys) as MuscleGroup[];
 
 export function ReadinessCheckin() {
   const t = useTranslations('session.readiness');
+  const headings = useTranslations('headings');
   const exerciseT = useTranslations('exercises');
   const common = useTranslations('common');
-  const [open, setOpen] = useState(false);
   const [readiness, setReadiness] = useState<number | null>(null);
   const [sleepQuality, setSleepQuality] = useState<number | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -87,7 +87,6 @@ export function ReadinessCheckin() {
       }
       toast.success(t('saved'));
       setSaved(true);
-      setOpen(false);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : t('saveError'));
     } finally {
@@ -95,99 +94,57 @@ export function ReadinessCheckin() {
     }
   }
 
-  if (!open) {
-    return (
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        className="self-start"
-        onClick={() => setOpen(true)}
-      >
-        <HeartPulse className="size-4" />
-        <span className="ml-2">
-          {saved ? t('update') : t('open')}
-        </span>
-      </Button>
-    );
-  }
-
   return (
-    <Card>
-      <CardHeader className="pb-2">
-        <h2 className="text-base font-semibold">{t('title')}</h2>
-        <p className="text-xs text-muted-foreground">
-          {t('description')}
-        </p>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <ScaleRow label={t('overall')} value={readiness} onChange={setReadiness} />
-        <ScaleRow label={t('sleep')} value={sleepQuality} onChange={setSleepQuality} />
+    <Fold
+      icon={HeartPulse}
+      title={headings('recovery')}
+      value={saved ? <Check className="size-5 text-brand" aria-label={t('saved')} /> : null}
+    >
+      <ScaleRow label={headings('energy')} value={readiness} onChange={setReadiness} />
+      <ScaleRow label={headings('sleep')} value={sleepQuality} onChange={setSleepQuality} />
 
-        {!detailsOpen ? (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="self-start"
-            onClick={() => setDetailsOpen(true)}
-          >
-            {t('details')}
-          </Button>
-        ) : (
-          <div className="flex flex-col gap-4 border-t pt-4">
-            <div className="space-y-2">
-              <Label className="text-xs uppercase tracking-wide text-muted-foreground">
-                {t('soreness')}
-              </Label>
-              <p className="text-xs text-muted-foreground">
-                {t('sorenessDescription')}
-              </p>
-              <div className="flex flex-col gap-3">
-                {MUSCLE_GROUPS.map((group) => (
-                  <SorenessRow
-                    key={group}
-                    label={exerciseT(`muscleGroups.${muscleGroupMessageKeys[group]}`)}
-                    value={soreness[group] ?? null}
-                    onChange={(v) => setSorenessFor(group, v)}
-                  />
-                ))}
-              </div>
-            </div>
-            <div className="space-y-2">
-              <Label
-                htmlFor="readiness-note"
-                className="text-xs uppercase tracking-wide text-muted-foreground"
-              >
-                {t('note')}
-              </Label>
-              <Textarea
-                id="readiness-note"
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                maxLength={500}
-                rows={3}
-                placeholder={t('notePlaceholder')}
-              />
+      {!detailsOpen ? (
+        <Button
+          type="button"
+          variant="ghost"
+          className="-ml-5 self-start"
+          onClick={() => setDetailsOpen(true)}
+        >
+          {headings('soreness')}
+          <ChevronDown aria-hidden />
+        </Button>
+      ) : (
+        <div className="flex flex-col gap-8">
+          <div className="space-y-2">
+            <Label>{headings('soreness')}</Label>
+            <div className="flex flex-col gap-3">
+              {MUSCLE_GROUPS.map((group) => (
+                <SorenessRow
+                  key={group}
+                  label={exerciseT(`muscleGroups.${muscleGroupMessageKeys[group]}`)}
+                  value={soreness[group] ?? null}
+                  onChange={(v) => setSorenessFor(group, v)}
+                />
+              ))}
             </div>
           </div>
-        )}
-
-        <div className="flex justify-end gap-2">
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={() => setOpen(false)}
-            disabled={saving}
-          >
-            {t('skip')}
-          </Button>
-          <Button type="button" onClick={submit} disabled={saving}>
-            {saving ? common('actions.saving') : t('save')}
-          </Button>
+          <div className="space-y-2">
+            <Label htmlFor="readiness-note">{headings('note')}</Label>
+            <Textarea
+              id="readiness-note"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              maxLength={500}
+              rows={3}
+            />
+          </div>
         </div>
-      </CardContent>
-    </Card>
+      )}
+
+      <Button type="button" onClick={submit} disabled={saving} className="h-14 text-base">
+        {saving ? common('actions.saving') : common('actions.save')}
+      </Button>
+    </Fold>
   );
 }
 
@@ -202,9 +159,7 @@ function ScaleRow({
 }) {
   return (
     <div className="space-y-2">
-      <Label className="text-xs uppercase tracking-wide text-muted-foreground">
-        {label}
-      </Label>
+      <Label>{label}</Label>
       <div className="grid grid-cols-5 gap-2">
         {SCALE.map((n) => (
           <Button

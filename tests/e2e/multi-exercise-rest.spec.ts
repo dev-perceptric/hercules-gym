@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { openFold } from './helpers';
 
 // Multi-exercise independent rest timers (issue #542, PR1): each exercise tracks
 // its own rest timer independently. Switching between exercises preserves all
@@ -93,6 +94,7 @@ test('switches between exercises preserving rest timers', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'E2E Multi Ex 1' })).toBeVisible();
 
   // Log set on exercise 1 to trigger rest
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('100x10@2');
   await page.getByRole('button', { name: /log the set/i }).click();
 
@@ -112,7 +114,7 @@ test('switches between exercises preserving rest timers', async ({ page }) => {
 
   // Verify we switched to exercise 2 (quick entry visible, no rest timer)
   await expect(page.getByRole('heading', { name: 'E2E Multi Ex 2' })).toBeVisible();
-  await expect(page.getByLabel('Quick entry')).toBeVisible();
+  await expect(page.getByRole('button', { name: /log the set/i })).toBeVisible();
   await expect(page.getByTestId('rest-timer')).not.toBeVisible();
 
   // Verify exercise 1 has timer badge on strip showing remaining time
@@ -120,6 +122,7 @@ test('switches between exercises preserving rest timers', async ({ page }) => {
   await expect(ex1Badge.getByTestId('exercise-strip-timer-badge')).toBeVisible();
 
   // Log set on exercise 2
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('50x12@2');
   await page.getByRole('button', { name: /log the set/i }).click();
 
@@ -227,6 +230,7 @@ test('does not auto-navigate when timer expires on non-viewed exercise', async (
   await expect(page.getByRole('heading', { name: 'E2E Auto Nav Ex 1' })).toBeVisible();
 
   // Log set on ex 1 -> 15s rest
+  await openFold(page, 'More');
   await page.getByLabel('Quick entry').fill('100x10@2');
   await page.getByRole('button', { name: /log the set/i }).click();
 
@@ -247,14 +251,14 @@ test('does not auto-navigate when timer expires on non-viewed exercise', async (
 
   // Still viewing ex 3 (no jump to ex 2, the exercise ex 1's rest pointed at)
   await expect(page.getByRole('heading', { name: 'E2E Auto Nav Ex 3' })).toBeVisible();
-  await expect(page.getByLabel('Quick entry')).toBeVisible();
+  await expect(page.getByRole('button', { name: /log the set/i })).toBeVisible();
 
   // Switch back to ex 1
   await ex1Button.click();
 
   // Verify ex 1 is in input mode (timer expired silently)
   await expect(page.getByRole('heading', { name: 'E2E Auto Nav Ex 1' })).toBeVisible();
-  await expect(page.getByLabel('Quick entry')).toBeVisible();
+  await expect(page.getByRole('button', { name: /log the set/i })).toBeVisible();
   await expect(page.getByTestId('rest-timer')).not.toBeVisible();
 
   // Badge should be gone too

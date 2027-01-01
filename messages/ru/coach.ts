@@ -4,39 +4,26 @@ import type { MessageShape } from '@/i18n/message-types';
 export const coach = {
   title: 'Тренер',
   description: 'Еженедельный разбор тренировок с ИИ.',
-  chatTitle: 'Чат',
-  chatDescription: 'Обсудите тренировки с ИИ-тренером, который видит ваши данные.',
   conversation: 'Диалог',
   client: {
     generating: 'Генерация (10-20 с)...',
-    request: 'Запросить недельный разбор',
     empty: 'Разборов пока нет. Создайте первый выше.',
     unknownError: 'Неизвестная ошибка',
     tooManyDebriefs: 'Вы запросили слишком много разборов. Попробуйте позже.',
     keyMissing: 'Не задан ключ {provider}',
-    keySetup: 'Укажите {variable} в файле .env, чтобы включить тренера.',
     applied: 'Применено',
-    debriefFrom: 'Разбор от {date}',
     weekOf: 'Неделя от {date}',
   },
   chat: {
-    apiKey: 'Укажите {variable} в файле .env, чтобы включить чат.',
     liveSession: 'Текущая тренировка прикреплена.',
     new: 'Новый',
     placeholder: 'Напишите тренеру...',
     send: 'Отправить',
-    liveSessionDescription:
-      'Тренер видит уже записанные подходы и цели программы для этой тренировки.',
-    emptySession:
-      'Вопрос во время тренировки? Спросите о следующем подходе, неподходящем весе или замене упражнения.',
     empty:
       'Спросите, как преодолеть плато, настроить объём, прогрессию, восстановление или нагрузку при травме.',
-    advisory:
-      'Чат даёт советы, но не изменяет ваши данные. Вносите изменения сами на странице «Программы» или из еженедельного разбора.',
   },
   context: {
     title: 'Что видит тренер',
-    teaser: 'Контекст, используемый для каждого разбора. Нажмите, чтобы раскрыть.',
     history: 'История тренировок',
     goals: 'Цели',
     achieved: 'достигнута',
@@ -51,8 +38,7 @@ export const coach = {
     stalled: 'Без прогресса: {names}.',
     noStalled: 'Упражнений без прогресса не обнаружено.',
     deloadActive: 'Идёт плановая неделя разгрузки.',
-    deloadRecommended:
-      'Рекомендована разгрузка{reasons, select, none {.} other {: {reasons}.}}',
+    deloadRecommended: 'Рекомендована разгрузка{reasons, select, none {.} other {: {reasons}.}}',
     noDeload: 'Разгрузка не требуется.',
     conditioningSummary:
       'На этой неделе: {minutes} мин{km, select, none {} other { · {km} км}} · {sessions, plural, one {# тренировка} few {# тренировки} many {# тренировок} other {# тренировки}} (цель {target} мин/нед.)',

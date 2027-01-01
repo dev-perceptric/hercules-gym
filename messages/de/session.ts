@@ -2,28 +2,11 @@ import { session as english } from '../en/session';
 import type { MessageShape } from '@/i18n/message-types';
 
 export const session = {
-  startTitle: 'Einheit starten',
-  activeProgram: 'Aktives Programm: {name}',
-  noActiveProgram: 'Kein aktives Programm',
-  noActiveProgramDescription: 'Aktiviere ein Programm, damit du eine Einheit starten kannst.',
-  viewPrograms: 'Programme ansehen',
-  noSession: 'Keine Einheit in diesem Programm',
-  noSessionDescription: 'Füge mindestens eine Einheit mit Übungen hinzu, bevor du startest.',
-  configureProgram: 'Programm konfigurieren',
-  startThis: 'Diese Einheit starten',
-  startEmpty: 'Leere Einheit starten',
-  startEmptyDescription:
-    'Kein Programm nötig. Füge beim Training Übungen aus deinem Katalog hinzu.',
-  freestyleSession: 'Freie Einheit',
-  freestyleEmptyTitle: 'Füge deine erste Übung hinzu',
-  freestyleEmptyDescription:
-    'Wähle eine Übung, um mit dem Eintragen zu beginnen. Weitere fügst du über das Übungsmenü hinzu.',
   freestyleDiscard: 'Diese leere Einheit verwerfen',
   freestyleDiscardError: 'Die Einheit konnte nicht verworfen werden.',
   freestyleDiscardConfirm: 'Diese Einheit verwerfen? Es ist nichts darin eingetragen.',
   freestyleLoggedSets:
     '{count, plural, one {# Satz ist} other {# Sätze sind}} in dieser Einheit bereits eingetragen. Beende sie, um sie in der Zusammenfassung zu sehen.',
-  starting: 'Startet...',
   startError: 'Einheit konnte nicht gestartet werden.',
   planToday: {
     title: 'Heutige Einheit für mich planen',
@@ -46,22 +29,17 @@ export const session = {
     noAvailableExercise:
       'Keine Übung aus deinem Katalog ist in diesem Gym verfügbar. Wähle ein anderes Gym oder prüfe seine Ausstattung in den Einstellungen.',
     rateLimited: 'Zu viele Anfragen. Bitte warte einen Moment.',
-    previewDescription: 'Erst beim Start dieser Einheit wird etwas gespeichert.',
     start: 'Diese Einheit starten',
     regenerate: 'Neu erstellen',
     exerciseSets: '{sets} x {min}-{max} Wdh.',
     exerciseCardio: '{minutes} Min.',
     adjustedTitle:
       '{count, plural, one {# Wert angepasst} other {# Werte angepasst}}, damit sie in die erlaubten Bereiche passen',
-    adjustedDescription:
-      'Die KI hat Werte geliefert, die Hercules Gym nicht akzeptiert. Jeder wurde auf den nächsten erlaubten Wert gesetzt, nie auf eine schwerere Vorgabe.',
     adjustedItem: '{exercise} - {field}: {received} → {used}',
     notInGym:
       'Eine Übung dieser Einheit ist in diesem Studio nicht mehr verfügbar. Erstelle die Einheit neu.',
   },
   trainingGym: 'Gym für diese Einheit',
-  trainingGymDescription:
-    'Das ausgewählte Inventar bleibt an dieses Workout gebunden, auch wenn du später das Gym wechselst.',
   noExercises: 'Keine Übungen in dieser Einheit.',
   exerciseProgress: 'Übung {current}/{total} · {name}',
   exerciseStripLabel: 'Workout-Übungen',
@@ -70,6 +48,7 @@ export const session = {
   superset: 'Supersatz {label}',
   deloadWeek: 'Deload-Woche',
   quit: 'Ohne Abschluss beenden',
+  editSets: 'Sätze bearbeiten',
   askCoach: 'Coach fragen',
   previous: 'Zurück',
   next: 'Weiter',
@@ -96,7 +75,6 @@ export const session = {
     skip: 'Überspringen',
   },
   autoregulation: {
-    nextSet: 'Automatischer nächster Satz',
     reasons: {
       'hold-load': 'Der vorherige Satz entsprach dem Ziel; behalte das gleiche Gewicht.',
       'adjust-reps':
@@ -110,19 +88,11 @@ export const session = {
   },
   returnToTraining: {
     title: 'Wiedereinstieg',
-    exerciseReintro:
-      'Diese Übung wurde zuletzt vor {days} Tagen durchgeführt. Muskelbereitschaft aus anderen Bewegungen stellt die übungsspezifische Koordination nicht vollständig wieder her.',
-    recentReturnAfterGap:
-      'Die letzte Einheit war kürzlich, aber sie folgte einer {days}-Tage-Lücke, daher bleibt die Rückkehr-Kalibrierung aktiv.',
-    muscleReintro:
-      'Der primäre Muskel hatte mehr als sechs Wochen keine aufgezeichneten Arbeitssätze. Volumen und Anstrengung sind für diese Einheit reduziert.',
     targets: 'Sätze heute: {sets}. Ziel-{scale}: {value}.',
     startWeight: 'Konservatives Startgewicht: {weight}.',
     bodyweightStart: 'Beginne mit Körpergewicht und keinem zusätzlichen Gewicht.',
     chooseLoad: 'Wähle ein bewusst leichtes Kalibrierungsgewicht für den ersten Satz.',
     ceiling: 'Überschreite heute nicht die historiebasierte Obergrenze: {weight}.',
-    calibrate:
-      'Zeichne ein ehrliches {scale} nach dem ersten Satz auf. Die Empfehlung für den nächsten Satz passt sich dem Ergebnis an.',
   },
   readiness: {
     open: 'Bereitschafts-Check-in (optional)',
@@ -130,14 +100,10 @@ export const session = {
     title: 'Wie erholt fühlst du dich?',
     description:
       'Optional. Bewerte 1 (niedrig) bis 5 (hoch); der Coach nutzt es zur Autoregulation.',
-    overall: 'Gesamtbereitschaft',
     sleep: 'Schlafqualität',
     details: 'Muskelkater / Notiz hinzufügen (optional)',
     soreness: 'Muskelkater pro Muskel',
-    sorenessDescription:
-      'Bewerte nur Muskelgruppen mit Kater (1 = frisch, 5 = starker Muskelkater). Tippe die gleiche Bewertung erneut an, um sie zu löschen.',
     note: 'Notiz',
-    notePlaceholder: 'Irgendetwas, das der Coach wissen sollte (optional).',
     rateBoth: 'Bewerte zuerst Bereitschaft und Schlaf.',
     invalid: 'Check-in-Eingabe ist ungültig.',
     saved: 'Check-in gespeichert. Der Coach wird es berücksichtigen.',
@@ -152,7 +118,6 @@ export const session = {
     cardioExample: 'z.B. 5k in 25 Minuten gelaufen',
     parsing: 'Analysiert...',
     parse: 'Mit AI analysieren',
-    parseHelp: 'Füllt die Felder unten zur Überprüfung; es loggt niemals automatisch einen Satz.',
     parseError: 'Konnte das nicht analysieren. Versuch die Kurzform (z.B. 100x8@9).',
     duration: 'Dauer (mm:ss)',
     durationExample: 'z.B. 12:30 oder 12.30',
@@ -182,7 +147,6 @@ export const session = {
     dropSet: 'Drop-Satz',
     warmup: 'Aufwärmen',
     note: 'Schnelle Notiz (optional)',
-    notePlaceholder: 'z.B. Handgelenksschmerz, Gewicht mittendrin reduziert, fühlte sich leicht an',
     logSet: 'Satz loggen',
     decreaseReps: '-1 Wiederholung',
     increaseReps: '+1 Wiederholung',
@@ -194,15 +158,12 @@ export const session = {
     minutes: '{count} Min',
     sets: 'Sätze',
     volume: 'Volumen',
-    volumeFormula: 'Volumen = Σ (Gewicht × Wdh.), {reps} Wdh. gesamt.',
     records: 'Persönliche Rekorde dieser Einheit',
-    bests: 'Neue Bestleistungen verglichen mit deiner letzten Einheit',
     heaviest: 'schwerstes Gewicht',
     bestOneRm: 'bestes geschätztes 1RM',
     exercises: 'Übungen',
     exerciseProgress: 'Fortschritt pro Übung',
     note: 'Einheitsnotiz (optional)',
-    notePlaceholder: 'Gesamteindruck, Schmerz, Punkte zum Arbeiten...',
     noteSaveError: 'Notizen konnten nicht gespeichert werden.',
     setProgress: '{done}/{target} Sätze',
     maxWeight: ' · max {weight}',
@@ -230,7 +191,6 @@ export const session = {
       'Nur Vorschläge. Logge Aufwärmsätze mit dem Aufwärm-Toggle. Gewichte werden auf ladbare Scheiben abgerundet.',
   },
   setsList: {
-    noneDuringRest: 'Noch keine Sätze. Nach der Pause kannst du Satz {number} loggen.',
     set: 'Satz {number}',
     warmup: ' (Aufwärmen)',
     drop: ' (Drop)',
@@ -238,7 +198,6 @@ export const session = {
     note: 'Notiz',
     delete: 'Satz löschen',
     current: 'Satz {number} · läuft',
-    upcoming: 'Satz {number} · ausstehend',
     weightPr: 'Gewichts-PR',
     oneRmPr: 'e1RM-PR',
     weightPrTitle: 'Schwerstes Gewicht seit deiner letzten Einheit',
@@ -334,18 +293,13 @@ export const session = {
     actions: 'Übungsaktionen',
     notAvailable: 'In diesem Gym nicht verfügbar',
     cardioPrescription: '{sets, plural, one {# Satz} other {# Sätze}} · Pause {seconds}s',
-    cardioTarget: 'Ziel: {target}',
     strengthPrescription:
       '{sets} Sätze × {reps} Wdh. · {effort} · Pause {seconds}s{tempo, select, none {} other { · Tempo {tempo}}}',
-    lastSession: 'Letzte Einheit ({date})',
     lastDone:
       '{days, plural, =0 {Zuletzt heute gemacht} =1 {Zuletzt gestern gemacht} other {Zuletzt vor # Tagen gemacht}}',
     lastDoneNever: 'Noch nie zuvor gemacht',
     bodyweightReps: '{reps} Wdh. Körpergewicht',
-    weightedReps: '{weight} × {reps} Wdh.',
-    suggestion: 'Vorschlag:',
     bodyweight: 'Körpergewicht',
-    suggestionHelp: 'Wie der Vorschlag berechnet wird',
     notes: 'Notizen / Mind-Muscle-Cue',
     readiness: {
       planned: 'Leichter - geplante Deload-Woche',
@@ -357,12 +311,6 @@ export const session = {
     help: {
       progression:
         'Alle Arbeitssätze erreichten {reps} Wdh. bei {weight}: Gewicht erhöht sich um {delta} und Wiederholungen kehren zum Boden des Bereichs zurück.',
-      readinessHold:
-        'Regeneration ist niedrig, daher bleibt das Gewicht heute bei {weight}. Pushe die Wiederholungen, nicht das Gewicht.',
-      readinessDeload:
-        'Regeneration ist sehr niedrig, daher sinkt das Gewicht von {weight} für eine leichtere Einheit.',
-      plannedDeload:
-        'Dies ist eine geplante Deload-Woche, daher ist das Gewicht etwa 10% leichter als {weight}.',
       hold: 'Behalte das gleiche Gewicht und schlage deine Wiederholungen. Erhöhe, nachdem alle Sätze {reps} Wdh. erreichen.',
     },
   },

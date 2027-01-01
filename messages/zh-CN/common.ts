@@ -126,11 +126,14 @@ export const common = {
     invalidKey: 'AI 服务商拒绝了 API 密钥。请检查 .env 中的 {variable} 并重启。',
     quota: 'AI 服务商拒绝了请求：已达到速率限制或额度已用完。请稍后重试，或检查服务商账户的额度。',
     model: 'AI 服务商拒绝了请求。请检查 {variable} 中的模型名称，或换一个模型。',
-    invalidOutput: 'AI 模型已回答，但回答无法使用（不是有效的 JSON，或数值超出允许范围）。请重试，或换一个能力更强的模型。',
+    invalidOutput:
+      'AI 模型已回答，但回答无法使用（不是有效的 JSON，或数值超出允许范围）。请重试，或换一个能力更强的模型。',
     outage: 'AI 服务商暂时不可用，请稍后重试。',
     timeout: 'AI 服务商未及时响应，请重试。',
-    timeoutWithVariable: 'AI 服务商未及时响应，请重试；较慢的模型可能需要更长的超时时间：请调高 {variable}（毫秒）。',
-    timeoutUpstream: 'AI 模型前面的网关或代理已停止等待回答。请重试，或调高该网关或模型服务器的超时时间。',
+    timeoutWithVariable:
+      'AI 服务商未及时响应，请重试；较慢的模型可能需要更长的超时时间：请调高 {variable}（毫秒）。',
+    timeoutUpstream:
+      'AI 模型前面的网关或代理已停止等待回答。请重试，或调高该网关或模型服务器的超时时间。',
     connection: '无法连接 AI 服务商。请检查模型服务器是否在运行，以及应用能否访问它的地址。',
     truncated: 'AI 的回答被截断：模型的输出令牌已用完。请调高 {variable} 或重试。',
     notConfigured: 'AI 服务商配置不正确。请检查 .env 中的 {variable} 并重启。',

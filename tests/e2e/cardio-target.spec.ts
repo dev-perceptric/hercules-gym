@@ -107,7 +107,7 @@ test('a cardio exercise is prescribed by duration and distance in a program', as
   expect(sessionRes.ok()).toBeTruthy();
   const session = await sessionRes.json();
   await page.goto(`/session/${session.id}`);
-  await expect(page.getByText('Target: 20 min · 5 km')).toBeVisible();
+  await expect(page.getByText('20 min · 5 km')).toBeVisible();
   await expect(page.locator('#cardio-duration')).toHaveValue('20:00');
   await expect(page.locator('#cardio-distance')).toHaveValue('5');
 });

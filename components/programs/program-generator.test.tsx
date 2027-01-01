@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { screen, fireEvent, waitFor } from '@testing-library/react';
+import { openFolds, renderOpen as render } from '@/components/shared/test-folds';
 import { ProgramGenerator } from './program-generator';
 import { EffortScaleProvider } from '@/components/shared/effort-scale-provider';
 import { DistanceUnitProvider } from '@/components/shared/distance-unit-provider';
@@ -48,12 +49,13 @@ async function renderDraft(scale: 'RIR' | 'RPE') {
     target: { value: 'Hypertrophy, four sessions a week' },
   });
   fireEvent.click(screen.getByRole('button', { name: 'Generate' }));
-  await screen.findByText('Review and edit');
+  await screen.findByRole('button', { name: 'Save' });
+  openFolds();
   return fetchMock;
 }
 
 async function savedRir(fetchMock: ReturnType<typeof vi.fn>): Promise<unknown> {
-  fireEvent.click(screen.getByRole('button', { name: 'Create program' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
   await waitFor(() =>
     expect(fetchMock.mock.calls.some((c) => c[0] === '/api/programs/build')).toBe(true),
   );
@@ -257,7 +259,8 @@ describe('ProgramGenerator generation recovery', () => {
 
   it('shows no notice when nothing was adjusted', async () => {
     generateWith({ program, adjustments: [] });
-    await screen.findByText('Review and edit');
+    await screen.findByRole('button', { name: 'Save' });
+    openFolds();
     expect(screen.queryByRole('status')).toBeNull();
   });
 
@@ -328,12 +331,13 @@ describe('ProgramGenerator cardio prescription', () => {
       target: { value: 'Hypertrophy with a treadmill finisher' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Generate' }));
-    await screen.findByText('Review and edit');
+    await screen.findByRole('button', { name: 'Save' });
+    openFolds();
     return fetchMock;
   }
 
   async function savedTreadmill(fetchMock: ReturnType<typeof vi.fn>) {
-    fireEvent.click(screen.getByRole('button', { name: 'Create program' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     await waitFor(() =>
       expect(fetchMock.mock.calls.some((c) => c[0] === '/api/programs/build')).toBe(true),
     );
@@ -413,7 +417,9 @@ describe('ProgramGenerator cardio prescription', () => {
       },
     ]);
     const notice = screen.getByRole('status');
-    expect(notice.textContent).toContain('Upper A / Treadmill - Target RPE (1-10, optional): 12 → 10');
+    expect(notice.textContent).toContain(
+      'Upper A / Treadmill - Target RPE (1-10, optional): 12 → 10',
+    );
     expect(notice.textContent).toContain(
       'Upper A / Treadmill - Resistance level (optional): 0 → -',
     );

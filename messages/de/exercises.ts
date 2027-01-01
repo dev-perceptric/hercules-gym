@@ -3,14 +3,9 @@ import type { MessageShape } from '@/i18n/message-types';
 
 export const exercises = {
   title: 'Übungskatalog',
-  savedCount:
-    '{count, plural, =0 {Keine Übungen gespeichert.} one {# Übung gespeichert.} other {# Übungen gespeichert.}}',
   search: 'Übungen nach Namen suchen',
   emptyTitle: 'Keine Übungen',
-  emptyDescription: 'Der Katalog ist leer. Füge deine erste Übung hinzu, damit du sie in einem Programm verwenden kannst.',
   noMatchTitle: 'Keine passenden Übungen',
-  noMatchDescription: 'Keine Übung passt zu "{query}". Versuch eine andere Suche.',
-  restSeconds: 'Pause {seconds}s',
   editTitle: 'Übung bearbeiten',
   addTitle: 'Übung hinzufügen',
   formDescription: 'Gib Namen, Muskelgruppe und Kategorie ein.',
@@ -90,9 +85,6 @@ export const exercises = {
       'Speichere ein Gym mit seiner Ausrüstung, um nur die Übungen zu sehen, die du dort machen kannst.',
     manageGyms: 'Gyms und Ausrüstung',
     clear: 'Filter zurücksetzen',
-    noResultsTitle: 'Keine Übung passt zu diesen Filtern',
-    noResultsDescription:
-      'Nichts im Katalog passt gleichzeitig zur Suche, zu den Muskeln und zur Ausrüstung des Gyms.',
     resultCount:
       '{count, plural, =0 {Keine Übung angezeigt.} one {# Übung angezeigt.} other {# Übungen angezeigt.}}',
   },

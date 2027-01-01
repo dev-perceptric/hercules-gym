@@ -2,21 +2,6 @@ import { dashboard as english } from '../en/dashboard';
 import type { MessageShape } from '@/i18n/message-types';
 
 export const dashboard = {
-  activeSession: '正在进行的训练',
-  sessionFallback: '训练',
-  startedOn: '{name} 开始于 {date}',
-  resumeSession: '继续训练',
-  noActiveProgram: '暂无启用的训练计划',
-  noActiveProgramDescription: '请先启用一个训练计划，再开始训练。',
-  viewPrograms: '查看训练计划',
-  emptyProgram: '空训练计划',
-  emptyProgramDescription: '{name} 尚未配置训练内容。',
-  configureProgram: '配置训练计划',
-  startSession: '开始训练',
-  startEmpty: '开始空白训练',
-  activeProgram: '当前训练计划：{name}',
-  chooseSession: '选择训练',
-  programSessions: '计划中的训练',
   insight: {
     deloadTitle: '可能需要安排恢复',
     stalledTitle: '{count, plural, other {有 # 个动作的训练表现停滞}}',

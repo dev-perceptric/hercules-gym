@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import userEvent from '@testing-library/user-event';
 import { ExerciseGoalCard } from './exercise-goal-card';
 
@@ -54,7 +55,7 @@ describe('ExerciseGoalCard', () => {
     renderCard();
     expect(screen.getByText(/target: 100 kg x 5 reps/i)).toBeInTheDocument();
     // 105 / 116.67 = 90%.
-    expect(screen.getByText(/90% of the target/i)).toBeInTheDocument();
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '90');
     expect(screen.queryByText('Achieved')).not.toBeInTheDocument();
   });
 
@@ -65,18 +66,17 @@ describe('ExerciseGoalCard', () => {
 
   it('offers to set a goal when none exists', () => {
     renderCard({ goal: null });
-    expect(screen.getByText(/no goal set for this exercise/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Set a goal' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Add' })).toBeInTheDocument();
   });
 
   it('posts the goal in kg, converting from the display unit (lb)', async () => {
     const user = userEvent.setup();
     renderCard({ goal: null, unit: 'LB' });
 
-    await user.click(screen.getByRole('button', { name: 'Set a goal' }));
+    await user.click(screen.getByRole('button', { name: 'Add' }));
     await user.type(screen.getByLabelText(/target load/i), '225');
     await user.type(screen.getByLabelText(/target reps/i), '5');
-    await user.click(screen.getByRole('button', { name: 'Save goal' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
 
     const [url, init] = lastFetchCall(fetchMock);
     expect(url).toBe('/api/goals');
@@ -108,8 +108,8 @@ describe('ExerciseGoalCard', () => {
     const user = userEvent.setup();
     renderCard({ goal: null });
 
-    await user.click(screen.getByRole('button', { name: 'Set a goal' }));
-    await user.click(screen.getByRole('button', { name: 'Save goal' }));
+    await user.click(screen.getByRole('button', { name: 'Add' }));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -118,7 +118,7 @@ describe('ExerciseGoalCard', () => {
     const user = userEvent.setup();
     renderCard({ goal: null, usesBodyweight: true });
 
-    await user.click(screen.getByRole('button', { name: 'Set a goal' }));
+    await user.click(screen.getByRole('button', { name: 'Add' }));
     expect(screen.getByText(/total effective load/i)).toBeInTheDocument();
   });
 });

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import { CoachContextCard } from './coach-context-card';
 import type { CoachContextSummary } from '@/lib/coach-context';
 
@@ -58,18 +59,18 @@ function fullSummary(): CoachContextSummary {
 }
 
 describe('CoachContextCard', () => {
-  it('is collapsed by default and expands on click', () => {
-    render(<CoachContextCard summary={fullSummary()} />);
-    expect(screen.getByText('What your coach sees')).toBeInTheDocument();
-    expect(screen.queryByText(/Stalled lifts/)).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /What your coach sees/ }));
-    expect(screen.getByText(/Stalled lifts: Overhead Press, Squat\./)).toBeInTheDocument();
+  it('is closed until the user opens it', () => {
+    const { container } = render(<CoachContextCard summary={fullSummary()} />);
+    const fold = container.querySelector('details')!;
+    fold.open = false;
+    expect(screen.getByText('Data')).toBeVisible();
+    expect(screen.getByText(/Stalled lifts/)).not.toBeVisible();
+    fold.open = true;
+    expect(screen.getByText(/Stalled lifts: Overhead Press, Squat\./)).toBeVisible();
   });
 
   it('renders every section of a full context when expanded', () => {
     render(<CoachContextCard summary={fullSummary()} />);
-    fireEvent.click(screen.getByRole('button', { name: /What your coach sees/ }));
 
     expect(screen.getByText(/6 weeks of recent history across 8 exercises\./)).toBeInTheDocument();
     expect(screen.getByText(/Bench Press: 100 kg x 5/)).toBeInTheDocument();
@@ -81,17 +82,15 @@ describe('CoachContextCard', () => {
     expect(
       screen.getByText(/Last check-in 2 days ago: readiness 4\/5, sleep 3\/5\./),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText('A compact summary like this, plus your recent set-by-set training logs, is what the AI receives - never your account data or anything outside your training history.'),
-    ).toBeInTheDocument();
   });
 
   it('renders sensible empty states for a fresh user', () => {
     render(<CoachContextCard summary={emptySummary()} />);
-    fireEvent.click(screen.getByRole('button', { name: /What your coach sees/ }));
 
     expect(
-      screen.getByText(/No logged sessions yet - the coach starts learning from your first workout\./),
+      screen.getByText(
+        /No logged sessions yet - the coach starts learning from your first workout\./,
+      ),
     ).toBeInTheDocument();
     expect(screen.getByText('No exercise goals set.')).toBeInTheDocument();
     expect(screen.getByText('No stalled lifts detected.')).toBeInTheDocument();
@@ -103,7 +102,6 @@ describe('CoachContextCard', () => {
   it('shows the active deload state instead of a recommendation', () => {
     const summary = { ...fullSummary(), deloadActive: true };
     render(<CoachContextCard summary={summary} />);
-    fireEvent.click(screen.getByRole('button', { name: /What your coach sees/ }));
     expect(screen.getByText('A planned deload week is active.')).toBeInTheDocument();
     expect(screen.queryByText(/Deload recommended/)).not.toBeInTheDocument();
   });

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ProgramDetailView, type ProgramFull } from './program-detail-view';
 
@@ -48,17 +49,23 @@ function sentName(): string {
   return (JSON.parse(String(init.body)) as { name: string }).name;
 }
 
+async function duplicate() {
+  const user = userEvent.setup();
+  await user.click(screen.getByRole('button', { name: 'More' }));
+  await user.click(await screen.findByRole('menuitem', { name: 'Duplicate' }));
+}
+
 describe('ProgramDetailView duplicate (issue #394)', () => {
   it('names the copy from the stored name, not its display translation', async () => {
     render(<ProgramDetailView program={program('Upper')} catalog={[]} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Duplicate' }));
+    await duplicate();
     await waitFor(() => expect(push).toHaveBeenCalledWith('/programs/p2'));
     expect(sentName()).toBe('Upper (copy)');
   });
 
   it('keeps a long name within the 120-character limit', async () => {
     render(<ProgramDetailView program={program('x'.repeat(118))} catalog={[]} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Duplicate' }));
+    await duplicate();
     await waitFor(() => expect(fetchMock).toHaveBeenCalled());
     expect(sentName()).toHaveLength(120);
     expect(sentName().endsWith(' (copy)')).toBe(true);

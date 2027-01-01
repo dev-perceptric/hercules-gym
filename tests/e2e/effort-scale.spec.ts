@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { openFold, openSetsTable } from './helpers';
 
 // Effort scale (issue #390): a lifter switches to RPE in the settings, logs a
 // set at RPE 8, and sees RPE everywhere while the set stores RIR 2.
@@ -64,10 +65,12 @@ test('RPE setting: enter RPE 8, see RPE, store RIR 2', async ({ page }) => {
 
   // A new account logs in RIR.
   await page.goto(`/session/${sessionId}`);
+  await openSetsTable(page);
   await expect(page.getByTestId('effort-header')).toHaveText('RIR');
 
   // Switch to RPE in the settings and save.
   await page.goto('/settings');
+  await openFold(page, 'Profile');
   await page.locator('#effortScale').click();
   await page.getByRole('option', { name: /^RPE/ }).click();
   const saved = page.waitForResponse(
@@ -76,14 +79,18 @@ test('RPE setting: enter RPE 8, see RPE, store RIR 2', async ({ page }) => {
   await page.getByRole('button', { name: 'Save', exact: true }).first().click();
   expect((await saved).ok()).toBeTruthy();
   await page.reload();
+  await openFold(page, 'Profile');
   await expect(page.locator('#effortScale')).toContainText('RPE');
 
   // The logger now reads RPE: header, pre-filled target (RIR 1 = RPE 9), chips.
   await page.goto(`/session/${sessionId}`);
+  await openSetsTable(page);
   await expect(page.getByTestId('effort-header')).toHaveText('RPE');
+  await openFold(page, 'Details');
   await expect(page.getByText(/· RPE 9 ·/).first()).toBeVisible();
   const effort = page.getByRole('combobox', { name: 'Set 1 perceived exertion' });
   await expect(effort).toHaveText('9');
+  await openFold(page, 'More');
   await expect(page.getByTestId('effort-chips').getByRole('button')).toHaveText([
     '7',
     '8',
@@ -108,12 +115,15 @@ test('RPE setting: enter RPE 8, see RPE, store RIR 2', async ({ page }) => {
 
   // It reads back as RPE 8 after a reload, in the logger and in the history.
   await page.reload();
+  await openSetsTable(page);
   await expect(page.getByRole('combobox', { name: 'Set 1 perceived exertion' })).toHaveText('8');
   await page.goto(`/history/${sessionId}`);
   await expect(page.getByRole('columnheader', { name: 'RPE' })).toBeVisible();
   await expect(page.getByRole('columnheader', { name: 'RIR' })).toHaveCount(0);
   // Columns: set number, load, reps (5), effort. Only the effort cell reads 8.
-  const row = page.getByRole('row').filter({ has: page.getByRole('cell', { name: '8', exact: true }) });
+  const row = page
+    .getByRole('row')
+    .filter({ has: page.getByRole('cell', { name: '8', exact: true }) });
   await expect(row).toHaveCount(1);
   await expect(row.getByRole('cell').nth(3)).toHaveText('8');
 

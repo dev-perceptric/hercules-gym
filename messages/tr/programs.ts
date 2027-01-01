@@ -4,28 +4,10 @@ import type { MessageShape } from '@/i18n/message-types';
 export const programs = {
   title: 'Programlar',
   count: '{count, plural, =0 {Program yok} one {# program} other {# program}}.',
-  generateWithAi: 'YZ ile oluştur',
   create: 'Yeni',
-  noProgram: 'Program yok',
-  noProgramDescription: 'Seans başlatabilmek için ilk programını oluştur.',
   active: 'Aktif',
-  startedOn: '{phase} · başlangıç: {date}',
-  listSummary:
-    '{workouts, plural, one {# seans} other {# seans}} · {logged, plural, one {# kayıtlı seans} other {# kayıtlı seans}}',
-  newProgram: 'Yeni program',
-  startFromTemplate: 'Bir şablonla başla',
-  templateTeaser:
-    'Bilinen bir programı (5/3/1, GZCLP, nSuns, PPL, Upper/Lower) yazıldığı gibi uygula.',
-  browse: 'Göz at',
-  templateDescription:
-    'Bilinen bir programı yazıldığı gibi kur. Yapay zekâ koçu bu programın içinde tavsiye verir - programını sessizce yeniden düzenlemez.',
-  aiProgram: 'Yapay zekâ programı',
   programName: 'Program adı',
-  programNamePlaceholder: 'örn. Hipertrofi 2026 - Faz 1',
   phase: 'Faz',
-  phasePlaceholder: 'örn. Hipertrofi, Kuvvet, Metabolik stres',
-  descriptionOptional: 'Açıklama (isteğe bağlı)',
-  createProgram: 'Program oluştur',
   creating: 'Oluşturuluyor...',
   created: 'Program oluşturuldu.',
   updated: 'Program güncellendi.',
@@ -39,10 +21,7 @@ export const programs = {
   deactivate: 'Devre dışı bırak',
   editProgram: 'Programı düzenle',
   sessions: 'Seanslar',
-  addSession: 'Seans ekle',
   noSessions: 'Seans yok',
-  noSessionsDescription:
-    'Bu programı yapılandırmak için ilk seansı ekle (örn. Üst vücut, Alt vücut).',
   deleteTitle: 'Bu program silinsin mi?',
   deleteDescription:
     '“{name}” programı, seansları ve programlanmış egzersizleriyle birlikte silinecek. Geçmiş antrenmanların, bağlı bir program olmadan korunur.',
@@ -52,7 +31,6 @@ export const programs = {
   duplicateError: 'Program kopyalanamadı.',
   copySuffix: '(kopya)',
   templateCreated: 'Program şablondan oluşturuldu.',
-  templateUse: 'Bu şablonu kullan',
   dayCount: '{count, plural, one {# gün} other {# gün}}',
   workout: {
     actions: 'Seans işlemleri',
@@ -68,7 +46,6 @@ export const programs = {
     day: 'Gün (isteğe bağlı)',
     flexible: 'Esnek',
     empty: 'Programlanmış egzersiz yok. Aşağıdaki düğmeyle ekle.',
-    catalogEmpty: 'Katalog boş. Önce Katalog bölümünden bir egzersiz ekle.',
     supersetUpdateError: 'Süperset güncellenemedi.',
     reorderError: 'Yeni sıra kaydedilemedi.',
     reorderStale:
@@ -102,8 +79,6 @@ export const programs = {
     autoregulationMode: 'Sonraki set modu',
     preserveRir: "RIR'ı koru",
     preserveReps: 'Tekrarı koru',
-    preserveRirShort: 'RIR oto',
-    preserveRepsShort: 'Tekrar oto',
     preserveRirHelp: 'Efor sabit kalır; yorgunluk arttıkça tekrar sayısı düşebilir.',
     preserveRepsHelp: 'Tekrar sabit kalır; yorgunluk arttıkça ağırlık düşebilir.',
     fatigueRate: 'Set başına yorgunluk',
@@ -120,7 +95,6 @@ export const programs = {
     unpair: 'Süperseti ayır',
     superset: 'Süperset {label}',
     prescription: '{sets} set × {reps} tekrar · {effort} · dinlenme {seconds} sn',
-    tempoValue: ' · tempo {tempo}',
     cardioDuration: 'Süre (dk)',
     cardioDistance: 'Mesafe ({unit}, isteğe bağlı)',
     cardioDurationError: 'Dakika cinsinden bir süre girin, en fazla 1440.',
@@ -168,17 +142,13 @@ export const programs = {
       'Hedefini, haftalık planını, deneyimini ve kısıtlarını anlat. Kaydetmeden önce sonucu düzenleyebilirsin.',
     placeholder:
       'örn. Hipertrofi, haftada 4 seans, upper/lower bölünmesi, baş üstü presler sınırlı.',
-    generating: 'Oluşturuluyor (10-30 sn)...',
     review: 'Gözden geçir ve düzenle',
-    reviewDescription: 'İstediğini değiştir, sonra programı oluştur. Program pasif olarak başlar.',
     generationError: 'Oluşturma başarısız oldu.',
     saveError: 'Oluşturulan program kaydedilemedi.',
     removeWorkout: 'Antrenmanı kaldır',
     removeExercise: 'Egzersizi kaldır',
     adjustedTitle:
       '{count, plural, one {# değer} other {# değer}} izin verilen aralıklara göre düzeltildi',
-    adjustedDescription:
-      'Yapay zeka, Hercules Gym’un kabul etmediği değerler döndürdü. Her biri izin verilen en yakın değere çekildi, asla daha ağır bir reçeteye değil. Programı oluşturmadan önce bunları kontrol edin.',
     adjustedItem: '{workout} / {exercise} - {field}: {received} → {used}',
   },
 } satisfies MessageShape<typeof english>;

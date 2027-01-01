@@ -1,12 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { openFold } from './helpers';
 
 // Body-measurement tracking (issue #202): pick a site, quick-add a value on the
 // progress page, see it as the latest-per-site value, then delete it. The card
 // renders even with no training data, so a fresh user is enough.
 
-test('a lifter can log and delete a body measurement on the progress page', async ({
-  page,
-}) => {
+test('a lifter can log and delete a body measurement on the progress page', async ({ page }) => {
   // Register through the API with a unique X-Forwarded-For so this spec keeps
   // its own per-IP register rate-limit bucket (the suite's parallel signups
   // otherwise exhaust the 5/min budget), mirroring the import specs.
@@ -22,24 +21,18 @@ test('a lifter can log and delete a body measurement on the progress page', asyn
 
   await page.goto('/progress');
   // Scope to the Measurements card (the page also has a Bodyweight card).
-  const card = page
-    .locator('div.rounded-xl', { has: page.getByRole('heading', { name: 'Measurements' }) })
-    .first();
-  await expect(card.getByRole('heading', { name: 'Measurements' })).toBeVisible();
-  await expect(card.getByText(/no waist measurement yet/i)).toBeVisible();
+  const card = await openFold(page, 'Measurements');
 
   // Default site is Waist; quick-add 82.5 cm.
   await card.getByLabel(/value \(cm\)/i).fill('82.5');
-  await card.getByRole('button', { name: 'Log', exact: true }).click();
+  await card.getByRole('button', { name: 'Save', exact: true }).click();
 
   // Latest-per-site shows the value, and a deletable row appears.
   await expect(card.getByText('82.5 cm').first()).toBeVisible();
-  const deleteButton = card
-    .getByRole('button', { name: /delete waist measurement/i })
-    .first();
+  const deleteButton = card.getByRole('button', { name: /delete waist measurement/i }).first();
   await expect(deleteButton).toBeVisible();
 
-  // Delete it: back to the empty trend state for waist.
+  // Delete it: nothing left for waist.
   await deleteButton.click();
-  await expect(card.getByText(/no waist measurement yet/i)).toBeVisible();
+  await expect(card.getByText('82.5 cm')).toHaveCount(0);
 });

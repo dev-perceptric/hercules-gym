@@ -3,17 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { ChevronDown, Plus, Pencil, Search, Star } from 'lucide-react';
+import { ChevronDown, Pencil, Plus, Search, Star } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Exercise, MuscleGroup } from '@/lib/prisma-client';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { GymFilter, MuscleFilter } from '@/components/exercises/catalog-filters';
 import { ExerciseFormDialog } from '@/components/exercises/exercise-form-dialog';
 import { ExerciseMediaDialog } from '@/components/exercises/exercise-media-dialog';
-import { DeleteExerciseButton } from '@/components/exercises/delete-exercise-button';
 import { useExerciseName } from '@/components/shared/use-exercise-name';
 import {
   catalogMuscleGroups,
@@ -25,11 +22,8 @@ import {
   type GymInventory,
 } from '@/lib/exercise-filters';
 import { cn } from '@/lib/utils';
-import {
-  equipmentTypeMessageKeys,
-  exerciseCategoryMessageKeys,
-  muscleGroupMessageKeys,
-} from '@/i18n/enum-keys';
+import { Page, PageTitle } from '@/components/shared/headings';
+import { equipmentTypeMessageKeys, muscleGroupMessageKeys } from '@/i18n/enum-keys';
 
 interface ExercisesViewProps {
   exercises: Exercise[];
@@ -46,6 +40,7 @@ export function ExercisesView({
   activeGymId = null,
 }: ExercisesViewProps) {
   const t = useTranslations('exercises');
+  const headings = useTranslations('headings');
   const common = useTranslations('common');
   const exerciseName = useExerciseName();
   const locale = useLocale();
@@ -216,23 +211,20 @@ export function ExercisesView({
   const grouped = useMemo(() => groupByMuscle(filtered.filter((ex) => !ex.isFavorite)), [filtered]);
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6">
-      <div className="flex items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-          <p className="text-sm text-muted-foreground">
-            {t('savedCount', { count: exercises.length })}
-          </p>
-        </div>
-        <Button onClick={() => setCreateOpen(true)} className="min-h-tap">
-          <Plus className="size-4" />
-          <span className="ml-2">{common('actions.add')}</span>
+    <Page>
+      <PageTitle
+        title={headings('exercises')}
+        back={{ href: '/session/new', label: common('actions.back') }}
+      >
+        <Button onClick={() => setCreateOpen(true)}>
+          <Plus aria-hidden />
+          {common('actions.add')}
         </Button>
-      </div>
+      </PageTitle>
 
       {exercises.length > 0 && (
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
           <Input
             ref={searchRef}
             type="search"
@@ -240,7 +232,7 @@ export function ExercisesView({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('search')}
             aria-label={t('search')}
-            className="pl-9"
+            className="pl-12"
           />
         </div>
       )}
@@ -294,46 +286,22 @@ export function ExercisesView({
       )}
 
       {exercises.length === 0 ? (
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('emptyTitle')}</CardTitle>
-            <CardDescription>{t('emptyDescription')}</CardDescription>
-          </CardHeader>
-        </Card>
+        <p className="text-lg font-medium">{t('emptyTitle')}</p>
       ) : filtered.length === 0 ? (
-        <Card>
-          <CardHeader>
-            {activeMuscles.size > 0 || gymFilterOn ? (
-              <>
-                <CardTitle>{t('filters.noResultsTitle')}</CardTitle>
-                <CardDescription>{t('filters.noResultsDescription')}</CardDescription>
-              </>
-            ) : (
-              <>
-                <CardTitle>{t('noMatchTitle')}</CardTitle>
-                <CardDescription>
-                  {t('noMatchDescription', { query: query.trim() })}
-                </CardDescription>
-              </>
-            )}
-          </CardHeader>
-          <CardContent>
-            <Button type="button" variant="outline" onClick={clearFilters} className="min-h-11">
-              {t('filters.clear')}
-            </Button>
-          </CardContent>
-        </Card>
+        <div className="flex flex-col items-start gap-6">
+          <p className="text-lg font-medium">{t('noMatchTitle')}</p>
+          <Button type="button" variant="secondary" onClick={clearFilters}>
+            {t('filters.clear')}
+          </Button>
+        </div>
       ) : (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-12">
           {favorites.length > 0 && (
             <section className="flex flex-col gap-2" aria-labelledby="exercise-favorites-heading">
-              <h2
-                id="exercise-favorites-heading"
-                className="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
-              >
+              <h2 id="exercise-favorites-heading" className="text-xl font-semibold">
                 {t('favorites')}
               </h2>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col divide-y divide-border">
                 {favorites.map((ex) => (
                   <ExerciseRow key={ex.id} {...rowProps(ex)} />
                 ))}
@@ -342,10 +310,10 @@ export function ExercisesView({
           )}
           {Object.entries(grouped).map(([group, list]) => (
             <section key={group} className="flex flex-col gap-2">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+              <h2 className="text-xl font-semibold">
                 {t(`muscleGroups.${muscleGroupMessageKeys[group as MuscleGroup]}`)}
               </h2>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col divide-y divide-border">
                 {list.map((ex) => (
                   <ExerciseRow key={ex.id} {...rowProps(ex)} />
                 ))}
@@ -364,7 +332,7 @@ export function ExercisesView({
         mode="edit"
         exercise={editing ?? undefined}
       />
-    </div>
+    </Page>
   );
 }
 
@@ -385,71 +353,49 @@ function ExerciseRow({
   const exerciseName = useExerciseName();
   const displayName = exerciseName(exercise.name);
 
-  // Mobile-first card (issue #330). Every tap target is 64px (the `tap` token),
-  // so three of them in a trailing column would leave the name ~150px at 400px
-  // wide and truncate it first. Instead: a fixed 64px technique slot leads the
-  // row, the name takes the remaining width and may wrap to two lines, the
-  // equipment label is compact plain text, and edit/delete sit on their own
-  // full-width row below (inline again from `sm`).
   return (
-    <Card>
-      <CardContent className="flex flex-wrap items-start gap-x-3 gap-y-1 p-3 sm:flex-nowrap">
-        <ExerciseMediaDialog
-          exerciseName={exercise.name}
-          displayName={displayName}
-          equipmentType={exercise.equipmentType}
-          compact
-        />
-        <div className="min-w-0 flex-1 basis-40 py-0.5">
-          <p className="line-clamp-2 text-sm font-medium leading-snug">{displayName}</p>
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-            <Badge variant="secondary">
-              {t(`categories.${exerciseCategoryMessageKeys[exercise.category]}`)}
-            </Badge>
-            {/* One non-wrapping unit, so the separator never orphans at a line end. */}
-            <span className="whitespace-nowrap">
-              <span>
-                {t(`equipmentTypesShort.${equipmentTypeMessageKeys[exercise.equipmentType]}`)}
-              </span>
-              <span aria-hidden="true"> &middot; </span>
-              <span>{t('restSeconds', { seconds: exercise.defaultRestSec })}</span>
-            </span>
-          </div>
-          {exercise.notes && (
-            <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{exercise.notes}</p>
-          )}
-        </div>
-        <div className="-mb-2 -mr-2 -mt-4 flex w-full shrink-0 items-center justify-end sm:-mt-2 sm:w-auto">
-          <Button
-            variant="ghost"
-            size="icon"
-            ref={starRef}
-            onClick={onToggleFavorite}
-            // aria-disabled rather than disabled, so the star keeps focus while
-            // its save is in flight; the handler ignores the tap meanwhile.
-            aria-disabled={favoritePending || undefined}
-            aria-pressed={exercise.isFavorite}
-            aria-label={t(exercise.isFavorite ? 'unfavorite' : 'favorite', { name: displayName })}
-            className="min-h-tap min-w-tap aria-disabled:opacity-50"
-          >
-            <Star
-              className={cn('size-4', exercise.isFavorite && 'fill-current text-amber-500')}
-              aria-hidden
-            />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onEdit}
-            aria-label={t('editTitle')}
-            className="min-h-tap min-w-tap"
-          >
-            <Pencil className="size-4" />
-          </Button>
-          <DeleteExerciseButton exerciseId={exercise.id} exerciseName={displayName} />
-        </div>
-      </CardContent>
-    </Card>
+    <div className="flex items-center gap-4 py-4">
+      <ExerciseMediaDialog
+        exerciseName={exercise.name}
+        displayName={displayName}
+        equipmentType={exercise.equipmentType}
+        compact
+      />
+      <div className="min-w-0 flex-1">
+        <p className="line-clamp-2 font-medium leading-snug">{displayName}</p>
+        <p className="text-sm text-muted-foreground">
+          {t(`equipmentTypesShort.${equipmentTypeMessageKeys[exercise.equipmentType]}`)}
+        </p>
+      </div>
+      <div className="-mr-3 flex shrink-0 items-center">
+        <Button
+          variant="ghost"
+          size="icon"
+          ref={starRef}
+          onClick={onToggleFavorite}
+          // aria-disabled rather than disabled, so the star keeps focus while
+          // its save is in flight; the handler ignores the tap meanwhile.
+          aria-disabled={favoritePending || undefined}
+          aria-pressed={exercise.isFavorite}
+          aria-label={t(exercise.isFavorite ? 'unfavorite' : 'favorite', { name: displayName })}
+          className="rounded-full aria-disabled:opacity-50"
+        >
+          <Star
+            className={cn('size-5', exercise.isFavorite && 'fill-current text-amber-500')}
+            aria-hidden
+          />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={onEdit}
+          aria-label={t('editTitle')}
+          className="rounded-full"
+        >
+          <Pencil aria-hidden />
+        </Button>
+      </div>
+    </div>
   );
 }
 

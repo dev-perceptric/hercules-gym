@@ -1,15 +1,14 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import userEvent from '@testing-library/user-event';
 import { MuscleMapCard } from './muscle-map-card';
 import { buildMuscleMap } from '@/lib/muscle-map';
 
-const WEEK = 'W33 2026';
-
 describe('MuscleMapCard', () => {
   it('renders both views with a region per silhouette area', () => {
-    render(<MuscleMapCard regions={buildMuscleMap({})} weekLabel={WEEK} />);
+    render(<MuscleMapCard regions={buildMuscleMap({})} />);
 
     expect(screen.getByRole('group', { name: 'Front' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Back' })).toBeInTheDocument();
@@ -21,9 +20,7 @@ describe('MuscleMapCard', () => {
 
   it('applies the level fill and the accessible label with the set count', () => {
     // 14 sets sit inside the default 10-20 band; 25 sits above it.
-    render(
-      <MuscleMapCard regions={buildMuscleMap({ CHEST: 14, QUADS: 25 })} weekLabel={WEEK} />,
-    );
+    render(<MuscleMapCard regions={buildMuscleMap({ CHEST: 14, QUADS: 25 })} />);
 
     const chest = screen.getAllByLabelText('Chest: 14 sets this week, within range');
     expect(chest).toHaveLength(2);
@@ -38,7 +35,7 @@ describe('MuscleMapCard', () => {
 
   it('shows the tapped region detail below the figures', async () => {
     const user = userEvent.setup();
-    render(<MuscleMapCard regions={buildMuscleMap({ CHEST: 14 })} weekLabel={WEEK} />);
+    render(<MuscleMapCard regions={buildMuscleMap({ CHEST: 14 })} />);
 
     await user.click(screen.getAllByLabelText('Chest: 14 sets this week, within range')[0]!);
     expect(screen.getByTestId('muscle-map-detail')).toHaveTextContent(
@@ -46,10 +43,8 @@ describe('MuscleMapCard', () => {
     );
   });
 
-  it('renders an empty state when no muscle was trained that week', () => {
-    render(<MuscleMapCard regions={buildMuscleMap({})} weekLabel={WEEK} />);
-    expect(screen.getByTestId('muscle-map-detail')).toHaveTextContent(
-      /no working sets that week/i,
-    );
+  it('shows no detail text when no muscle was trained that week', () => {
+    render(<MuscleMapCard regions={buildMuscleMap({})} />);
+    expect(screen.getByTestId('muscle-map-detail')).toBeEmptyDOMElement();
   });
 });

@@ -189,16 +189,10 @@ function GymHarness({ gyms, activeGymId }: { gyms: GymInventory[]; activeGymId?:
 }
 
 describe('GymFilter (issue #402)', () => {
-  it('points to the settings instead of a switch when no gym is saved', () => {
+  it('shows nothing when no gym is saved', () => {
     render(<GymHarness gyms={[]} />);
     expect(screen.queryByRole('switch')).toBeNull();
-    expect(
-      screen.getByText('Save a gym and its equipment to list only the exercises you can do there.'),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Gyms and equipment' })).toHaveAttribute(
-      'href',
-      '/settings',
-    );
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it('states its whole rule once switched on, and offers no gym choice with one gym', async () => {
@@ -422,7 +416,6 @@ describe('ExercisesView filters (issue #402)', () => {
     screen.getByRole('searchbox').focus();
     await user.paste('bench');
     expect(shown()).toEqual([]);
-    expect(screen.getByText('No exercises match these filters')).toBeInTheDocument();
     expect(f.getByRole('status')).toHaveTextContent('No exercises shown.');
 
     // One action only: the filter bar leaves it to the empty state.

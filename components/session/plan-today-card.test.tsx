@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PlanTodayCard } from './plan-today-card';
 import { WorkoutStartList } from './workout-start-list';
@@ -47,8 +48,8 @@ const WORKOUT = {
 };
 const DRAFT = { draftId: 'd-1', workout: WORKOUT, adjustments: [] };
 
-const PLAN = { name: 'Plan my session' };
-const START = { name: 'Start this session' };
+const PLAN = { name: 'Generate' };
+const START = { name: 'Start' };
 const REGENERATE = { name: 'Regenerate' };
 
 beforeEach(() => {
@@ -64,7 +65,7 @@ describe('PlanTodayCard', () => {
     vi.mocked(fetch).mockResolvedValueOnce(respond(200, DRAFT));
     render(<PlanTodayCard gymId="gym1" />);
 
-    expect(screen.getByText('Plan today for me')).toBeInTheDocument();
+    expect(screen.getByText('AI workout')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', PLAN));
 
     expect(await screen.findByText('Push - 45 min')).toBeInTheDocument();
@@ -72,7 +73,6 @@ describe('PlanTodayCard', () => {
     expect(screen.getByText('3 x 6-10 reps')).toBeInTheDocument();
     // Cardio reads as a duration, not as sets and reps.
     expect(screen.getByText('10 min')).toBeInTheDocument();
-    expect(screen.getByText('Nothing is saved until you start this session.')).toBeInTheDocument();
     expect(screen.getByRole('button', START)).toBeEnabled();
     expect(screen.getByRole('button', REGENERATE)).toBeEnabled();
     // No adjustment, no notice.
@@ -115,7 +115,6 @@ describe('PlanTodayCard', () => {
 
     const notice = await screen.findByRole('status');
     expect(notice).toHaveTextContent('2 values adjusted to fit the allowed ranges');
-    expect(notice).toHaveTextContent('never to a heavier prescription');
     const items = Array.from(notice.querySelectorAll('li')).map((li) => li.textContent);
     expect(items).toEqual([
       'Barbell bench press - Sets: 25 → 20',
@@ -125,7 +124,11 @@ describe('PlanTodayCard', () => {
   });
 
   it('asks for another draft on Regenerate and starts the new one', async () => {
-    const second = { draftId: 'd-2', workout: { ...WORKOUT, name: 'Pull - 45 min' }, adjustments: [] };
+    const second = {
+      draftId: 'd-2',
+      workout: { ...WORKOUT, name: 'Pull - 45 min' },
+      adjustments: [],
+    };
     vi.mocked(fetch)
       .mockResolvedValueOnce(respond(200, DRAFT))
       .mockResolvedValueOnce(respond(200, second))

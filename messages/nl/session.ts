@@ -2,28 +2,11 @@ import { session as english } from '../en/session';
 import type { MessageShape } from '@/i18n/message-types';
 
 export const session = {
-  startTitle: 'Start een sessie',
-  activeProgram: 'Actief programma: {name}',
-  noActiveProgram: 'Geen actief programma',
-  noActiveProgramDescription: 'Activeer een programma om een sessie te kunnen starten.',
-  viewPrograms: "Programma's bekijken",
-  noSession: 'Geen sessie in dit programma',
-  noSessionDescription: 'Voeg minstens één sessie met oefeningen toe voordat je begint.',
-  configureProgram: 'Programma instellen',
-  startThis: 'Deze sessie starten',
-  startEmpty: 'Lege sessie starten',
-  startEmptyDescription:
-    'Geen programma nodig. Voeg tijdens het trainen oefeningen uit je catalogus toe.',
-  freestyleSession: 'Vrije sessie',
-  freestyleEmptyTitle: 'Voeg je eerste oefening toe',
-  freestyleEmptyDescription:
-    'Kies een oefening om te beginnen met loggen. Meer oefeningen voeg je toe via het oefeningenmenu.',
   freestyleDiscard: 'Deze lege sessie verwijderen',
   freestyleDiscardError: 'De sessie kon niet worden verwijderd.',
   freestyleDiscardConfirm: 'Deze sessie verwijderen? Er is niets in gelogd.',
   freestyleLoggedSets:
     '{count, plural, one {Er is al # set} other {Er zijn al # sets}} gelogd in deze sessie. Rond af om ze in het overzicht te zien.',
-  starting: 'Starten...',
   startError: 'Kon de sessie niet starten.',
   planToday: {
     title: 'Plan mijn sessie van vandaag',
@@ -46,22 +29,17 @@ export const session = {
     noAvailableExercise:
       'Geen enkele oefening uit je catalogus is beschikbaar in deze sportschool. Kies een andere sportschool of controleer de apparatuur in de instellingen.',
     rateLimited: 'Te veel verzoeken. Wacht even.',
-    previewDescription: 'Er wordt niets opgeslagen tot je deze sessie start.',
     start: 'Deze sessie starten',
     regenerate: 'Opnieuw genereren',
     exerciseSets: '{sets} x {min}-{max} herh.',
     exerciseCardio: '{minutes} min',
     adjustedTitle:
       '{count, plural, one {# waarde aangepast} other {# waarden aangepast}} aan de toegestane bereiken',
-    adjustedDescription:
-      'De AI gaf waarden die Hercules Gym niet accepteert. Elke waarde is naar de dichtstbijzijnde toegestane waarde gezet, nooit naar een zwaarder voorschrift.',
     adjustedItem: '{exercise} - {field}: {received} → {used}',
     notInGym:
       'Een oefening van deze sessie is niet meer beschikbaar in deze sportschool. Genereer de sessie opnieuw.',
   },
   trainingGym: 'Sportschool voor deze sessie',
-  trainingGymDescription:
-    'Het gekozen materiaal blijft aan deze training gekoppeld, ook als je later van sportschool wisselt.',
   noExercises: 'Geen oefeningen in deze sessie.',
   exerciseProgress: 'Oefening {current}/{total} · {name}',
   exerciseStripLabel: 'Oefeningen van de training',
@@ -70,6 +48,7 @@ export const session = {
   superset: 'Superset {label}',
   deloadWeek: 'Deloadweek',
   quit: 'Stoppen zonder af te ronden',
+  editSets: 'Sets bewerken',
   askCoach: 'Vraag het de coach',
   previous: 'Vorige',
   next: 'Volgende',
@@ -96,10 +75,10 @@ export const session = {
     skip: 'Overslaan',
   },
   autoregulation: {
-    nextSet: 'Automatische volgende set',
     reasons: {
       'hold-load': 'De vorige set haalde het doel; houd hetzelfde gewicht aan.',
-      'adjust-reps': 'Houd het gewicht gelijk en pas de herhalingen aan om de doel-{scale} te halen.',
+      'adjust-reps':
+        'Houd het gewicht gelijk en pas de herhalingen aan om de doel-{scale} te halen.',
       'reduce-load': 'Verlaag het gewicht om het geplande doel te halen.',
       'increase-load': 'De vorige set was lichter dan gepland; doe er één gewichtsstap bij.',
       'bodyweight-adjust-reps':
@@ -108,19 +87,11 @@ export const session = {
   },
   returnToTraining: {
     title: 'Herstart na een pauze',
-    exerciseReintro:
-      'Je hebt deze oefening voor het laatst {days} dagen geleden gedaan. Spieren die met andere oefeningen zijn getraind, hebben de coördinatie voor deze specifieke oefening niet helemaal terug.',
-    recentReturnAfterGap:
-      'Je laatste sessie was recent, maar kwam na een pauze van {days} dagen, dus de herstart blijft actief.',
-    muscleReintro:
-      'De primaire spier heeft al meer dan zes weken geen gelogde werksets. Volume en inspanning zijn voor deze sessie verlaagd.',
     targets: 'Sets vandaag: {sets}. Doel-{scale}: {value}.',
     startWeight: 'Voorzichtig startgewicht: {weight}.',
     bodyweightStart: 'Begin met je lichaamsgewicht, zonder extra gewicht.',
     chooseLoad: 'Kies voor de eerste set bewust een licht gewicht om af te tasten.',
     ceiling: 'Ga vandaag niet boven het maximum op basis van je geschiedenis: {weight}.',
-    calibrate:
-      'Vul na de eerste set een eerlijke {scale} in. Het advies voor de volgende set past zich aan op het resultaat.',
   },
   readiness: {
     open: 'Gereedheidscheck-in (optioneel)',
@@ -128,14 +99,10 @@ export const session = {
     title: 'Hoe hersteld voel je je?',
     description:
       'Optioneel. Geef een score van 1 (laag) tot 5 (hoog); de coach gebruikt die om de training bij te sturen.',
-    overall: 'Algemene gereedheid',
     sleep: 'Slaapkwaliteit',
     details: 'Spierpijn / notitie toevoegen (optioneel)',
     soreness: 'Spierpijn per spier',
-    sorenessDescription:
-      'Beoordeel alleen spiergroepen met spierpijn (1 fris, 5 veel spierpijn). Tik nog een keer op dezelfde score om die te wissen.',
     note: 'Notitie',
-    notePlaceholder: 'Iets wat de coach moet weten (optioneel).',
     rateBoth: 'Beoordeel eerst je gereedheid en je slaap.',
     invalid: 'De check-in is ongeldig.',
     saved: 'Check-in opgeslagen. De coach houdt er rekening mee.',
@@ -150,8 +117,6 @@ export const session = {
     cardioExample: 'bv. 5 km gelopen in 25 minuten',
     parsing: 'Verwerken...',
     parse: 'Verwerken met AI',
-    parseHelp:
-      'Vult de velden hieronder in zodat je ze kunt controleren; er wordt nooit automatisch een set gelogd.',
     parseError: 'Kon dat niet verwerken. Probeer de korte notatie (bv. 100x8@9).',
     duration: 'Duur (mm:ss)',
     durationExample: 'bv. 12:30 of 12.30',
@@ -181,7 +146,6 @@ export const session = {
     dropSet: 'Dropset',
     warmup: 'Opwarmset',
     note: 'Korte notitie (optioneel)',
-    notePlaceholder: 'bv. pijn in de pols, gewicht halverwege de set verlaagd, voelde licht',
     logSet: 'Set loggen',
 
     decreaseReps: '1 herhaling minder',
@@ -194,15 +158,12 @@ export const session = {
     minutes: '{count} min',
     sets: 'Sets',
     volume: 'Volume',
-    volumeFormula: 'Volume = Σ (gewicht × herhalingen), {reps} herhalingen in totaal.',
     records: 'Persoonlijke records deze sessie',
-    bests: 'Nieuwe beste prestaties tegenover je vorige sessie',
     heaviest: 'zwaarste gewicht',
     bestOneRm: 'beste geschatte 1RM',
     exercises: 'Oefeningen',
     exerciseProgress: 'Voortgang per oefening',
     note: 'Notitie bij de sessie (optioneel)',
-    notePlaceholder: 'Algemeen gevoel, pijn, aandachtspunten...',
     noteSaveError: 'Kon de notities niet opslaan.',
     setProgress: '{done}/{target} sets',
     maxWeight: ' · max. {weight}',
@@ -230,7 +191,6 @@ export const session = {
       'Alleen voorstellen. Log opwarmsets met de schakelaar Opwarmset. Gewichten zijn naar beneden afgerond op schijven die je kunt laden.',
   },
   setsList: {
-    noneDuringRest: 'Nog geen sets. Na de rust kun je set {number} loggen.',
     set: 'Set {number}',
     warmup: ' (opwarmset)',
     drop: ' (dropset)',
@@ -238,7 +198,6 @@ export const session = {
     note: 'notitie',
     delete: 'Set verwijderen',
     current: 'Set {number} · bezig',
-    upcoming: 'Set {number} · volgt',
     weightPr: 'Gewicht-PR',
     oneRmPr: 'e1RM-PR',
     weightPrTitle: 'Zwaarste gewicht sinds je vorige sessie',
@@ -334,18 +293,13 @@ export const session = {
     actions: 'Oefeningacties',
     notAvailable: 'Niet beschikbaar in deze sportschool',
     cardioPrescription: '{sets, plural, one {# set} other {# sets}} · Rust {seconds}s',
-    cardioTarget: 'Doel: {target}',
     strengthPrescription:
       '{sets} sets × {reps} herh. · {effort} · Rust {seconds}s{tempo, select, none {} other { · Tempo {tempo}}}',
-    lastSession: 'Vorige sessie ({date})',
     lastDone:
       '{days, plural, =0 {Vandaag voor het laatst gedaan} =1 {Gisteren voor het laatst gedaan} other {# dagen geleden voor het laatst gedaan}}',
     lastDoneNever: 'Nog nooit gedaan',
     bodyweightReps: '{reps} herh. met lichaamsgewicht',
-    weightedReps: '{weight} × {reps} herh.',
-    suggestion: 'Voorstel:',
     bodyweight: 'lichaamsgewicht',
-    suggestionHelp: 'Hoe het voorstel wordt berekend',
     notes: 'Notities / mind-muscle cue',
     readiness: {
       planned: 'Lichter - geplande deloadweek',
@@ -357,12 +311,6 @@ export const session = {
     help: {
       progression:
         'Alle werksets haalden {reps} herhalingen met {weight}: het gewicht gaat {delta} omhoog en de herhalingen gaan terug naar de onderkant van het bereik.',
-      readinessHold:
-        'Je herstel is laag, dus het gewicht blijft vandaag op {weight}. Ga voor meer herhalingen, niet voor meer gewicht.',
-      readinessDeload:
-        'Je herstel is erg laag, dus het gewicht gaat omlaag vanaf {weight} voor een lichtere sessie.',
-      plannedDeload:
-        "Dit is een geplande deloadweek, dus het gewicht is zo'n 10% lichter dan {weight}.",
       hold: 'Houd hetzelfde gewicht en verbeter je herhalingen. Verhoog pas als alle sets {reps} herhalingen halen.',
     },
   },

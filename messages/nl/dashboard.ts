@@ -2,21 +2,6 @@ import { dashboard as english } from '../en/dashboard';
 import type { MessageShape } from '@/i18n/message-types';
 
 export const dashboard = {
-  activeSession: 'Actieve sessie',
-  sessionFallback: 'Sessie',
-  startedOn: '{name} gestart op {date}',
-  resumeSession: 'Sessie hervatten',
-  noActiveProgram: 'Geen actief programma',
-  noActiveProgramDescription: 'Activeer een programma om een sessie te starten.',
-  viewPrograms: "Programma's bekijken",
-  emptyProgram: 'Leeg programma',
-  emptyProgramDescription: '{name} heeft nog geen sessie ingesteld.',
-  configureProgram: 'Programma instellen',
-  startSession: 'Start een sessie',
-  startEmpty: 'Lege sessie starten',
-  activeProgram: 'Actief programma: {name}',
-  chooseSession: 'Kies een sessie',
-  programSessions: 'Sessies van het programma',
   insight: {
     deloadTitle: 'Misschien is het tijd om te herstellen',
     stalledTitle: '{count, plural, one {Een oefening staat stil} other {# oefeningen staan stil}}',

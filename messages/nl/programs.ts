@@ -4,28 +4,10 @@ import type { MessageShape } from '@/i18n/message-types';
 export const programs = {
   title: "Programma's",
   count: "{count, plural, =0 {Geen programma's} one {# programma} other {# programma's}}.",
-  generateWithAi: 'Genereren met AI',
   create: 'Nieuw',
-  noProgram: 'Geen programma',
-  noProgramDescription: 'Maak je eerste programma aan om een sessie te kunnen starten.',
   active: 'Actief',
-  startedOn: '{phase} · gestart op {date}',
-  listSummary:
-    '{workouts, plural, one {# sessie} other {# sessies}} · {logged, plural, one {# gelogde sessie} other {# gelogde sessies}}',
-  newProgram: 'Nieuw programma',
-  startFromTemplate: 'Begin met een sjabloon',
-  templateTeaser:
-    'Volg een bekend programma (5/3/1, GZCLP, nSuns, PPL, Upper/Lower) precies zoals het is opgezet.',
-  browse: 'Bekijken',
-  templateDescription:
-    'Neem een bekend programma over zoals het is opgezet. De AI-coach geeft advies binnen dat programma - hij gooit je programma niet ongemerkt om.',
-  aiProgram: 'AI-programma',
   programName: 'Naam van het programma',
-  programNamePlaceholder: 'bv. Hypertrofie 2026 - Fase 1',
   phase: 'Fase',
-  phasePlaceholder: 'bv. Hypertrofie, Kracht, Metabole stress',
-  descriptionOptional: 'Beschrijving (optioneel)',
-  createProgram: 'Programma aanmaken',
   creating: 'Aanmaken...',
   created: 'Programma aangemaakt.',
   updated: 'Programma bijgewerkt.',
@@ -39,10 +21,7 @@ export const programs = {
   deactivate: 'Deactiveren',
   editProgram: 'Programma bewerken',
   sessions: 'Sessies',
-  addSession: 'Sessie toevoegen',
   noSessions: 'Geen sessies',
-  noSessionsDescription:
-    'Voeg een eerste sessie toe om dit programma op te bouwen (bv. Bovenlichaam, Onderlichaam).',
   deleteTitle: 'Dit programma verwijderen?',
   deleteDescription:
     '“{name}” wordt verwijderd, samen met de sessies en geplande oefeningen. Je eerdere trainingsgeschiedenis blijft bewaard, zonder gekoppeld programma.',
@@ -52,7 +31,6 @@ export const programs = {
   duplicateError: 'Kon het programma niet dupliceren.',
   copySuffix: '(kopie)',
   templateCreated: 'Programma aangemaakt op basis van het sjabloon.',
-  templateUse: 'Dit sjabloon gebruiken',
   dayCount: '{count, plural, one {# dag} other {# dagen}}',
   workout: {
     actions: 'Sessieacties',
@@ -68,7 +46,6 @@ export const programs = {
     day: 'Dag (optioneel)',
     flexible: 'Flexibel',
     empty: 'Geen geplande oefeningen. Voeg er een toe met de knop hieronder.',
-    catalogEmpty: 'De catalogus is leeg. Voeg eerst een oefening toe in Catalogus.',
     supersetUpdateError: 'Kon de superset niet bijwerken.',
     reorderError: 'Kon de nieuwe volgorde niet opslaan.',
     reorderStale:
@@ -102,8 +79,6 @@ export const programs = {
     autoregulationMode: 'Modus volgende set',
     preserveRir: 'RIR vasthouden',
     preserveReps: 'Herhalingen vasthouden',
-    preserveRirShort: 'RIR auto',
-    preserveRepsShort: 'Herh. auto',
     preserveRirHelp:
       'Houdt de inspanning gelijk; het aantal herhalingen kan dalen naarmate de vermoeidheid toeneemt.',
     preserveRepsHelp:
@@ -122,7 +97,6 @@ export const programs = {
     unpair: 'Superset ontkoppelen',
     superset: 'Superset {label}',
     prescription: '{sets} sets × {reps} herh. · {effort} · rust {seconds}s',
-    tempoValue: ' · tempo {tempo}',
     cardioDuration: 'Duur (min)',
     cardioDistance: 'Afstand ({unit}, optioneel)',
     cardioDurationError: 'Voer een duur in minuten in, maximaal 1440.',
@@ -133,7 +107,8 @@ export const programs = {
     cardioResistance: 'Weerstandsniveau (optioneel)',
     cardioSpeedError: 'Voer een snelheid in tot {max} {unit}, of laat het veld leeg.',
     cardioInclineError: 'Voer een helling in van {min} tot {max} %, of laat het veld leeg.',
-    cardioResistanceError: 'Voer een niveau in van {min} tot {max} (geheel getal), of laat het veld leeg.',
+    cardioResistanceError:
+      'Voer een niveau in van {min} tot {max} (geheel getal), of laat het veld leeg.',
     cardioRpe: 'Doel-RPE (1-10, optioneel)',
     cardioRpeHint: '1 is heel licht, 10 is maximale inspanning.',
     cardioHrMin: 'Hartslag van (bpm, optioneel)',
@@ -169,17 +144,13 @@ export const programs = {
       'Beschrijf je doel, je schema, je ervaring en eventuele beperkingen. Je kunt het resultaat aanpassen voordat je het opslaat.',
     placeholder:
       'bv. Hypertrofie, 4 sessies per week, upper/lower-split, met weinig drukoefeningen boven het hoofd.',
-    generating: 'Bezig met genereren (10-30 s)...',
     review: 'Controleren en aanpassen',
-    reviewDescription: 'Pas aan wat je wilt en maak dan het programma aan. Het start als inactief.',
     generationError: 'Genereren is mislukt.',
     saveError: 'Kon het gegenereerde programma niet opslaan.',
     removeWorkout: 'Training verwijderen',
     removeExercise: 'Oefening verwijderen',
     adjustedTitle:
       '{count, plural, one {# waarde aangepast} other {# waarden aangepast}} aan de toegestane bereiken',
-    adjustedDescription:
-      'De AI gaf waarden die Hercules Gym niet accepteert. Elke waarde is naar de dichtstbijzijnde toegestane waarde gezet, nooit naar een zwaarder voorschrift. Controleer ze voordat je het programma aanmaakt.',
     adjustedItem: '{workout} / {exercise} - {field}: {received} → {used}',
   },
 } satisfies MessageShape<typeof english>;

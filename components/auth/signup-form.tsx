@@ -10,13 +10,7 @@ import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { purgeUserCaches } from '@/lib/pwa-cache';
 import { scrubCredentialsFromAddressBar } from '@/lib/credential-url';
 
@@ -78,18 +72,12 @@ export function SignupForm() {
     <Card className="w-full max-w-sm">
       <CardHeader>
         <CardTitle>{t('signup.title')}</CardTitle>
-        <CardDescription>{t('signup.description')}</CardDescription>
       </CardHeader>
       <CardContent>
         {/* method="post": a submit that fires before hydration is a native one,
             and the default GET would put the password in the URL, the browser
             history and the server access log (#593). */}
-        <form
-          method="post"
-          onSubmit={handleSubmit(onSubmit)}
-          className="space-y-4"
-          noValidate
-        >
+        <form method="post" onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
           <div className="space-y-2">
             <Label htmlFor="displayName">{common('fields.name')}</Label>
             <Input
@@ -115,9 +103,7 @@ export function SignupForm() {
               aria-invalid={errors.email ? 'true' : 'false'}
               {...register('email')}
             />
-            {errors.email && (
-              <p className="text-sm text-destructive">{errors.email.message}</p>
-            )}
+            {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
           </div>
 
           <div className="space-y-2">
@@ -142,7 +128,7 @@ export function SignupForm() {
 
           <Button
             type="submit"
-            className="min-h-tap w-full text-base"
+            className="min-h-tap w-full text-lg font-semibold"
             disabled={isSubmitting}
           >
             {isSubmitting ? t('signup.submitting') : t('signup.submit')}

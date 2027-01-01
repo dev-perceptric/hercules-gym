@@ -1,24 +1,22 @@
-import { Sparkles } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { db } from '@/lib/db';
 import { requireSession } from '@/lib/auth';
 import { getLlmProvider } from '@/lib/llm';
 import { buildCoachPayload } from '@/lib/coach';
 import { summarizeCoachPayload } from '@/lib/coach-context';
-import {
-  CoachClient,
-  type ProgramExerciseDefaults,
-} from '@/components/coach/coach-client';
+import { CoachClient, type ProgramExerciseDefaults } from '@/components/coach/coach-client';
 import { CoachContextCard } from '@/components/coach/coach-context-card';
 import { CoachNoteCard } from '@/components/coach/coach-note-card';
 import { EffortScaleProvider } from '@/components/shared/effort-scale-provider';
 import { DistanceUnitProvider } from '@/components/shared/distance-unit-provider';
 import { cardioDistanceUnit } from '@/lib/cardio';
 import { coachCardioTarget, isCardioExercise } from '@/lib/cardio-target';
+import { CoachTabs } from '@/components/coach/coach-tabs';
+import { Page, PageTitle, Rows } from '@/components/shared/headings';
 import { GENERATED_CARDIO_FIELD, readCardioPrescription } from '@/lib/schemas/cardio-target';
 
 export default async function CoachPage() {
-  const t = await getTranslations('coach');
+  const headings = await getTranslations('headings');
   const auth = await requireSession();
 
   const [history, activeProgram, coachPayload, user] = await Promise.all([
@@ -98,34 +96,24 @@ export default async function CoachPage() {
   const hasApiKey = provider.isConfigured();
 
   return (
-    <main className="flex-1 px-4 py-6">
-      <div className="mx-auto flex max-w-2xl flex-col gap-6">
-        <div className="flex items-center gap-3">
-          <Sparkles className="size-6" />
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">{t('title')}</h1>
-            <p className="text-xs text-muted-foreground">
-              {t('description')}
-            </p>
-          </div>
-        </div>
-
-        <CoachContextCard summary={coachContext} />
-
+    <Page>
+      <PageTitle title={headings('coach')} />
+      <CoachTabs active="review" />
+      <EffortScaleProvider scale={user?.effortScale ?? 'RIR'}>
+        <DistanceUnitProvider unit={cardioDistanceUnit(user)}>
+          <CoachClient
+            initialHistory={initialHistory}
+            hasApiKey={hasApiKey}
+            providerLabel={provider.label}
+            apiKeyEnvVar={provider.apiKeyEnvVar}
+            programDefaults={programDefaults}
+          />
+        </DistanceUnitProvider>
+      </EffortScaleProvider>
+      <Rows>
         <CoachNoteCard initialNote={coachPayload.userProfile.coachNote} />
-
-        <EffortScaleProvider scale={user?.effortScale ?? 'RIR'}>
-          <DistanceUnitProvider unit={cardioDistanceUnit(user)}>
-            <CoachClient
-              initialHistory={initialHistory}
-              hasApiKey={hasApiKey}
-              providerLabel={provider.label}
-              apiKeyEnvVar={provider.apiKeyEnvVar}
-              programDefaults={programDefaults}
-            />
-          </DistanceUnitProvider>
-        </EffortScaleProvider>
-      </div>
-    </main>
+        <CoachContextCard summary={coachContext} />
+      </Rows>
+    </Page>
   );
 }

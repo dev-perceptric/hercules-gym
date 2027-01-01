@@ -4,39 +4,26 @@ import type { MessageShape } from '@/i18n/message-types';
 export const coach = {
   title: 'Koç',
   description: 'Antrenmanının haftalık yapay zekâ değerlendirmesi.',
-  chatTitle: 'Sohbet',
-  chatDescription: 'Antrenman verilerini bilen koçunla konuş.',
   conversation: 'Konuşma',
   client: {
     generating: 'Oluşturuluyor (10-20 sn)...',
-    request: 'Haftalık değerlendirme iste',
     empty: 'Henüz değerlendirme yok. İlkini yukarıdan iste.',
     unknownError: 'Bilinmeyen hata',
     tooManyDebriefs: 'Çok fazla değerlendirme istedin. Daha sonra tekrar dene.',
     keyMissing: '{provider} anahtarı eksik',
-    keySetup: 'Koçu açmak için .env dosyasında {variable} değerini ayarla.',
     applied: 'Uygulandı',
-    debriefFrom: 'Değerlendirme: {date}',
     weekOf: 'Hafta: {date}',
   },
   chat: {
-    apiKey: 'Sohbeti açmak için .env dosyasında {variable} değerini ayarla.',
     liveSession: 'Canlı seans bağlandı.',
     new: 'Yeni',
     placeholder: 'Koçuna mesaj yaz...',
     send: 'Gönder',
-    liveSessionDescription:
-      'Koç, şu ana kadar kaydedilen setleri ve bu antrenman için programdaki hedefleri görür.',
-    emptySession:
-      'Antrenman sırasında bir sorun mu var? Sonraki setini, ağır gelen bir ağırlığı ya da hareket değişikliğini sor.',
     empty:
       'Platoyu kırmak, antrenman hacmi, ilerleme, toparlanma ya da sakatlığa göre uyarlamalar hakkında sor.',
-    advisory:
-      'Sohbet tavsiye verir ama verilerini değiştiremez. Değişiklikleri Programlar sayfasında ya da haftalık değerlendirmeden kendin uygula.',
   },
   context: {
     title: 'Koçunun gördükleri',
-    teaser: 'Her değerlendirmenin arkasındaki antrenman bağlamı. Açmak için dokun.',
     history: 'Antrenman geçmişi',
     goals: 'Hedefler',
     achieved: 'ulaşıldı',

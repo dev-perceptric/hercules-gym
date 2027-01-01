@@ -3,10 +3,10 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { MessageSquarePlus } from 'lucide-react';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { StickyNote } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
+import { Fold } from '@/components/shared/headings';
 import { COACH_NOTE_MAX_LEN } from '@/lib/schemas/profile';
 
 interface Props {
@@ -19,6 +19,7 @@ interface Props {
 // Saves through PATCH /api/profile (ownership-scoped, Zod-bounded server-side).
 export function CoachNoteCard({ initialNote }: Props) {
   const t = useTranslations('coach.note');
+  const headings = useTranslations('headings');
   const [note, setNote] = useState(initialNote ?? '');
   const [saved, setSaved] = useState(initialNote ?? '');
   const [busy, setBusy] = useState(false);
@@ -69,52 +70,36 @@ export function CoachNoteCard({ initialNote }: Props) {
   }
 
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <div className="flex items-center gap-2">
-          <MessageSquarePlus className="size-4 text-brand" />
-          <h2 className="text-base font-semibold">{t('title')}</h2>
-        </div>
-        <p className="text-xs text-muted-foreground">
-          {t('description')}
-        </p>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        <Textarea
-          aria-label={t('title')}
-          placeholder={t('placeholder')}
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          rows={3}
-          maxLength={COACH_NOTE_MAX_LEN}
-        />
-        <div className="flex items-center justify-between gap-2">
-          <span
-            className={`text-xs tabular-nums ${
-              overLimit ? 'text-destructive' : 'text-muted-foreground'
-            }`}
+    <Fold icon={StickyNote} title={headings('note')}>
+      <Textarea
+        aria-label={headings('note')}
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        rows={3}
+        maxLength={COACH_NOTE_MAX_LEN}
+      />
+      <div className="flex items-center justify-between gap-2">
+        <span
+          className={`text-xs tabular-nums ${
+            overLimit ? 'text-destructive' : 'text-muted-foreground'
+          }`}
+        >
+          {note.length}/{COACH_NOTE_MAX_LEN}
+        </span>
+        <div className="flex gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleClear}
+            disabled={busy || (saved.trim().length === 0 && trimmed.length === 0)}
           >
-            {note.length}/{COACH_NOTE_MAX_LEN}
-          </span>
-          <div className="flex gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleClear}
-              disabled={busy || (saved.trim().length === 0 && trimmed.length === 0)}
-            >
-              {t('clear')}
-            </Button>
-            <Button
-              type="button"
-              onClick={handleSave}
-              disabled={busy || overLimit || !dirty}
-            >
-              {t('save')}
-            </Button>
-          </div>
+            {t('clear')}
+          </Button>
+          <Button type="button" onClick={handleSave} disabled={busy || overLimit || !dirty}>
+            {t('save')}
+          </Button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </Fold>
   );
 }

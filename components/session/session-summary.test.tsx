@@ -131,7 +131,7 @@ describe('SessionSummary PR section', () => {
         finishing={false}
       />,
     );
-    expect(screen.getByText('Personal records this session')).toBeTruthy();
+    expect(screen.getByText('Records')).toBeTruthy();
     expect(screen.getByText('heaviest load')).toBeTruthy();
   });
 
@@ -148,7 +148,7 @@ describe('SessionSummary PR section', () => {
         finishing={false}
       />,
     );
-    expect(screen.queryByText('Personal records this session')).toBeNull();
+    expect(screen.queryByText('Records')).toBeNull();
   });
 });
 

@@ -110,7 +110,10 @@ test('history: log a past workout, enter a set, then correct its weight and date
   const corrected = page.waitForResponse(
     (res) => /\/api\/sets\/[^/]+$/.test(res.url()) && res.request().method() === 'PATCH',
   );
-  await page.getByTestId('amend-set-row-1').getByRole('button', { name: 'Set 1 weight in KG' }).click();
+  await page
+    .getByTestId('amend-set-row-1')
+    .getByRole('button', { name: 'Set 1 weight in KG' })
+    .click();
   await page.getByRole('spinbutton').fill('85');
   await page.getByLabel('Apply value').click();
   expect((await corrected).status()).toBe(200);

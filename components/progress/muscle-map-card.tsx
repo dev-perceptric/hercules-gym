@@ -1,10 +1,11 @@
 'use client';
 
+import { PersonStanding } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { muscleGroupMessageKeys } from '@/i18n/enum-keys';
 import type { BodyView, HeatLevel, MuscleMapRegion } from '@/lib/muscle-map';
+import { Fold } from '@/components/shared/headings';
 import { BODY_OUTLINE_PATHS, BODY_VIEWBOX, REGION_PATHS } from './body-paths';
 
 // Fill ramp for the four heat levels. Sequential warm ramp (amber to deep
@@ -23,19 +24,17 @@ interface Props {
   regions: MuscleMapRegion[];
   // Preformatted label of the week the map describes (same week as the
   // volume-landmarks card).
-  weekLabel: string;
 }
 
 // Muscle heat map (issue #299): front/back silhouettes tinted by this week's
 // working sets against each muscle's MEV/MRV band. Identity is never color
 // alone: every region carries an accessible label with the set count, and
 // tapping/hovering a region prints it below the figures.
-export function MuscleMapCard({ regions, weekLabel }: Props) {
+export function MuscleMapCard({ regions }: Props) {
   const t = useTranslations('progress.muscleMap');
+  const headings = useTranslations('headings');
   const exerciseT = useTranslations('exercises');
   const [selected, setSelected] = useState<MuscleMapRegion | null>(null);
-
-  const trained = regions.some((r) => r.level !== 'none');
 
   function regionLabel(region: MuscleMapRegion): string {
     return t('regionLabel', {
@@ -64,7 +63,7 @@ export function MuscleMapCard({ regions, weekLabel }: Props) {
             <path
               key={region.regionId}
               d={REGION_PATHS[view][region.regionId]}
-              className={`${LEVEL_FILL[region.level]} stroke-background cursor-pointer focus:outline-none focus-visible:stroke-ring`}
+              className={`${LEVEL_FILL[region.level]} cursor-pointer stroke-background focus:outline-none focus-visible:stroke-ring`}
               strokeWidth={2}
               role="img"
               aria-label={regionLabel(region)}
@@ -84,38 +83,32 @@ export function MuscleMapCard({ regions, weekLabel }: Props) {
   }
 
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <h2 className="text-base font-semibold">{t('title')}</h2>
-        <p className="text-xs text-muted-foreground">{t('description', { week: weekLabel })}</p>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <figure className="flex flex-col items-center">
-            {renderView('front')}
-            <figcaption className="text-xs text-muted-foreground">{t('front')}</figcaption>
-          </figure>
-          <figure className="flex flex-col items-center">
-            {renderView('back')}
-            <figcaption className="text-xs text-muted-foreground">{t('back')}</figcaption>
-          </figure>
-        </div>
+    <Fold icon={PersonStanding} title={headings('muscles')}>
+      <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <figure className="flex flex-col items-center">
+          {renderView('front')}
+          <figcaption className="text-xs text-muted-foreground">{t('front')}</figcaption>
+        </figure>
+        <figure className="flex flex-col items-center">
+          {renderView('back')}
+          <figcaption className="text-xs text-muted-foreground">{t('back')}</figcaption>
+        </figure>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1" aria-hidden="true">
-          {LEGEND_LEVELS.map((level) => (
-            <span key={level} className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <svg viewBox="0 0 12 12" className="size-3">
-                <rect width="12" height="12" rx="3" className={LEVEL_FILL[level]} />
-              </svg>
-              {t(`legend.${level}`)}
-            </span>
-          ))}
-        </div>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1" aria-hidden="true">
+        {LEGEND_LEVELS.map((level) => (
+          <span key={level} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <svg viewBox="0 0 12 12" className="size-3">
+              <rect width="12" height="12" rx="3" className={LEVEL_FILL[level]} />
+            </svg>
+            {t(`legend.${level}`)}
+          </span>
+        ))}
+      </div>
 
-        <p className="min-h-5 text-sm" data-testid="muscle-map-detail">
-          {selected ? regionLabel(selected) : trained ? t('hint') : t('empty')}
-        </p>
-      </CardContent>
-    </Card>
+      <p className="min-h-5 text-sm" data-testid="muscle-map-detail">
+        {selected ? regionLabel(selected) : ''}
+      </p>
+    </Fold>
   );
 }

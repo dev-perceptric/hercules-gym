@@ -1,25 +1,9 @@
 export const session = {
-  startTitle: 'Start a session',
-  activeProgram: 'Active program: {name}',
-  noActiveProgram: 'No active program',
-  noActiveProgramDescription: 'Activate a program so you can start a session.',
-  viewPrograms: 'View programs',
-  noSession: 'No session in this program',
-  noSessionDescription: 'Add at least one session with exercises before starting.',
-  configureProgram: 'Configure program',
-  startThis: 'Start this session',
-  startEmpty: 'Start empty session',
-  startEmptyDescription: 'No program needed. Add exercises from your catalog as you train.',
-  freestyleSession: 'Free session',
-  freestyleEmptyTitle: 'Add your first exercise',
-  freestyleEmptyDescription:
-    'Pick an exercise to start logging. You can add more from the exercise menu.',
   freestyleDiscard: 'Discard this empty session',
   freestyleDiscardError: 'Could not discard the session.',
   freestyleDiscardConfirm: 'Discard this session? Nothing is logged in it.',
   freestyleLoggedSets:
     '{count, plural, one {# set is} other {# sets are}} already logged in this session. Finish to see them in the summary.',
-  starting: 'Starting...',
   startError: 'Could not start the session.',
   planToday: {
     title: 'Plan today for me',
@@ -42,22 +26,17 @@ export const session = {
     noAvailableExercise:
       'No exercise of your catalog is available at this gym. Choose another gym or review its equipment in the settings.',
     rateLimited: 'Too many requests. Please wait a moment.',
-    previewDescription: 'Nothing is saved until you start this session.',
     start: 'Start this session',
     regenerate: 'Regenerate',
     exerciseSets: '{sets} x {min}-{max} reps',
     exerciseCardio: '{minutes} min',
     adjustedTitle:
       '{count, plural, one {# value adjusted} other {# values adjusted}} to fit the allowed ranges',
-    adjustedDescription:
-      'The AI returned values Hercules Gym does not accept. Each one was moved to the nearest allowed value, never to a heavier prescription.',
     adjustedItem: '{exercise} - {field}: {received} → {used}',
     notInGym:
       'An exercise of this session is no longer available at this gym. Regenerate the session.',
   },
   trainingGym: 'Gym for this session',
-  trainingGymDescription:
-    'The selected inventory stays attached to this workout even if you switch gyms later.',
   noExercises: 'No exercises in this session.',
   exerciseProgress: 'Exercise {current}/{total} · {name}',
   exerciseStripLabel: 'Workout exercises',
@@ -66,6 +45,7 @@ export const session = {
   superset: 'Superset {label}',
   deloadWeek: 'Deload week',
   quit: 'Quit without finishing',
+  editSets: 'Edit sets',
   askCoach: 'Ask the coach',
   previous: 'Previous',
   next: 'Next',
@@ -92,7 +72,6 @@ export const session = {
     skip: 'Skip',
   },
   autoregulation: {
-    nextSet: 'Automatic next set',
     reasons: {
       'hold-load': 'The previous set matched the target; keep the same load.',
       'adjust-reps': 'Keep the load and adjust reps to preserve the target {scale}.',
@@ -103,33 +82,21 @@ export const session = {
   },
   returnToTraining: {
     title: 'Return calibration',
-    exerciseReintro:
-      'This exercise was last performed {days} days ago. Muscle readiness from other movements does not fully restore exercise-specific coordination.',
-    recentReturnAfterGap:
-      'The latest session was recent, but it followed a {days}-day gap, so return calibration remains active.',
-    muscleReintro:
-      'The primary muscle has had no recorded working sets for more than six weeks. Volume and effort are reduced for this session.',
     targets: 'Sets today: {sets}. Target {scale}: {value}.',
     startWeight: 'Conservative starting load: {weight}.',
     bodyweightStart: 'Start with bodyweight and no added load.',
     chooseLoad: 'Choose a deliberately light calibration load for the first set.',
     ceiling: 'Do not exceed the history-based ceiling today: {weight}.',
-    calibrate:
-      'Record an honest {scale} after the first set. The next-set recommendation will adapt from the result.',
   },
   readiness: {
     open: 'Readiness check-in (optional)',
     update: 'Update readiness check-in',
     title: 'How recovered do you feel?',
     description: 'Optional. Rate 1 (low) to 5 (high); the coach uses it to auto-regulate.',
-    overall: 'Overall readiness',
     sleep: 'Sleep quality',
     details: 'Add soreness / note (optional)',
     soreness: 'Per-muscle soreness',
-    sorenessDescription:
-      'Rate only sore muscle groups (1 fresh, 5 very sore). Tap the same rating again to clear it.',
     note: 'Note',
-    notePlaceholder: 'Anything the coach should know (optional).',
     rateBoth: 'Rate both readiness and sleep first.',
     invalid: 'Check-in input is invalid.',
     saved: 'Check-in saved. The coach will factor it in.',
@@ -144,7 +111,6 @@ export const session = {
     cardioExample: 'e.g. ran 5k in 25 minutes',
     parsing: 'Parsing...',
     parse: 'Parse with AI',
-    parseHelp: 'Fills the fields below for review; it never logs a set automatically.',
     parseError: 'Could not parse that. Try the shorthand (e.g. 100x8@9).',
     duration: 'Duration (mm:ss)',
     durationExample: 'e.g. 12:30 or 12.30',
@@ -168,12 +134,10 @@ export const session = {
     reps: 'Reps',
     repsInReserve: 'RIR (reps in reserve)',
     perceivedExertion: 'RPE (perceived exertion)',
-    effortLevel:
-      '{rir, plural, =0 {No reps left} one {# rep left} other {# reps left}}',
+    effortLevel: '{rir, plural, =0 {No reps left} one {# rep left} other {# reps left}}',
     dropSet: 'Drop set',
     warmup: 'Warmup',
     note: 'Quick note (optional)',
-    notePlaceholder: 'e.g. wrist pain, reduced weight mid-set, felt easy',
     logSet: 'Log the set',
     decreaseReps: '-1 rep',
     increaseReps: '+1 rep',
@@ -185,15 +149,12 @@ export const session = {
     minutes: '{count} min',
     sets: 'Sets',
     volume: 'Volume',
-    volumeFormula: 'Volume = Σ (load × reps), {reps} reps total.',
     records: 'Personal records this session',
-    bests: 'New bests versus your last session',
     heaviest: 'heaviest load',
     bestOneRm: 'best est. 1RM',
     exercises: 'Exercises',
     exerciseProgress: 'Progress per exercise',
     note: 'Session note (optional)',
-    notePlaceholder: 'Overall feel, pain, points to work on...',
     noteSaveError: 'Could not save the notes.',
     setProgress: '{done}/{target} sets',
     maxWeight: ' · max {weight}',
@@ -221,7 +182,6 @@ export const session = {
       'Suggestions only. Log warm-ups with the Warmup toggle. Weights are rounded down to loadable plates.',
   },
   setsList: {
-    noneDuringRest: 'No sets yet. After rest you can log set {number}.',
     set: 'Set {number}',
     warmup: ' (warmup)',
     drop: ' (drop)',
@@ -229,7 +189,6 @@ export const session = {
     note: 'note',
     delete: 'Delete the set',
     current: 'Set {number} · in progress',
-    upcoming: 'Set {number} · upcoming',
     weightPr: 'Weight PR',
     oneRmPr: 'e1RM PR',
     weightPrTitle: 'Heaviest load since your last session',
@@ -323,18 +282,13 @@ export const session = {
     actions: 'Exercise actions',
     notAvailable: 'Not available in this gym',
     cardioPrescription: '{sets, plural, one {# set} other {# sets}} · Rest {seconds}s',
-    cardioTarget: 'Target: {target}',
     strengthPrescription:
       '{sets} sets × {reps} reps · {effort} · Rest {seconds}s{tempo, select, none {} other { · Tempo {tempo}}}',
-    lastSession: 'Last session ({date})',
     lastDone:
       '{days, plural, =0 {Last done today} =1 {Last done yesterday} other {Last done # days ago}}',
     lastDoneNever: 'Never done before',
     bodyweightReps: '{reps} reps bodyweight',
-    weightedReps: '{weight} × {reps} reps',
-    suggestion: 'Suggestion:',
     bodyweight: 'bodyweight',
-    suggestionHelp: 'How the suggestion is calculated',
     notes: 'Notes / mind-muscle cue',
     readiness: {
       planned: 'Lighter - planned deload week',
@@ -346,12 +300,6 @@ export const session = {
     help: {
       progression:
         'All working sets reached {reps} reps at {weight}: load increases by {delta} and reps return to the bottom of the range.',
-      readinessHold:
-        'Recovery is low, so the load stays at {weight} today. Push the reps, not the weight.',
-      readinessDeload:
-        'Recovery is very low, so the load steps down from {weight} for a lighter session.',
-      plannedDeload:
-        'This is a planned deload week, so the load is about 10% lighter than {weight}.',
       hold: 'Keep the same load and beat your reps. Increase after all sets reach {reps} reps.',
     },
   },

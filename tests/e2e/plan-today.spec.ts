@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openFold } from './helpers';
 
 // Plan today for me (issues #539, #611): from the session start page, a lifter
 // in a gym with dumbbells and no barbell asks for a session, sees the draft
@@ -27,24 +28,23 @@ test('plan today: generate a session for the selected gym and start it', async (
 
   // No active program: the start page still offers the generated session.
   await page.goto('/session/new');
-  await expect(page.getByText('Plan today for me')).toBeVisible();
+  const fold = await openFold(page, 'AI workout');
   const planned = page.waitForResponse(
     (res) => res.url().endsWith('/api/coach/today') && res.request().method() === 'POST',
   );
-  await page.getByRole('button', { name: 'Plan my session' }).click();
+  await page.getByRole('button', { name: 'Generate' }).click();
   const planRes = await planned;
   expect(planRes.status()).toBe(200);
   const draft = (await planRes.json()) as { draftId: string; workout: { name: string } };
 
   // The draft is shown first, and nothing is saved before Start.
   await expect(page.getByRole('heading', { name: draft.workout.name })).toBeVisible();
-  await expect(page.getByText('Nothing is saved until you start this session.')).toBeVisible();
   expect(await (await page.request.get('/api/programs')).json()).toHaveLength(0);
 
   const started = page.waitForResponse(
     (res) => res.url().endsWith('/api/coach/today/start') && res.request().method() === 'POST',
   );
-  await page.getByRole('button', { name: 'Start this session' }).click();
+  await fold.getByRole('button', { name: 'Start', exact: true }).click();
   const startRes = await started;
   expect(startRes.status()).toBe(201);
   const plan = (await startRes.json()) as {
@@ -55,7 +55,7 @@ test('plan today: generate a session for the selected gym and start it', async (
 
   // It starts like any workout: the session runner opens on its first exercise.
   await page.waitForURL((url) => url.pathname === `/session/${plan.sessionId}`);
-  await expect(page.getByText(/Exercise 1\/\d+ · /)).toBeVisible();
+  await expect(page.getByRole('button', { name: /log the set/i })).toBeVisible();
 
   // Saved in the marked, inactive generated sessions program, holding the one
   // workout.

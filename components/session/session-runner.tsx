@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, Flag, MessageSquare, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Flag, Layers, MessageSquare, Pencil, X } from 'lucide-react';
 import type {
   Exercise,
   Program,
@@ -19,6 +19,7 @@ import type {
 } from '@/lib/prisma-client';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { toast } from 'sonner';
+import { SectionTitle } from '@/components/shared/headings';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -51,7 +52,7 @@ import {
   queueSet,
 } from '@/lib/sync';
 import { hydrateFromServerSets } from '@/lib/sync-hydration';
-import { ExerciseCard } from '@/components/session/exercise-card';
+import { ExerciseCard, ExerciseDetails } from '@/components/session/exercise-card';
 import {
   SessionExerciseMenu,
   type SessionCatalogExercise,
@@ -67,7 +68,6 @@ import { SessionSummary } from '@/components/session/session-summary';
 import { ReturnToTrainingNotice } from '@/components/session/return-to-training-notice';
 import { SessionExerciseStrip } from '@/components/session/session-exercise-strip';
 import { useExerciseName } from '@/components/shared/use-exercise-name';
-import { useTrainingName } from '@/components/shared/use-training-name';
 import type { GymLoadConstraints } from '@/lib/gym-loads';
 import { blockIndexByRow, occurrenceCounts, rowBlockKey, setBlockKey } from '@/lib/exercise-blocks';
 import type { ReturnRecommendation } from '@/lib/return-to-training';
@@ -170,8 +170,8 @@ export function SessionRunner({
   userId,
 }: SessionRunnerProps) {
   const t = useTranslations('session');
+  const headings = useTranslations('headings');
   const exerciseName = useExerciseName();
-  const trainingName = useTrainingName();
   const router = useRouter();
   const workout = session.workout!;
   // Weight edits made from this screen show at once, layered on the equipment
@@ -232,9 +232,7 @@ export function SessionRunner({
   } | null>(null);
   // Per-exercise rest states (issue #542, PR1): each exercise tracks its own
   // rest timer independently. All timers run simultaneously in the background.
-  const [exerciseStates, setExerciseStates] = useState<Map<string, ExerciseState>>(
-    new Map()
-  );
+  const [exerciseStates, setExerciseStates] = useState<Map<string, ExerciseState>>(new Map());
   // The same map, readable outside render: the background timer reads it on
   // every tick.
   const statesRef = useRef<Map<string, ExerciseState>>(new Map());
@@ -256,6 +254,8 @@ export function SessionRunner({
   const [closing, setClosing] = useState(false);
   // Two-step discard of an empty freestyle session (issue #388).
   const [discardConfirm, setDiscardConfirm] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [editingSets, setEditingSets] = useState(false);
   const [exerciseMenuOpen, setExerciseMenuOpen] = useState(false);
   // Readiness auto-regulation can be turned off in settings (issue #61). The
   // preference lives in localStorage, so it is read after mount; until then we
@@ -328,7 +328,7 @@ export function SessionRunner({
   // Guards details and menu to prevent unmounting the runner and losing all timers.
   const anyResting = useMemo(
     () => [...exerciseStates.values()].some((s) => s.kind === 'rest'),
-    [exerciseStates]
+    [exerciseStates],
   );
 
   // Write the clamp back. If a pending selection never lands (failed refresh,
@@ -453,7 +453,8 @@ export function SessionRunner({
             peId: pe.id,
             supersetGroup: pe.supersetGroup,
             isViewing,
-            shouldNavigate: isViewing && !state.navigatedImmediately && state.nextExerciseIdx != null,
+            shouldNavigate:
+              isViewing && !state.navigatedImmediately && state.nextExerciseIdx != null,
             nextIdx: state.nextExerciseIdx,
           });
 
@@ -470,7 +471,7 @@ export function SessionRunner({
         // Fire cues for EVERY expired rest (no conditional)
         vibrate(VIBRATION_PATTERNS.restEnd);
         if (isRestEndFlashEnabled()) {
-          setRestFlashCount(count => count + 1);
+          setRestFlashCount((count) => count + 1);
         }
 
         // Auto-advance ONLY when viewing
@@ -734,11 +735,13 @@ export function SessionRunner({
     // Check if any exercise in the same superset group is already resting (issue #542, edge case).
     // If so, don't start a new competing rest timer (maintainer review: check BEFORE navigation).
     const currentSupersetGroup = currentPE.supersetGroup;
-    const supersetPartnerAlreadyResting = currentSupersetGroup != null &&
-      programExercises.some(pe =>
-        pe.id !== currentPE.id &&
-        pe.supersetGroup === currentSupersetGroup &&
-        statesRef.current.get(pe.id)?.kind === 'rest'
+    const supersetPartnerAlreadyResting =
+      currentSupersetGroup != null &&
+      programExercises.some(
+        (pe) =>
+          pe.id !== currentPE.id &&
+          pe.supersetGroup === currentSupersetGroup &&
+          statesRef.current.get(pe.id)?.kind === 'rest',
       );
 
     if (supersetPartnerAlreadyResting) {
@@ -755,7 +758,7 @@ export function SessionRunner({
     if (navigatedImmediately) selectExercise(nextIdx);
 
     // Set rest state for this specific exercise (issue #542, PR1).
-    updateExerciseStates(prev => {
+    updateExerciseStates((prev) => {
       const next = new Map(prev);
       next.set(restingExerciseId, {
         kind: 'rest',
@@ -954,7 +957,7 @@ export function SessionRunner({
     }
 
     // Clear the resting exercise's state
-    updateExerciseStates(prev => {
+    updateExerciseStates((prev) => {
       const next = new Map(prev);
       next.set(restingId, { kind: 'input' });
       return next;
@@ -964,7 +967,7 @@ export function SessionRunner({
   function handlePauseRest() {
     const restingId = getRestingExerciseId();
     if (!restingId || currentState.kind !== 'rest') return;
-    updateExerciseStates(prev => {
+    updateExerciseStates((prev) => {
       const next = new Map(prev);
       next.set(restingId, pauseRest(currentState, Date.now()));
       return next;
@@ -974,7 +977,7 @@ export function SessionRunner({
   function handleResumeRest() {
     const restingId = getRestingExerciseId();
     if (!restingId || currentState.kind !== 'rest') return;
-    updateExerciseStates(prev => {
+    updateExerciseStates((prev) => {
       const next = new Map(prev);
       next.set(restingId, resumeRest(currentState, Date.now()));
       return next;
@@ -984,7 +987,7 @@ export function SessionRunner({
   function handleAdjustRest(deltaMs: number) {
     const restingId = getRestingExerciseId();
     if (!restingId || currentState.kind !== 'rest') return;
-    updateExerciseStates(prev => {
+    updateExerciseStates((prev) => {
       const next = new Map(prev);
       next.set(restingId, adjustRest(currentState, deltaMs, Date.now()));
       return next;
@@ -1036,10 +1039,10 @@ export function SessionRunner({
       // removed: the lifter picks an exercise here, finishes what was logged,
       // or drops a session that holds nothing.
       return (
-        <main className="flex flex-1 flex-col px-4 py-6">
-          <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+        <main className="flex flex-1 flex-col px-5 py-8">
+          <div className="mx-auto flex w-full max-w-2xl flex-col gap-10">
             <div className="flex items-center justify-between gap-3">
-              <h1 className="text-lg font-semibold">{t('freestyleSession')}</h1>
+              <h1 className="text-3xl font-bold tracking-tight">{headings('freeWorkout')}</h1>
               <Button
                 variant="ghost"
                 size="sm"
@@ -1115,6 +1118,7 @@ export function SessionRunner({
     );
   }
 
+  const isCardio = currentPE.exercise.category === 'CARDIO';
   // Per block for a repeated exercise (issue #429), else per exercise.
   const lastPerf = lastPerformances[keyOf(currentPE)];
   const currentSets = setsByExercise.get(keyOf(currentPE)) ?? [];
@@ -1138,51 +1142,54 @@ export function SessionRunner({
         // recommendation assumes runs until now plus what is left.
         recommendationFor(
           restNextPe,
-          currentState.pausedRemainingMs != null ? Date.now() + currentState.pausedRemainingMs : currentState.endsAt,
+          currentState.pausedRemainingMs != null
+            ? Date.now() + currentState.pausedRemainingMs
+            : currentState.endsAt,
         )
       : null;
 
   return (
     <main className="flex flex-1 flex-col">
       <RestEndFlash count={restFlashCount} />
-      {/* Sticky header with progress and exit button */}
-      <div className="sticky top-[61px] md:top-[97px] z-10 border-b border-border bg-background/95 px-4 py-3 backdrop-blur">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="truncate text-xs text-muted-foreground">
-              {freestyle ? t('freestyleSession') : trainingName(workout.name)}
-            </p>
-            <p className="text-sm font-medium">
-              {t('exerciseProgress', {
-                current: currentIdx + 1,
-                total: programExercises.length,
-                name: exerciseName(currentPE.exercise.name),
-              })}
-            </p>
-            {supersetView.labels.has(currentPE.id) && (
-              <Badge variant="secondary" className="mt-1">
-                {t('superset', { label: supersetView.labels.get(currentPE.id) ?? '' })}
-              </Badge>
-            )}
-            {deloadActive && (
-              <Badge variant="secondary" className="mt-1 text-emerald-700 dark:text-emerald-400">
-                {t('deloadWeek')}
-              </Badge>
-            )}
-          </div>
+      {/* Sticky header: leave, progress, coach. */}
+      <div className="sticky top-16 z-10 border-b border-border bg-background px-5 pb-3">
+        <div className="mx-auto flex max-w-2xl items-center gap-2">
           <Button
             variant="ghost"
-            size="sm"
+            size="icon"
             asChild
-            className="text-muted-foreground"
+            className="-ml-3 shrink-0 rounded-full"
             aria-label={t('quit')}
           >
             <Link href="/">
-              <X className="size-4" />
+              <X aria-hidden />
+            </Link>
+          </Button>
+          <p className="sr-only">
+            {t('exerciseProgress', {
+              current: currentIdx + 1,
+              total: programExercises.length,
+              name: exerciseName(currentPE.exercise.name),
+            })}
+          </p>
+          <Progress value={progressPct} className="h-2 flex-1" />
+          <span className="text-sm font-medium tabular-nums" aria-hidden>
+            {currentIdx + 1}/{programExercises.length}
+          </span>
+          {/* In-session coach access (issue #111): opens the chat with this
+              session attached so the advice is grounded in the live workout. */}
+          <Button
+            variant="ghost"
+            size="icon"
+            asChild
+            className="-mr-3 shrink-0 rounded-full"
+            aria-label={t('askCoach')}
+          >
+            <Link href={`/chat?sessionId=${session.id}`}>
+              <MessageSquare aria-hidden />
             </Link>
           </Button>
         </div>
-        <Progress value={progressPct} className="mt-2 h-1.5" />
         <SessionExerciseStrip
           exercises={programExercises}
           currentIndex={currentIdx}
@@ -1203,17 +1210,24 @@ export function SessionRunner({
         />
       </div>
 
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 py-4">
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-10 px-5 py-8">
+        {(supersetView.labels.has(currentPE.id) || deloadActive) && (
+          <div className="-mb-6 flex flex-wrap gap-2">
+            {supersetView.labels.has(currentPE.id) && (
+              <Badge variant="secondary">
+                {t('superset', { label: supersetView.labels.get(currentPE.id) ?? '' })}
+              </Badge>
+            )}
+            {deloadActive && <Badge variant="secondary">{t('deloadWeek')}</Badge>}
+          </div>
+        )}
         <ExerciseCard
           programExercise={currentPE}
           lastPerformance={lastPerf}
-          lastDoneDaysAgo={lastDoneDays ? (lastDoneDays[currentPE.exerciseId] ?? null) : undefined}
-          lastDonePending={lastDoneAt !== undefined && lastDoneDays === null}
           timeZone={clientTimeZone}
           readiness={effectiveReadiness}
           deloadActive={deloadActive}
           unit={unit}
-          gymName={session.gym?.name ?? null}
           loadConstraints={loadConstraintsFor(currentPE)}
           onOpenMenu={() => setExerciseMenuOpen(true)}
           menuDisabled={anyResting}
@@ -1243,42 +1257,6 @@ export function SessionRunner({
           usesBodyweight={currentTarget.exercise.usesBodyweight}
         />
 
-        {currentPE.exercise.category === 'CARDIO' ? (
-          <SetsList
-            programExercise={currentTarget}
-            sets={currentSets}
-            isInputActive={currentState.kind === 'input'}
-            onDeleteSet={handleDeleteSet}
-            priorSets={lastPerf?.sets}
-          />
-        ) : (
-          <EditableSetsTable
-            programExercise={currentTarget}
-            sets={currentSets}
-            lastPerformance={lastPerf}
-            readiness={effectiveReadiness}
-            deloadActive={deloadActive}
-            unit={unit}
-            recommendation={currentRecommendation}
-            loadConstraints={loadConstraintsFor(currentTarget)}
-            priorSets={lastPerf?.sets}
-            gymId={session.gym?.id ?? null}
-            equipmentOptions={sessionEquipment.filter(
-              (item) =>
-                !droppedEquipmentIds.includes(item.id) &&
-                item.exerciseLinks.some((link) => link.exerciseId === currentPE.exerciseId),
-            )}
-            disabled={!hydrated || currentState.kind !== 'input'}
-            onEquipmentWeightsUpdated={handleEquipmentWeightsUpdated}
-            onSubmit={handleValidate}
-            onDeleteSet={handleDeleteSet}
-            onUpdateSet={handleUpdateSet}
-          />
-        )}
-
-        {/* Keep the full logger available while the inline table is introduced:
-            strength users still retain warmup/drop-set, notes, AI parsing and
-            equipment selection; cardio continues to use this as its only input. */}
         {!hydrated ? null : currentState.kind === 'input' ? (
           <SetInput
             programExercise={currentTarget}
@@ -1294,6 +1272,8 @@ export function SessionRunner({
                 !droppedEquipmentIds.includes(item.id) &&
                 item.exerciseLinks.some((link) => link.exerciseId === currentPE.exerciseId),
             )}
+            moreOpen={moreOpen}
+            onMoreOpenChange={setMoreOpen}
             onSubmit={handleValidate}
           />
         ) : currentState.kind === 'rest' ? (
@@ -1309,7 +1289,7 @@ export function SessionRunner({
               // (maintainer review): flip state immediately to prevent re-beep on remount
               const restingId = getRestingExerciseId();
               if (restingId && currentState.kind === 'rest') {
-                updateExerciseStates(prev => {
+                updateExerciseStates((prev) => {
                   const next = new Map(prev);
                   next.set(restingId, { kind: 'input' });
                   return next;
@@ -1318,7 +1298,7 @@ export function SessionRunner({
                 // Fire cues (same as interval expiry)
                 vibrate(VIBRATION_PATTERNS.restEnd);
                 if (isRestEndFlashEnabled()) {
-                  setRestFlashCount(count => count + 1);
+                  setRestFlashCount((count) => count + 1);
                 }
 
                 // Auto-advance if needed
@@ -1334,47 +1314,97 @@ export function SessionRunner({
           />
         ) : null}
 
-        {/* In-session coach access (issue #111): opens the chat with this
-            session attached so the advice is grounded in the live workout.
-            Always available, never auto-triggered. */}
-        <Button variant="outline" size="sm" asChild className="min-h-tap">
-          <Link href={`/chat?sessionId=${session.id}`}>
-            <MessageSquare className="size-4" />
-            <span className="ml-2">{t('askCoach')}</span>
-          </Link>
-        </Button>
+        {/* The sets so far. The pencil swaps the list for the full table: change
+            a logged set, pick from the gym's weights, calculated columns. */}
+        <section className="flex flex-col gap-3">
+          <div className="flex min-h-11 items-center justify-between gap-2">
+            <SectionTitle icon={Layers}>
+              {headings('sets')}
+              <span className="font-normal tabular-nums text-muted-foreground">
+                {currentSets.filter((set) => !set.isWarmup).length}/{currentTarget.targetSets}
+              </span>
+            </SectionTitle>
+            {!isCardio && (
+              <Button
+                type="button"
+                variant={editingSets ? 'secondary' : 'ghost'}
+                size="icon"
+                className="-mr-3 rounded-full"
+                aria-pressed={editingSets}
+                aria-label={t('editSets')}
+                onClick={() => setEditingSets((editing) => !editing)}
+              >
+                <Pencil aria-hidden />
+              </Button>
+            )}
+          </div>
+          {isCardio || !editingSets ? (
+            <SetsList
+              programExercise={currentTarget}
+              sets={currentSets}
+              isInputActive={currentState.kind === 'input'}
+              unit={unit}
+              onDeleteSet={handleDeleteSet}
+              priorSets={lastPerf?.sets}
+            />
+          ) : (
+            <EditableSetsTable
+              programExercise={currentTarget}
+              sets={currentSets}
+              lastPerformance={lastPerf}
+              readiness={effectiveReadiness}
+              deloadActive={deloadActive}
+              unit={unit}
+              recommendation={currentRecommendation}
+              loadConstraints={loadConstraintsFor(currentTarget)}
+              priorSets={lastPerf?.sets}
+              gymId={session.gym?.id ?? null}
+              equipmentOptions={sessionEquipment.filter(
+                (item) =>
+                  !droppedEquipmentIds.includes(item.id) &&
+                  item.exerciseLinks.some((link) => link.exerciseId === currentPE.exerciseId),
+              )}
+              disabled={!hydrated || currentState.kind !== 'input'}
+              onEquipmentWeightsUpdated={handleEquipmentWeightsUpdated}
+              onSubmit={handleValidate}
+              onDeleteSet={handleDeleteSet}
+              onUpdateSet={handleUpdateSet}
+            />
+          )}
+        </section>
 
-        <div className="flex items-center justify-between gap-2 border-t border-border pt-4">
+        <ExerciseDetails
+          programExercise={currentPE}
+          lastDoneDaysAgo={lastDoneDays ? (lastDoneDays[currentPE.exerciseId] ?? null) : undefined}
+          gymName={session.gym?.name ?? null}
+        />
+
+        <div className="flex items-center gap-3">
           <Button
-            variant="outline"
-            size="sm"
+            variant="secondary"
             onClick={goPrev}
             disabled={currentIdx === 0}
-            className="min-h-tap"
+            aria-label={t('previous')}
+            className="size-16 shrink-0 rounded-full p-0"
           >
-            <ChevronLeft className="size-4" />
-            <span className="ml-1">{t('previous')}</span>
+            <ChevronLeft className="!size-7" aria-hidden />
           </Button>
-
           <Button
-            variant="default"
-            size="sm"
+            variant="secondary"
             onClick={() => setGlobalMode('summary')}
-            className="min-h-tap"
+            className="h-16 flex-1 rounded-full text-lg font-semibold"
           >
-            <Flag className="size-4" />
-            <span className="ml-2">{t('finish')}</span>
+            <Flag aria-hidden />
+            {t('finish')}
           </Button>
-
           <Button
-            variant="outline"
-            size="sm"
+            variant="secondary"
             onClick={goNext}
             disabled={navNextIdx == null}
-            className="min-h-tap"
+            aria-label={t('next')}
+            className="size-16 shrink-0 rounded-full p-0"
           >
-            <span className="mr-1">{t('next')}</span>
-            <ChevronRight className="size-4" />
+            <ChevronRight className="!size-7" aria-hidden />
           </Button>
         </div>
       </div>

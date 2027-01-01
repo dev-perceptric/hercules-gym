@@ -3,14 +3,9 @@ import type { MessageShape } from '@/i18n/message-types';
 
 export const exercises = {
   title: 'Egzersiz kataloğu',
-  savedCount:
-    '{count, plural, =0 {Kayıtlı egzersiz yok.} one {# egzersiz kayıtlı.} other {# egzersiz kayıtlı.}}',
   search: 'Egzersizleri ada göre ara',
   emptyTitle: 'Egzersiz yok',
-  emptyDescription: 'Katalog boş. Bir programda kullanmak için ilk egzersizini ekle.',
   noMatchTitle: 'Eşleşen egzersiz yok',
-  noMatchDescription: '“{query}” ile eşleşen bir egzersiz adı yok. Farklı bir arama dene.',
-  restSeconds: 'dinlenme {seconds} sn',
   editTitle: 'Egzersizi düzenle',
   addTitle: 'Egzersiz ekle',
   formDescription: 'Adı, kas grubunu ve kategoriyi gir.',
@@ -89,9 +84,6 @@ export const exercises = {
     noGym: 'Yalnızca orada yapabileceğin egzersizleri görmek için bir salonu ve ekipmanını kaydet.',
     manageGyms: 'Salonlar ve ekipman',
     clear: 'Filtreleri temizle',
-    noResultsTitle: 'Bu filtrelere uyan egzersiz yok',
-    noResultsDescription:
-      'Katalogda aramaya, kaslara ve salon ekipmanına aynı anda uyan bir şey yok.',
     resultCount:
       '{count, plural, =0 {Gösterilen egzersiz yok.} one {# egzersiz gösteriliyor.} other {# egzersiz gösteriliyor.}}',
   },

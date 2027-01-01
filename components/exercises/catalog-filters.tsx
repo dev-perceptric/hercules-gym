@@ -72,7 +72,9 @@ export function MuscleFilter({
               className={cn(
                 'stroke-background',
                 !active && 'pointer-events-none fill-muted',
-                active && !isSelected && 'cursor-pointer fill-muted-foreground/40 hover:fill-primary/50',
+                active &&
+                  !isSelected &&
+                  'cursor-pointer fill-muted-foreground/40 hover:fill-primary/50',
                 active && isSelected && 'cursor-pointer fill-primary',
               )}
               onClick={active ? () => onToggle(group) : undefined}
@@ -157,16 +159,8 @@ export function GymFilter({
   const selectId = useId();
   const noteId = useId();
 
-  if (!gym) {
-    return (
-      <p className="text-sm text-muted-foreground">
-        {t('noGym')}{' '}
-        <Link href="/settings" className="font-medium text-brand underline-offset-4 hover:underline">
-          {t('manageGyms')}
-        </Link>
-      </p>
-    );
-  }
+  // Nothing to filter by until a gym is saved.
+  if (!gym) return null;
 
   return (
     <div className="flex flex-col gap-2">

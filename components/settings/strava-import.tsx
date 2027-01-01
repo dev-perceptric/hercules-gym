@@ -173,7 +173,6 @@ export function StravaImport({ sleep }: Props) {
         className="hidden"
         onChange={onFilePicked}
       />
-      <p className="text-xs text-muted-foreground">{t('privacy')}</p>
 
       {busy && (
         <div className="space-y-2" data-testid="strava-progress">
@@ -208,7 +207,7 @@ export function StravaImport({ sleep }: Props) {
       )}
 
       {preview && !busy && (
-        <div className="rounded-md border p-3 text-sm" data-testid="import-preview">
+        <div className="" data-testid="import-preview">
           <p className="font-medium">{t('activities', { count: preview.importable })}</p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             {preview.byExercise.map((row) => (
@@ -220,9 +219,7 @@ export function StravaImport({ sleep }: Props) {
             {(preview.withoutFile ?? 0) > 0 && (
               <li>{t('withoutFile', { count: preview.withoutFile ?? 0 })}</li>
             )}
-            {preview.unsupported > 0 && (
-              <li>{t('unsupported', { count: preview.unsupported })}</li>
-            )}
+            {preview.unsupported > 0 && <li>{t('unsupported', { count: preview.unsupported })}</li>}
             {preview.tooLarge > 0 && <li>{t('tooLarge', { count: preview.tooLarge })}</li>}
             {preview.unreadable > 0 && (
               <li className="text-amber-700 dark:text-amber-400">

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openFold } from './helpers';
 
 // FIT cardio import (issues #249, #253): switch the settings import section to
 // FIT, upload MULTIPLE binary FIT files at once, check the aggregated dry-run
@@ -26,18 +27,29 @@ test('a lifter can import multiple FIT activities at once', async ({ page }) => 
   expect(registerRes.ok()).toBeTruthy();
 
   await page.goto('/settings');
-  await expect(page.getByText('Import from Strong')).toBeVisible();
+  const section = await openFold(page, 'Import');
 
   // Switch the source to FIT: the copy flips to the cardio activity import.
-  await page.getByLabel('Source app').click();
+  await section.getByRole('combobox', { name: 'Import' }).click();
   await page.getByRole('option', { name: 'FIT file' }).click();
-  await expect(page.getByText('Import a FIT activity')).toBeVisible();
 
   // Upload three binary files at once: the aggregated dry-run preview appears.
   await page.locator('input[type="file"][accept^=".fit"]').setInputFiles([
-    { name: 'run.fit', mimeType: 'application/octet-stream', buffer: Buffer.from(RUN_FIT_B64, 'base64') },
-    { name: 'ride.fit', mimeType: 'application/octet-stream', buffer: Buffer.from(BIKE_FIT_B64, 'base64') },
-    { name: 'run-hr.fit', mimeType: 'application/octet-stream', buffer: Buffer.from(RECORDS_FIT_B64, 'base64') },
+    {
+      name: 'run.fit',
+      mimeType: 'application/octet-stream',
+      buffer: Buffer.from(RUN_FIT_B64, 'base64'),
+    },
+    {
+      name: 'ride.fit',
+      mimeType: 'application/octet-stream',
+      buffer: Buffer.from(BIKE_FIT_B64, 'base64'),
+    },
+    {
+      name: 'run-hr.fit',
+      mimeType: 'application/octet-stream',
+      buffer: Buffer.from(RECORDS_FIT_B64, 'base64'),
+    },
   ]);
 
   const preview = page.getByTestId('import-preview');

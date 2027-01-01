@@ -4,27 +4,15 @@ import type { MessageShape } from '@/i18n/message-types';
 export const settings = {
   title: '设置',
   account: '账户',
-  appearance: '外观',
   session: '训练',
-  deviceOnly: '这些偏好设置仅保存在当前设备上。',
   vibration: '振动提醒',
-  vibrationDescription: '记录训练组和计时结束时振动提醒。',
   timerSound: '计时结束提示音',
-  timerSoundDescription: '休息计时结束时播放短暂的 880 Hz 提示音。',
   restFlash: '休息结束时闪烁屏幕',
-  restFlashDescription:
-    '休息结束时闪烁屏幕，适合嘈杂的健身房。如果启用了减少动态效果，屏幕只会改变颜色，不会闪烁。',
   readiness: '根据训练状态和肌肉酸痛调整建议负重',
-  readinessDescription:
-    '启用后，系统可根据近期的状态评估维持或降低建议负重。关闭后，负重建议仅按照训练计划的渐进安排生成。',
-  plateCalculator: '杠铃片计算器',
-  plateCalculatorDescription:
-    '设置杠铃杆重量及每侧可用的杠铃片。当没有启用已保存的健身房时，训练中的杠铃片计算器会使用这些数值。请按你的训练重量单位填写。',
   equipment: '器械（{unit}）',
   barWeight: '杠铃杆重量（{unit}）',
   platesPerSide: '每侧杠铃片（{unit}）',
   platesPlaceholder: '例如：25, 20, 15, 10, 5, 2.5, 1.25',
-  platesHint: '使用逗号和空格分隔杠铃片重量。',
   gyms: {
     title: '健身房与器械',
     description: '可以保存多个健身房。训练负重建议会使用本次训练开始时确定的器械清单。',
@@ -36,9 +24,6 @@ export const settings = {
     dumbbells: '哑铃重量（kg）',
     plates: '杠铃片规格（kg，每侧）',
     bars: '杠铃杆重量（kg）',
-    exerciseAvailability: '动作与器械',
-    exerciseAvailabilityDescription:
-      '标记当前健身房缺少的器械。对于固定器械和绳索器械，还可以选择填写所有可调节的重量档位。',
     searchExercises: '搜索动作',
     available: '可使用',
     machineWeights: '可选重量档位（kg）',
@@ -70,11 +55,7 @@ export const settings = {
     weeklyFrequencyLabel: '每周训练次数',
     weeklyFrequencyRange: '范围为 1～14 次。',
     unit: '重量单位',
-    unitDescription:
-      '更改重量的显示和输入单位。数据始终以 kg 保存，因此切换单位不会改变历史训练记录。',
     effortScale: '用力程度量表',
-    effortScaleDescription:
-      '更改用力程度的显示和输入方式。每组始终保存剩余可完成次数（RPE = 10 - RIR），因此切换量表不会改变历史训练记录。',
     effortRir: 'RIR（剩余可完成次数）',
     effortRpe: 'RPE（自觉用力程度）',
     notSet: '未设置',
@@ -92,8 +73,6 @@ export const settings = {
     kilograms: '千克（kg）',
     pounds: '磅（lb）',
     distanceUnit: '距离单位',
-    distanceUnitDescription:
-      '更改有氧训练中距离、配速和速度的显示和输入单位。距离始终以米保存，因此切换单位不会改变历史训练记录。“自动”会跟随重量单位：使用磅时为英里，使用千克时为公里。',
     distanceAuto: '自动（跟随重量单位）',
     kilometers: '公里（km）',
     miles: '英里（mi）',
@@ -126,10 +105,6 @@ export const settings = {
     importFailed: '导入失败。',
     confirm: '确认导入',
     previewOf: '文件预览：{file}',
-    cardioTitle: '导入 {kind} 活动',
-    appTitle: '从 {app} 导入',
-    cardioDescription: '导入有氧训练记录：{hint}。请先预览，再确认导入。',
-    appDescription: '从 {app} 应用导入训练历史：{hint}。请先预览，再确认导入。',
     activitiesSummary:
       '{count, plural, other {准备导入 # 项活动}}{skipped, plural, =0 {} other { · 跳过 # 项}}',
     possibleDuplicate: '可能重复',
@@ -144,8 +119,7 @@ export const settings = {
     duplicatesSkipped: '{count, plural, other {将跳过 # 条完全重复的记录}}',
     cardioIncluded: '{count, plural, other {包含 # 个有氧训练组}}（时长／距离）',
     cardioSkipped: '{count, plural, other {将跳过 # 条缺少有效时长的有氧记录}}',
-    nonSetRowsSkipped:
-      '{count, plural, other {将跳过 # 条休息计时或备注记录（不是训练组）}}',
+    nonSetRowsSkipped: '{count, plural, other {将跳过 # 条休息计时或备注记录（不是训练组）}}',
     existingDates: '以下日期已有训练记录：{dates}',
     unreadable: '{count, plural, other {有 # 行无法读取，将被跳过}}：',
     lineError: '第 {line} 行：{reason}',
@@ -165,7 +139,8 @@ export const settings = {
       fit: '从 Garmin 或其他运动手表导出 FIT 活动文件，将导入为一次包含时长、距离和心率的有氧训练',
       appleHealth:
         '在“健康”App 中轻点头像，再轻点“导出所有健康数据”，然后选择生成的 export.zip（或其中的 export.xml）',
-      strava: '在 strava.com 打开“设置”“我的账户”，在“下载或删除您的账户”下点击“开始”，申请存档，然后选择 Strava 通过邮件发来的 zip 文件',
+      strava:
+        '在 strava.com 打开“设置”“我的账户”，在“下载或删除您的账户”下点击“开始”，申请存档，然后选择 Strava 通过邮件发来的 zip 文件',
     },
     appleHealth: {
       description: '从 Apple 健康导入有氧训练：{hint}。先在此预览，再确认导入。',
@@ -188,8 +163,7 @@ export const settings = {
       conflicts: '{count, plural, other {# 次训练无法导入}}：你已有同名的非有氧动作',
       bodyMass: '{count, plural, other {同时导入 # 条体重记录}}',
       bodyMassDuplicates: '{count, plural, other {将跳过 # 条所在日期已有记录的体重记录}}',
-      done:
-        '已导入 {sessions, plural, other {# 次训练}}{weights, plural, =0 {} other {，# 条体重记录}}{skipped, plural, =0 {。} other {（跳过 # 条）。}}',
+      done: '已导入 {sessions, plural, other {# 次训练}}{weights, plural, =0 {} other {，# 条体重记录}}{skipped, plural, =0 {。} other {（跳过 # 条）。}}',
     },
     strava: {
       description: '从 Strava 导入活动：{hint}。先在此预览，再确认导入。',
@@ -202,7 +176,8 @@ export const settings = {
       cancelled: '导入已取消，未导入任何内容。',
       cancelledAfterStart: '导入已取消。已导入的活动会保留在训练历史中。',
       notZip: '此文件不是 zip 压缩包。请选择 Strava 通过邮件发给你的 zip 文件。',
-      notStrava: '此压缩包中没有 activities.csv，也没有 activities 文件夹。请选择 Strava 通过邮件发给你的 zip 文件。',
+      notStrava:
+        '此压缩包中没有 activities.csv，也没有 activities 文件夹。请选择 Strava 通过邮件发给你的 zip 文件。',
       unreadable: '无法读取此压缩包。',
       tooManyFiles: '此压缩包中的文件超过 {limit, number} 个，无法在此读取。',
       activities: '{count, plural, other {将导入 # 个活动}}',
@@ -224,23 +199,18 @@ export const settings = {
     created: 'MCP 连接已创建。',
     createError: '创建 MCP 连接失败。',
     permissions: '修改已保存数据的权限',
-    permissionsDescription:
-      '始终允许读取。请只开启此连接可以修改的内容；每次修改前，智能体仍会先展示操作供你确认。权限创建后无法更改：如需调整，请新建连接。',
     scopes: {
       programsWrite: {
         name: '训练计划',
-        description:
-          '创建和编辑训练计划及其训练日和动作，并启用训练计划。',
+        description: '创建和编辑训练计划及其训练日和动作，并启用训练计划。',
       },
       equipmentWrite: {
         name: '健身房器械',
-        description:
-          '更新自由重量器械、设备及其照片，以及历史训练组关联的器械。',
+        description: '更新自由重量器械、设备及其照片，以及历史训练组关联的器械。',
       },
       profileWrite: {
         name: '个人资料',
-        description:
-          '更新个人资料属性，例如当前体重。',
+        description: '更新个人资料属性，例如当前体重。',
       },
       sessionsWrite: {
         name: '训练记录',
@@ -254,7 +224,6 @@ export const settings = {
     copied: '连接地址已复制。',
     copy: '复制连接地址',
     activeKeys: '有效连接',
-    noKeys: '暂无 MCP 连接。',
     grants: '可修改：{scopes}',
     readOnly: '仅限读取',
     lastUsed: '上次使用：{date}',

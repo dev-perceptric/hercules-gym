@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { openFold } from './helpers';
 
 // Dedicated client IP so the UI signup does not share the default register
 // rate-limit bucket with other specs (issue #292).
@@ -59,25 +60,25 @@ test('a lifter can set, track, achieve, and remove an exercise goal', async ({ p
 
   // Set a goal of 100x5: the 90x5 best (e1RM 105 vs 116.7) is 90% there.
   await page.goto('/progress');
-  await expect(page.getByText('Goal - Goal Bench')).toBeVisible();
-  await page.getByRole('button', { name: 'Set a goal' }).click();
+  const goal = await openFold(page, 'Goal', 0);
+  await page.getByRole('button', { name: 'Add' }).click();
   await page.getByLabel(/target load/i).fill('100');
   await page.getByLabel(/target reps/i).fill('5');
-  await page.getByRole('button', { name: 'Save goal' }).click();
+  await page.getByRole('button', { name: 'Save' }).click();
 
-  await expect(page.getByText(/90% of the target/i)).toBeVisible();
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '90');
   await expect(page.getByText('Achieved')).not.toBeVisible();
 
   // Lower the target to 80x3: the existing 90x5 set already beats it.
-  await page.getByRole('button', { name: 'Edit goal' }).click();
+  await goal.getByRole('button', { name: 'Edit' }).click();
   await page.getByLabel(/target load/i).fill('80');
   await page.getByLabel(/target reps/i).fill('3');
-  await page.getByRole('button', { name: 'Save goal' }).click();
+  await page.getByRole('button', { name: 'Save' }).click();
 
   await expect(page.getByText('Achieved')).toBeVisible();
-  await expect(page.getByText(/100% of the target/i)).toBeVisible();
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '100');
 
   // Remove the goal.
   await page.getByRole('button', { name: 'Remove' }).click();
-  await expect(page.getByText(/no goal set for this exercise/i)).toBeVisible();
+  await expect(goal.getByRole('button', { name: 'Add' })).toBeVisible();
 });

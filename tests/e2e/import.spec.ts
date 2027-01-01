@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openFold } from './helpers';
 
 // Dedicated client IP so the UI signup does not share the default register
 // rate-limit bucket with other specs (issue #292).
@@ -24,16 +25,14 @@ test('a lifter can preview and confirm a Strong CSV import', async ({ page }) =>
   await expect(page).toHaveURL('/');
 
   await page.goto('/settings');
-  await expect(page.getByText('Import from Strong')).toBeVisible();
+  await openFold(page, 'Import');
 
   // Upload the file: the dry-run preview appears, nothing imported yet.
-  await page
-    .locator('input[type="file"][accept=".csv,text/csv"]')
-    .setInputFiles({
-      name: 'strong.csv',
-      mimeType: 'text/csv',
-      buffer: Buffer.from(STRONG_CSV, 'utf-8'),
-    });
+  await page.locator('input[type="file"][accept=".csv,text/csv"]').setInputFiles({
+    name: 'strong.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from(STRONG_CSV, 'utf-8'),
+  });
 
   const preview = page.getByTestId('import-preview');
   await expect(preview).toBeVisible();

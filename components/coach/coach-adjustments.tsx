@@ -20,6 +20,7 @@ import { CardioPrescriptionFields } from '@/components/shared/cardio-prescriptio
 import type { ProgramExerciseDefaults } from './coach-client';
 import { useExerciseName } from '@/components/shared/use-exercise-name';
 import { useEffortScale } from '@/components/shared/effort-scale-provider';
+import { SectionTitle } from '@/components/shared/headings';
 import { EffortInput } from '@/components/shared/effort-input';
 
 interface Props {
@@ -56,6 +57,7 @@ export function CoachAdjustments({
   onApplied,
 }: Props) {
   const t = useTranslations('coach.adjustments');
+  const headings = useTranslations('headings');
   const exerciseName = useExerciseName();
   // The effort target is shown and edited on the user's scale; the adjustment
   // keeps the stored RIR (issue #390).
@@ -169,23 +171,14 @@ export function CoachAdjustments({
     <Card>
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal className="size-5" />
-            <h2 className="text-base font-semibold">{t('title')}</h2>
-          </div>
+          <SectionTitle icon={SlidersHorizontal}>{headings('changes')}</SectionTitle>
           {alreadyApplied && <Badge variant="secondary">{t('applied')}</Badge>}
         </div>
-        <p className="text-xs text-muted-foreground">{t('description')}</p>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col divide-y divide-border">
           {rows.map((row, i) => (
-            <li
-              key={i}
-              className={`rounded-md border p-3 transition-colors ${
-                row.selected ? 'border-brand/40 bg-primary/5' : 'border-border'
-              }`}
-            >
+            <li key={i} className="py-6">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <p className="font-medium">{exerciseName(row.data.exerciseName)}</p>
@@ -232,15 +225,13 @@ export function CoachAdjustments({
                     disabled={!row.selected || pending}
                   />
                   <div className="flex flex-col gap-1">
-                    <span className="text-xs uppercase tracking-wide text-muted-foreground">
-                      {effortScale}
-                    </span>
+                    <span className="text-sm text-muted-foreground">{effortScale}</span>
                     <EffortInput
                       aria-label={effortScale}
                       rir={row.data.suggestedRIR ?? null}
                       onRirChange={(rir) => patchRow(i, { suggestedRIR: rir })}
                       disabled={!row.selected || pending}
-                      className="h-9 text-center text-sm"
+                      className="text-center"
                     />
                   </div>
                   <NumberField
@@ -251,12 +242,11 @@ export function CoachAdjustments({
                   />
                   {row.data.suggestedLoad != null && (
                     <div className="flex flex-col gap-1">
-                      <span className="text-xs uppercase tracking-wide text-muted-foreground">
-                        {t('targetLoad')}
-                      </span>
+                      <span className="text-sm text-muted-foreground">{t('targetLoad')}</span>
                       <span className="text-sm font-medium">
                         {row.data.suggestedLoad} kg
-                        {row.data.currentLoad != null && t('versus', { value: row.data.currentLoad })}
+                        {row.data.currentLoad != null &&
+                          t('versus', { value: row.data.currentLoad })}
                       </span>
                     </div>
                   )}
@@ -266,7 +256,7 @@ export function CoachAdjustments({
           ))}
         </ul>
 
-        <div className="flex flex-col gap-2 border-t border-border/40 pt-3">
+        <div className="flex flex-col gap-2 pt-3">
           {error && <p className="text-sm text-rose-600">{error}</p>}
           {feedback && <p className="text-sm text-emerald-600">{feedback}</p>}
           <Button
@@ -278,12 +268,12 @@ export function CoachAdjustments({
             {pending ? (
               <>
                 <Loader2 className="size-5 animate-spin" />
-                <span className="ml-2">{t('applying')}</span>
+                <span>{t('applying')}</span>
               </>
             ) : (
               <>
                 <Check className="size-5" />
-                <span className="ml-2">{t('apply', { count: selectedCount })}</span>
+                <span>{t('apply', { count: selectedCount })}</span>
               </>
             )}
           </Button>
@@ -306,7 +296,7 @@ function NumberField({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-xs uppercase tracking-wide text-muted-foreground">{label}</span>
+      <span className="text-sm text-muted-foreground">{label}</span>
       <Input
         type="number"
         inputMode="numeric"
@@ -320,7 +310,7 @@ function NumberField({
           }
         }}
         disabled={disabled}
-        className="h-9 text-center text-sm"
+        className="text-center"
       />
     </div>
   );

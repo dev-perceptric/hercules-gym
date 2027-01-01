@@ -2,21 +2,6 @@ import { dashboard as english } from '../en/dashboard';
 import type { MessageShape } from '@/i18n/message-types';
 
 export const dashboard = {
-  activeSession: 'Sessione attiva',
-  sessionFallback: 'Sessione',
-  startedOn: '{name}, in corso dal {date}',
-  resumeSession: 'Riprendi la sessione',
-  noActiveProgram: 'Nessun programma attivo',
-  noActiveProgramDescription: 'Attiva un programma per iniziare una sessione.',
-  viewPrograms: 'Vedi i programmi',
-  emptyProgram: 'Programma vuoto',
-  emptyProgramDescription: '{name} non ha nessuna sessione configurata.',
-  configureProgram: 'Configura il programma',
-  startSession: 'Inizia una sessione',
-  startEmpty: 'Inizia una sessione vuota',
-  activeProgram: 'Programma attivo: {name}',
-  chooseSession: 'Scegli una sessione',
-  programSessions: 'Sessioni del programma',
   insight: {
     deloadTitle: 'Forse è il momento di recuperare',
     stalledTitle:

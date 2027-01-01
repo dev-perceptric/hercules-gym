@@ -96,8 +96,6 @@ describe('VolumeTargetEditor (issue #211)', () => {
     renderEditor({ custom: false });
 
     await user.click(screen.getByRole('button', { name: 'Edit' }));
-    expect(
-      screen.queryByRole('button', { name: /reset to default/i }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /reset to default/i })).not.toBeInTheDocument();
   });
 });

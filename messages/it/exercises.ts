@@ -3,15 +3,9 @@ import type { MessageShape } from '@/i18n/message-types';
 
 export const exercises = {
   title: 'Catalogo esercizi',
-  savedCount:
-    '{count, plural, =0 {Nessun esercizio salvato.} one {# esercizio salvato.} other {# esercizi salvati.}}',
   search: 'Cerca esercizi per nome',
   emptyTitle: 'Nessun esercizio',
-  emptyDescription:
-    'Il catalogo è vuoto. Aggiungi il tuo primo esercizio per poterlo usare in un programma.',
   noMatchTitle: 'Nessun esercizio corrisponde',
-  noMatchDescription: 'Nessun nome di esercizio corrisponde a «{query}». Prova un’altra ricerca.',
-  restSeconds: 'recupero {seconds} s',
   editTitle: 'Modifica esercizio',
   addTitle: 'Aggiungi un esercizio',
   formDescription: 'Inserisci il nome, il gruppo muscolare e la categoria.',
@@ -92,9 +86,6 @@ export const exercises = {
       'Salva una palestra e la sua attrezzatura per vedere solo gli esercizi che puoi fare lì.',
     manageGyms: 'Palestre e attrezzatura',
     clear: 'Rimuovi filtri',
-    noResultsTitle: 'Nessun esercizio corrisponde a questi filtri',
-    noResultsDescription:
-      'Niente nel catalogo corrisponde insieme alla ricerca, ai muscoli e all’attrezzatura della palestra.',
     resultCount:
       '{count, plural, =0 {Nessun esercizio mostrato.} one {# esercizio mostrato.} other {# esercizi mostrati.}}',
   },

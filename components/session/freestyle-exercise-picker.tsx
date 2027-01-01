@@ -1,15 +1,16 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { Search, Star } from 'lucide-react';
+import { Dumbbell, Search, Star } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { favoritesFirst } from '@/lib/exercise-favorites';
 import { addedExerciseTargets } from '@/lib/freestyle';
 import { matchesSearch } from '@/lib/search-fold';
 import { useExerciseName } from '@/components/shared/use-exercise-name';
+import { SectionTitle } from '@/components/shared/headings';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import type { SessionCatalogExercise } from '@/components/session/session-exercise-menu';
 
@@ -25,7 +26,7 @@ export function FreestyleExercisePicker({
   catalog: SessionCatalogExercise[];
   onAdded: () => void;
 }) {
-  const t = useTranslations('session');
+  const headings = useTranslations('headings');
   const menu = useTranslations('session.exerciseMenu');
   const exerciseName = useExerciseName();
   const locale = useLocale();
@@ -78,20 +79,19 @@ export function FreestyleExercisePicker({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">{t('freestyleEmptyTitle')}</CardTitle>
-        <CardDescription>{t('freestyleEmptyDescription')}</CardDescription>
+        <SectionTitle icon={Dumbbell}>{headings('exercises')}</SectionTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <div className="relative">
           <Search
-            className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+            className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
             aria-hidden
           />
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={menu('searchExercises')}
-            className="pl-9"
+            className="pl-12"
             aria-label={menu('searchExercises')}
           />
         </div>

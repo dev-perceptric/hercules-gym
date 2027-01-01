@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, screen } from '@testing-library/react';
+import { renderOpen as render } from '@/components/shared/test-folds';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import englishMessages from '@/messages/en';
@@ -79,12 +80,9 @@ describe.each(['en', 'zh-CN'] as const)('static application UI in %s', (locale) 
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
     localized(locale, <PhotosCard photos={[]} />);
-    expect(
-      screen.getByRole('heading', { name: zh ? '体型进度照片' : 'Progress photos' }),
-    ).toBeInTheDocument();
-    expect(screen.getByLabelText(zh ? '照片' : 'Photo')).toHaveAttribute('type', 'file');
+    expect(screen.getByText(zh ? '照片' : 'Photos', { selector: 'summary *' })).toBeInTheDocument();
+    expect(screen.getByLabelText(zh ? '照片' : 'Photos')).toHaveAttribute('type', 'file');
     expect(screen.getByLabelText(zh ? '日期' : 'Date')).toHaveAttribute('type', 'date');
-    expect(screen.getByText(zh ? /只有你可以查看/ : /only visible to you/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: zh ? '上传' : 'Upload' }));
     expect(toast.error).toHaveBeenCalledWith(zh ? '请先选择照片。' : 'Choose a photo first.');
     expect(fetchMock).not.toHaveBeenCalled();
@@ -149,13 +147,7 @@ describe.each(['en', 'zh-CN'] as const)('static application UI in %s', (locale) 
         ]}
       />,
     );
-    expect(
-      screen.getByText(
-        zh
-          ? '本周：45 分钟 · 5.5 公里 · 1 次训练 · 最近 2 周合计：135 分钟，15.5 公里。'
-          : 'This week: 45 min · 5.5 km · 1 session · 2-week total: 135 min, 15.5 km.',
-      ),
-    ).toBeInTheDocument();
+    expect(screen.getByText(zh ? '45 分钟' : '45 min')).toBeInTheDocument();
     expect(screen.getByText(zh ? '45 分钟: 时长' : '45 min: Duration')).toBeInTheDocument();
     expect(
       screen.getByText(
@@ -164,21 +156,26 @@ describe.each(['en', 'zh-CN'] as const)('static application UI in %s', (locale) 
     ).toBeInTheDocument();
   });
 
+  it('converts the weekly distance to miles for a miles user (issue #582)', () => {
+    localized(locale, <ConditioningCard weeks={[]} distanceUnit="mi" />);
+    // The tooltip stub carries a 5.5 km week.
+    expect(
+      screen.getByText(
+        zh ? '06/08 所在周 · 3.42 mi · 1 次训练' : 'Week of 06/08 · 3.42 mi · 1 session',
+      ),
+    ).toBeInTheDocument();
+  });
+
   it('localizes import instructions and all activity file options without calling the import API', async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
     localized(locale, <ImportSection />);
-    expect(
-      screen.getByText(
-        zh ? /在 Strong 中导出 CSV/ : /export it as CSV \(Settings, then Export data\)/,
-      ),
-    ).toBeInTheDocument();
     const user = userEvent.setup();
     Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
       configurable: true,
       value: vi.fn(),
     });
-    screen.getByRole('combobox', { name: zh ? '来源应用' : 'Source app' }).focus();
+    screen.getByRole('combobox', { name: zh ? '导入' : 'Import' }).focus();
     await user.keyboard('{ArrowDown}');
     for (const format of ['TCX', 'GPX', 'FIT']) {
       expect(
@@ -186,19 +183,12 @@ describe.each(['en', 'zh-CN'] as const)('static application UI in %s', (locale) 
       ).toBeInTheDocument();
     }
     await user.click(screen.getByRole('option', { name: zh ? 'TCX 文件' : 'TCX file' }));
-    expect(
-      screen.getByText(zh ? /从运动手表平台/ : /export the activity as TCX/),
-    ).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('omits optional conditioning distance and session text for an empty window', () => {
     localized(locale, <ConditioningCard weeks={[]} />);
-    expect(
-      screen.getByText(
-        zh ? '本周：0 分钟 · 最近 0 周合计：0 分钟。' : 'This week: 0 min · 0-week total: 0 min.',
-      ),
-    ).toBeInTheDocument();
+    expect(screen.getByText(zh ? '0 分钟' : '0 min')).toBeInTheDocument();
     expect(screen.queryByText(/none/)).not.toBeInTheDocument();
   });
 

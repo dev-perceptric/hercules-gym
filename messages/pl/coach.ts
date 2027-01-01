@@ -4,39 +4,26 @@ import type { MessageShape } from '@/i18n/message-types';
 export const coach = {
   title: 'Trener',
   description: 'Cotygodniowe podsumowanie treningu od AI.',
-  chatTitle: 'Czat',
-  chatDescription: 'Rozmawiaj z trenerem, który zna Twoje dane treningowe.',
   conversation: 'Rozmowa',
   client: {
     generating: 'Generowanie (10-20 s)...',
-    request: 'Poproś o podsumowanie tygodnia',
     empty: 'Nie ma jeszcze podsumowania. Poproś o pierwsze powyżej.',
     unknownError: 'Nieznany błąd',
     tooManyDebriefs: 'Zbyt wiele próśb o podsumowanie. Spróbuj ponownie później.',
     keyMissing: 'Brak klucza {provider}',
-    keySetup: 'Ustaw {variable} w pliku .env, aby włączyć trenera.',
     applied: 'Zastosowano',
-    debriefFrom: 'Podsumowanie z {date}',
     weekOf: 'Tydzień od {date}',
   },
   chat: {
-    apiKey: 'Ustaw {variable} w pliku .env, aby włączyć czat.',
     liveSession: 'Podłączono bieżącą sesję.',
     new: 'Nowa',
     placeholder: 'Napisz do trenera...',
     send: 'Wyślij',
-    liveSessionDescription:
-      'Trener widzi zapisane do tej pory serie i cele programu na ten trening.',
-    emptySession:
-      'Pytanie w trakcie treningu? Zapytaj o kolejną serię, ciężar, który nie pasuje, albo zamianę ćwiczenia.',
     empty:
       'Zapytaj o przełamanie stagnacji, objętość treningu, progresję, regenerację albo zmiany przy kontuzji.',
-    advisory:
-      'Czat doradza, ale nie może zmieniać Twoich danych. Zmiany wprowadzasz samodzielnie na stronie Programy albo z podsumowania tygodnia.',
   },
   context: {
     title: 'Co widzi trener',
-    teaser: 'Kontekst treningowy stojący za każdym podsumowaniem. Dotknij, aby rozwinąć.',
     history: 'Historia treningów',
     goals: 'Cele',
     achieved: 'osiągnięto',

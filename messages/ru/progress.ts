@@ -4,20 +4,12 @@ import type { MessageShape } from '@/i18n/message-types';
 export const progress = {
   title: 'Прогресс',
   emptyTitle: 'Данных о прогрессе пока нет',
-  emptyDescription:
-    'Запишите несколько тренировок, и здесь появятся графики и рекорды за последние {weeks} недель.',
-  firstSession: 'Записать первую тренировку',
   dashboard: {
-    maxLoad: 'Максимальный вес и расчётный 1ПМ',
     chooseExercise: 'Выберите упражнение',
     maxLoadSeries: 'Максимальный вес ({unit})',
     oneRmSeries: 'Расчётный 1ПМ ({unit})',
-    trainingLoads: 'Тренировочные веса',
     load: 'Вес',
-    weeklyVolume: 'Недельный объём по группам мышц',
     stalled: 'Упражнения без прогресса',
-    landmarks: 'Ориентиры объёма',
-    recap: 'Итоги последних 12 недель',
     exercise: 'Упражнение',
     sessions: 'Тренировки',
     loadRange: 'Вес: начало → конец',
@@ -25,24 +17,11 @@ export const progress = {
     inRange: 'В диапазоне',
     aboveMrv: 'Выше MRV',
     noProgress: 'Расчётный 1ПМ не вырос за последние {count} тренировок.',
-    noProgressAdvice:
-      'Расчётный 1ПМ не вырос за последние {count} тренировок. Рассмотрите разгрузку, смену диапазона повторов или упражнения.',
-    noExerciseData: 'Для этого упражнения пока нет данных.',
     show: 'Показать',
     hide: 'Скрыть',
-    loadingDescription:
-      'Проценты от вашего лучшего расчётного 1ПМ ({value}) с округлением до доступного шага веса. Ориентир для планирования, а не назначение.',
     oneRmPercent: '% от 1ПМ',
-    weeklyVolumeDescription: 'Объём = сумма веса × повторения только в рабочих подходах.',
-    noWeeklyData: 'Недельных данных пока нет.',
     weekLabel: 'Нед. {week}',
-    landmarksDescription:
-      'Рабочие подходы за {week} по сравнению с вашим диапазоном (MEV-MRV) для каждой группы мышц. По умолчанию {mev}-{mrv} подходов в неделю; нажмите «Изменить», чтобы задать свой диапазон. Это общий ориентир для гипертрофии, а не назначение.',
-    custom: 'свой',
     default: 'по умолчанию',
-    frequency:
-      '{count, plural, one {# раз/нед.} few {# раза/нед.} many {# раз/нед.} other {# раза/нед.}}',
-    noRecapData: 'Нет упражнений с достаточным количеством данных.',
     stalledBadge: 'Без прогресса',
     deltaLoad: 'Δ вес',
   },
@@ -50,13 +29,8 @@ export const progress = {
     title: 'Вес тела',
     current: 'Текущий: {weight}',
     label: 'Вес тела ({unit})',
-    log: 'Записать',
     empty: 'Вес тела ещё не записан. Добавьте первое измерение.',
-    second: 'Добавьте второе измерение, чтобы увидеть динамику.',
-    onDate: 'от {date}',
     goalLabel: 'Цель ({unit})',
-    goalSet: 'Задать цель',
-    goalRemove: 'Убрать цель',
     goalLine: 'Цель',
     goal: 'Цель: {weight}',
     goalToLose: 'осталось сбросить {weight}',
@@ -73,10 +47,7 @@ export const progress = {
     title: 'Замеры',
     site: 'Область',
     value: 'Значение ({unit})',
-    log: 'Записать',
     empty: 'Замеров «{site}» пока нет. Добавьте первое измерение.',
-    second: 'Добавьте второй замер «{site}», чтобы увидеть динамику.',
-    onDate: 'от {date}',
     invalid: 'Введите положительное значение замера.',
     logged: 'Замер записан.',
     logError: 'Не удалось записать замер.',
@@ -107,22 +78,12 @@ export const progress = {
       'На этой неделе: {minutes} мин{distance, select, none {} other { · {distance} {unit}}}{current, select, none {} other { · {sessions, plural, one {# тренировка} few {# тренировки} many {# тренировок} other {# тренировки}}}} · Итого за {weeks} нед.: {totalMinutes} мин{totalDistance, select, none {} other {, {totalDistance} {unit}}}.',
   },
   deload: {
-    activeTitle: 'Идёт неделя разгрузки',
-    activeDescription:
-      'До {date} рекомендуемые веса будут примерно на 10% легче. Затем обычная прогрессия возобновится автоматически.',
     end: 'Завершить разгрузку',
-    dueTitle: 'Похоже, пора провести разгрузку',
-    dueDescription:
-      'Разгрузка снижает рекомендуемые веса примерно на 10% на 7 дней, после чего обычная прогрессия возобновляется. Её можно завершить раньше.',
     start: 'Начать неделю разгрузки',
     started: 'Неделя разгрузки начата. Рекомендации снижены на 7 дней.',
     ended: 'Разгрузка завершена. Рекомендации вернулись к обычной прогрессии.',
     startError: 'Не удалось начать разгрузку.',
     endError: 'Не удалось завершить разгрузку.',
-    stalledReason:
-      '{count, plural, one {Прогресс остановился в # упражнении: {names}.} few {Прогресс остановился в # упражнениях: {names}.} many {Прогресс остановился в # упражнениях: {names}.} other {Прогресс остановился в # упражнения: {names}.}}',
-    readinessReason:
-      'Средняя готовность за последние {checkins, plural, one {# оценку} few {# оценки} many {# оценок} other {# оценки}} составляет {average}/5.',
   },
   records: {
     title: 'Рекорды',
@@ -134,8 +95,7 @@ export const progress = {
     title: 'Регулярность тренировок',
     description:
       'Тренировочных дней в неделю за последние {weeks} недель{target, select, none {.} other { (цель: {target}/нед.).}}',
-    streak:
-      'текущая серия ({weeks, plural, one {# неделя} few {# недели} many {# недель} other {# недели}})',
+    streak: '{weeks, plural, one {неделя} few {недели} many {недель} other {недели}}',
     aria: 'Тренировочных дней в неделю',
     weekTitle:
       '{week}: {days, plural, one {# тренировочный день} few {# тренировочных дня} many {# тренировочных дней} other {# тренировочных дня}}',
@@ -201,10 +161,8 @@ export const progress = {
   },
   photos: {
     title: 'Фотографии прогресса',
-    photo: 'Фото',
     date: 'Дата',
     note: 'Заметка (необязательно)',
-    notePlaceholder: 'например, конец сушки',
     chooseFirst: 'Сначала выберите фотографию.',
     uploadError: 'Не удалось загрузить фотографию.',
     added: 'Фотография добавлена.',

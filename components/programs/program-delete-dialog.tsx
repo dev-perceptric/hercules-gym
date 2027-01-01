@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   AlertDialog,
@@ -14,21 +13,22 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
 
-export function ProgramDeleteButton({
+export function ProgramDeleteDialog({
+  open,
+  onOpenChange,
   programId,
   programName,
 }: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   programId: string;
   programName: string;
 }) {
   const t = useTranslations('programs');
   const common = useTranslations('common');
   const router = useRouter();
-  const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   function handleDelete() {
@@ -39,24 +39,14 @@ export function ProgramDeleteButton({
         return;
       }
       toast.success(t('deleted'));
-      setOpen(false);
+      onOpenChange(false);
       router.push('/programs');
       router.refresh();
     });
   }
 
   return (
-    <AlertDialog open={open} onOpenChange={setOpen}>
-      <AlertDialogTrigger asChild>
-        <Button
-          variant="outline"
-          size="sm"
-          className="min-h-tap text-destructive hover:bg-destructive/10 hover:text-destructive"
-        >
-          <Trash2 className="size-4" />
-          <span className="ml-2">{common('actions.delete')}</span>
-        </Button>
-      </AlertDialogTrigger>
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('deleteTitle')}</AlertDialogTitle>

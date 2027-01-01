@@ -2,10 +2,8 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Building2 } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
+import { Dumbbell } from 'lucide-react';
+import { Rows, SectionTitle } from '@/components/shared/headings';
 import {
   Select,
   SelectContent,
@@ -14,6 +12,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { PlanTodayCard } from '@/components/session/plan-today-card';
+import { ReadinessCheckin } from '@/components/session/readiness-checkin';
 import { StartWorkoutButton } from '@/components/session/start-workout-button';
 
 interface WorkoutOption {
@@ -32,79 +31,63 @@ export function WorkoutStartList({
   gyms: Array<{ id: string; name: string }>;
   activeGymId: string | null;
 }) {
-  const t = useTranslations('session');
+  const t = useTranslations('headings');
+  const session = useTranslations('session');
   const common = useTranslations('common');
   const [gymId, setGymId] = useState(activeGymId ?? gyms[0]?.id ?? 'none');
 
+  const gym = gymId === 'none' ? null : gymId;
   return (
-    <>
-      {gyms.length > 0 && (
-        <div className="space-y-2 rounded-md border p-3">
-          <Label className="flex items-center gap-2">
-            <Building2 className="size-4" />
-            {t('trainingGym')}
-          </Label>
+    <section className="flex flex-col gap-6">
+      <div className="flex min-h-12 items-center justify-between gap-3">
+        <SectionTitle icon={Dumbbell}>{t('workouts')}</SectionTitle>
+        {gyms.length > 1 && (
           <Select value={gymId} onValueChange={setGymId}>
-            <SelectTrigger>
+            <SelectTrigger aria-label={session('trainingGym')} className="w-auto max-w-44 gap-2">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {gyms.map((gym) => (
-                <SelectItem key={gym.id} value={gym.id}>
-                  {gym.name}
+              {gyms.map((g) => (
+                <SelectItem key={g.id} value={g.id}>
+                  {g.name}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-          <p className="text-xs text-muted-foreground">{t('trainingGymDescription')}</p>
-        </div>
-      )}
+        )}
+      </div>
 
-      <ul className="flex flex-col gap-3">
+      <ul className="flex flex-col divide-y divide-border">
         {workouts.map((workout) => (
-          <li key={workout.id}>
-            <Card>
-              <CardHeader className="pb-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <CardTitle className="text-base">{workout.name}</CardTitle>
-                    <CardDescription className="text-xs">
-                      {common('counts.exercises', { count: workout.exerciseCount })}
-                    </CardDescription>
-                  </div>
-                  {workout.day && <Badge variant="secondary">{workout.day}</Badge>}
-                </div>
-              </CardHeader>
-              <CardContent className="pt-0">
-                <StartWorkoutButton
-                  workoutId={workout.id}
-                  gymId={gymId === 'none' ? null : gymId}
-                  disabled={workout.exerciseCount === 0}
-                />
-              </CardContent>
-            </Card>
+          <li key={workout.id} className="flex items-center gap-4 py-4">
+            <div className="min-w-0 flex-1">
+              <h3 className="text-lg font-semibold">{workout.name}</h3>
+              <p className="text-sm text-muted-foreground">
+                {[workout.day, common('counts.exercises', { count: workout.exerciseCount })]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+            </div>
+            <StartWorkoutButton
+              workoutId={workout.id}
+              gymId={gym}
+              disabled={workout.exerciseCount === 0}
+              label={workout.name}
+            />
           </li>
         ))}
         {/* Freestyle (issue #388): train off-plan without a throwaway program. */}
-        <li>
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base">{t('freestyleSession')}</CardTitle>
-              <CardDescription className="text-xs">{t('startEmptyDescription')}</CardDescription>
-            </CardHeader>
-            <CardContent className="pt-0">
-              <StartWorkoutButton
-                gymId={gymId === 'none' ? null : gymId}
-                variant={workouts.length > 0 ? 'outline' : 'default'}
-              />
-            </CardContent>
-          </Card>
+        <li className="flex items-center gap-4 py-4">
+          <h3 className="min-w-0 flex-1 text-lg font-semibold">{t('freeWorkout')}</h3>
+          <StartWorkoutButton gymId={gym} variant="outline" label={t('freeWorkout')} />
         </li>
       </ul>
 
-      {/* Plan today for me (issue #539): a generated session for the gym
-          selected above. Outside the list: it is not a saved workout. */}
-      <PlanTodayCard gymId={gymId === 'none' ? null : gymId} />
-    </>
+      <Rows>
+        {/* A generated session for the gym selected above (issue #539). */}
+        <PlanTodayCard gymId={gym} />
+        <ReadinessCheckin />
+      </Rows>
+    </section>
   );
 }

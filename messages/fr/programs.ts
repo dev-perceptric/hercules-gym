@@ -4,28 +4,10 @@ import type { MessageShape } from '@/i18n/message-types';
 export const programs = {
   title: 'Programmes',
   count: '{count, plural, =0 {Aucun programme} one {# programme} other {# programmes}}.',
-  generateWithAi: 'Générer avec l’IA',
   create: 'Créer',
-  noProgram: 'Aucun programme',
-  noProgramDescription: 'Créez votre premier programme pour pouvoir démarrer une séance.',
   active: 'Actif',
-  startedOn: '{phase} · démarré le {date}',
-  listSummary:
-    '{workouts, plural, one {# séance} other {# séances}} · {logged, plural, one {# séance enregistrée} other {# séances enregistrées}}',
-  newProgram: 'Nouveau programme',
-  startFromTemplate: 'Partir d’un modèle',
-  templateTeaser:
-    'Suivez un programme éprouvé (5/3/1, GZCLP, nSuns, PPL, Haut/Bas) tel qu’il a été écrit.',
-  browse: 'Parcourir',
-  templateDescription:
-    'Instanciez un programme connu tel qu’il a été écrit. Le coach IA conseille dans ce cadre - il ne restructurera pas votre programme en silence.',
-  aiProgram: 'Programme IA',
   programName: 'Nom du programme',
-  programNamePlaceholder: 'ex. Hypertrophie 2026 - Phase 1',
   phase: 'Phase',
-  phasePlaceholder: 'ex. Hypertrophie, Force, Stress métabolique',
-  descriptionOptional: 'Description (facultatif)',
-  createProgram: 'Créer le programme',
   creating: 'Création...',
   created: 'Programme créé.',
   updated: 'Programme mis à jour.',
@@ -39,10 +21,7 @@ export const programs = {
   deactivate: 'Désactiver',
   editProgram: 'Modifier le programme',
   sessions: 'Séances',
-  addSession: 'Ajouter une séance',
   noSessions: 'Aucune séance',
-  noSessionsDescription:
-    'Ajoutez une première séance pour structurer ce programme (ex. Haut du corps, Bas du corps).',
   deleteTitle: 'Supprimer ce programme ?',
   deleteDescription:
     '« {name} » sera supprimé avec ses séances et ses exercices programmés. L’historique d’entraînement passé sera conservé sans programme associé.',
@@ -52,7 +31,6 @@ export const programs = {
   duplicateError: 'Impossible de dupliquer le programme.',
   copySuffix: '(copie)',
   templateCreated: 'Programme créé depuis le modèle.',
-  templateUse: 'Utiliser ce modèle',
   dayCount: '{count, plural, one {# jour} other {# jours}}',
   workout: {
     actions: 'Actions de la séance',
@@ -68,7 +46,6 @@ export const programs = {
     day: 'Jour (facultatif)',
     flexible: 'Flexible',
     empty: 'Aucun exercice programmé. Utilisez le bouton ci-dessous pour en ajouter.',
-    catalogEmpty: 'Le catalogue est vide. Ajoutez d’abord un exercice dans Catalogue.',
     supersetUpdateError: 'Impossible de mettre à jour le superset.',
     reorderError: 'Impossible de sauvegarder le nouvel ordre.',
     reorderStale:
@@ -102,8 +79,6 @@ export const programs = {
     autoregulationMode: 'Mode série suivante',
     preserveRir: 'Préserver le RIR',
     preserveReps: 'Préserver les reps',
-    preserveRirShort: 'RIR auto',
-    preserveRepsShort: 'Reps auto',
     preserveRirHelp:
       'Garde l’effort stable ; les répétitions peuvent baisser avec l’accumulation de fatigue.',
     preserveRepsHelp:
@@ -122,11 +97,11 @@ export const programs = {
     unpair: 'Dissocier le superset',
     superset: 'Superset {label}',
     prescription: '{sets} séries × {reps} reps · {effort} · repos {seconds} s',
-    tempoValue: ' · tempo {tempo}',
     cardioDuration: 'Durée (min)',
     cardioDistance: 'Distance ({unit}, facultatif)',
     cardioDurationError: 'Saisissez une durée en minutes, 1440 au maximum.',
-    cardioDistanceError: 'Saisissez une distance de {max} {unit} au maximum, ou laissez le champ vide.',
+    cardioDistanceError:
+      'Saisissez une distance de {max} {unit} au maximum, ou laissez le champ vide.',
     cardioNoTarget: 'Cardio - aucun objectif défini',
     cardioSpeed: 'Vitesse ({unit}, facultatif)',
     cardioIncline: 'Pente (%, facultatif)',
@@ -169,17 +144,13 @@ export const programs = {
       'Décrivez votre objectif, vos disponibilités, votre expérience et vos contraintes. Vous pourrez modifier le résultat avant de l’enregistrer.',
     placeholder:
       'ex. Hypertrophie, 4 séances/semaine, split haut/bas, avec peu de développés au-dessus de la tête.',
-    generating: 'Génération (10-30 s)...',
     review: 'Relire et modifier',
-    reviewDescription: 'Ajustez ce que vous voulez, puis créez le programme. Il démarre inactif.',
     generationError: 'La génération a échoué.',
     saveError: 'Impossible d’enregistrer le programme généré.',
     removeWorkout: 'Retirer la séance',
     removeExercise: 'Retirer l’exercice',
     adjustedTitle:
       '{count, plural, one {# valeur ajustée} other {# valeurs ajustées}} pour respecter les plages autorisées',
-    adjustedDescription:
-      'L’IA a renvoyé des valeurs que Hercules Gym n’accepte pas. Chacune a été ramenée à la valeur autorisée la plus proche, jamais vers une prescription plus lourde. Vérifiez-les avant de créer le programme.',
     adjustedItem: '{workout} / {exercise} - {field}: {received} → {used}',
   },
 } satisfies MessageShape<typeof english>;

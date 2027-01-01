@@ -48,15 +48,9 @@ export function LogoutButton() {
   }
 
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={handleLogout}
-      disabled={isPending}
-      aria-label={t('logout')}
-    >
-      <LogOut className="size-4" />
-      <span className="ml-2 hidden sm:inline">{t('logout')}</span>
+    <Button variant="secondary" onClick={handleLogout} disabled={isPending}>
+      <LogOut aria-hidden />
+      {t('logout')}
     </Button>
   );
 }

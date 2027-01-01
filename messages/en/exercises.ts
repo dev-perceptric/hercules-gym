@@ -1,13 +1,8 @@
 export const exercises = {
   title: 'Exercise catalog',
-  savedCount:
-    '{count, plural, =0 {No exercises saved.} one {# exercise saved.} other {# exercises saved.}}',
   search: 'Search exercises by name',
   emptyTitle: 'No exercises',
-  emptyDescription: 'The catalog is empty. Add your first exercise so you can use it in a program.',
   noMatchTitle: 'No exercises match',
-  noMatchDescription: 'No exercise name matches “{query}”. Try a different search.',
-  restSeconds: 'rest {seconds}s',
   editTitle: 'Edit exercise',
   addTitle: 'Add an exercise',
   formDescription: 'Enter the name, muscle group and category.',
@@ -86,9 +81,6 @@ export const exercises = {
     noGym: 'Save a gym and its equipment to list only the exercises you can do there.',
     manageGyms: 'Gyms and equipment',
     clear: 'Clear filters',
-    noResultsTitle: 'No exercises match these filters',
-    noResultsDescription:
-      'Nothing in the catalog matches the search, the muscles and the gym equipment together.',
     resultCount:
       '{count, plural, =0 {No exercises shown.} one {# exercise shown.} other {# exercises shown.}}',
   },
