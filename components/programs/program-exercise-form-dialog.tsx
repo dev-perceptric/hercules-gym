@@ -1,5 +1,6 @@
 'use client';
 
+import { useAdvanced } from '@/components/shared/advanced-provider';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
@@ -115,6 +116,7 @@ function optionalNumber(value: unknown): number | null {
 
 export function ProgramExerciseFormDialog(props: Props) {
   const t = useTranslations('programs.exercise');
+  const advanced = useAdvanced();
   const locale = useLocale();
   const exerciseT = useTranslations('exercises');
   const common = useTranslations('common');
@@ -469,129 +471,138 @@ export function ProgramExerciseFormDialog(props: Props) {
                   )}
                 </div>
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="targetRpe">{t('cardioRpe')}</Label>
-                <Input
-                  id="targetRpe"
-                  type="number"
-                  inputMode="numeric"
-                  min={TARGET_RPE_MIN}
-                  max={TARGET_RPE_MAX}
-                  step="1"
-                  value={rpeInput}
-                  onChange={(e) => setRpeInput(e.target.value)}
-                  aria-invalid={rpeInvalid ? true : undefined}
-                  aria-describedby="targetRpeHint"
-                />
-                <p id="targetRpeHint" className="text-xs text-muted-foreground">
-                  {t('cardioRpeHint')}
-                </p>
-                {rpeInvalid && <p className="text-sm text-destructive">{t('cardioRpeError')}</p>}
-              </div>
-              <div className="space-y-2">
-                <div className="grid grid-cols-2 items-end gap-3">
+              {advanced && (
+                <>
+                  {' '}
                   <div className="space-y-2">
-                    <Label htmlFor="targetHrMin">{t('cardioHrMin')}</Label>
+                    <Label htmlFor="targetRpe">{t('cardioRpe')}</Label>
                     <Input
-                      id="targetHrMin"
+                      id="targetRpe"
                       type="number"
                       inputMode="numeric"
-                      min={TARGET_HR_MIN}
-                      max={TARGET_HR_MAX}
+                      min={TARGET_RPE_MIN}
+                      max={TARGET_RPE_MAX}
                       step="1"
-                      value={hrMinInput}
-                      onChange={(e) => setHrMinInput(e.target.value)}
-                      aria-invalid={hrInvalid ? true : undefined}
-                      aria-describedby={hrInvalid ? 'targetHrError' : undefined}
+                      value={rpeInput}
+                      onChange={(e) => setRpeInput(e.target.value)}
+                      aria-invalid={rpeInvalid ? true : undefined}
+                      aria-describedby="targetRpeHint"
                     />
+                    <p id="targetRpeHint" className="text-xs text-muted-foreground">
+                      {t('cardioRpeHint')}
+                    </p>
+                    {rpeInvalid && (
+                      <p className="text-sm text-destructive">{t('cardioRpeError')}</p>
+                    )}
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="targetHrMax">{t('cardioHrMax')}</Label>
+                    <div className="grid grid-cols-2 items-end gap-3">
+                      <div className="space-y-2">
+                        <Label htmlFor="targetHrMin">{t('cardioHrMin')}</Label>
+                        <Input
+                          id="targetHrMin"
+                          type="number"
+                          inputMode="numeric"
+                          min={TARGET_HR_MIN}
+                          max={TARGET_HR_MAX}
+                          step="1"
+                          value={hrMinInput}
+                          onChange={(e) => setHrMinInput(e.target.value)}
+                          aria-invalid={hrInvalid ? true : undefined}
+                          aria-describedby={hrInvalid ? 'targetHrError' : undefined}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="targetHrMax">{t('cardioHrMax')}</Label>
+                        <Input
+                          id="targetHrMax"
+                          type="number"
+                          inputMode="numeric"
+                          min={TARGET_HR_MIN}
+                          max={TARGET_HR_MAX}
+                          step="1"
+                          value={hrMaxInput}
+                          onChange={(e) => setHrMaxInput(e.target.value)}
+                          aria-invalid={hrInvalid ? true : undefined}
+                          aria-describedby={hrInvalid ? 'targetHrError' : undefined}
+                        />
+                      </div>
+                    </div>
+                    {hrInvalid && (
+                      <p id="targetHrError" className="text-sm text-destructive">
+                        {t('cardioHrError', { min: TARGET_HR_MIN, max: TARGET_HR_MAX })}
+                      </p>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-2">
+                      <Label htmlFor="targetSpeed">
+                        {t('cardioSpeed', { unit: speedUnitText })}
+                      </Label>
+                      <Input
+                        id="targetSpeed"
+                        type="number"
+                        inputMode="decimal"
+                        min="0"
+                        max={speedMax}
+                        step="0.1"
+                        value={speedInput}
+                        onChange={(e) => setSpeedInput(e.target.value)}
+                        aria-invalid={speedInvalid ? true : undefined}
+                      />
+                      {speedInvalid && (
+                        <p className="text-sm text-destructive">
+                          {t('cardioSpeedError', { max: String(speedMax), unit: speedUnitText })}
+                        </p>
+                      )}
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="targetIncline">{t('cardioIncline')}</Label>
+                      <Input
+                        id="targetIncline"
+                        type="number"
+                        inputMode="decimal"
+                        min={MACHINE_INCLINE_PCT_MIN}
+                        max={MACHINE_INCLINE_PCT_MAX}
+                        step="0.5"
+                        value={inclineInput}
+                        onChange={(e) => setInclineInput(e.target.value)}
+                        aria-invalid={inclineInvalid ? true : undefined}
+                      />
+                      {inclineInvalid && (
+                        <p className="text-sm text-destructive">
+                          {t('cardioInclineError', {
+                            min: MACHINE_INCLINE_PCT_MIN,
+                            max: MACHINE_INCLINE_PCT_MAX,
+                          })}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="targetResistance">{t('cardioResistance')}</Label>
                     <Input
-                      id="targetHrMax"
+                      id="targetResistance"
                       type="number"
                       inputMode="numeric"
-                      min={TARGET_HR_MIN}
-                      max={TARGET_HR_MAX}
+                      min={MACHINE_RESISTANCE_MIN}
+                      max={MACHINE_RESISTANCE_MAX}
                       step="1"
-                      value={hrMaxInput}
-                      onChange={(e) => setHrMaxInput(e.target.value)}
-                      aria-invalid={hrInvalid ? true : undefined}
-                      aria-describedby={hrInvalid ? 'targetHrError' : undefined}
+                      value={resistanceInput}
+                      onChange={(e) => setResistanceInput(e.target.value)}
+                      aria-invalid={resistanceInvalid ? true : undefined}
                     />
+                    {resistanceInvalid && (
+                      <p className="text-sm text-destructive">
+                        {t('cardioResistanceError', {
+                          min: MACHINE_RESISTANCE_MIN,
+                          max: MACHINE_RESISTANCE_MAX,
+                        })}
+                      </p>
+                    )}
                   </div>
-                </div>
-                {hrInvalid && (
-                  <p id="targetHrError" className="text-sm text-destructive">
-                    {t('cardioHrError', { min: TARGET_HR_MIN, max: TARGET_HR_MAX })}
-                  </p>
-                )}
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-2">
-                  <Label htmlFor="targetSpeed">{t('cardioSpeed', { unit: speedUnitText })}</Label>
-                  <Input
-                    id="targetSpeed"
-                    type="number"
-                    inputMode="decimal"
-                    min="0"
-                    max={speedMax}
-                    step="0.1"
-                    value={speedInput}
-                    onChange={(e) => setSpeedInput(e.target.value)}
-                    aria-invalid={speedInvalid ? true : undefined}
-                  />
-                  {speedInvalid && (
-                    <p className="text-sm text-destructive">
-                      {t('cardioSpeedError', { max: String(speedMax), unit: speedUnitText })}
-                    </p>
-                  )}
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="targetIncline">{t('cardioIncline')}</Label>
-                  <Input
-                    id="targetIncline"
-                    type="number"
-                    inputMode="decimal"
-                    min={MACHINE_INCLINE_PCT_MIN}
-                    max={MACHINE_INCLINE_PCT_MAX}
-                    step="0.5"
-                    value={inclineInput}
-                    onChange={(e) => setInclineInput(e.target.value)}
-                    aria-invalid={inclineInvalid ? true : undefined}
-                  />
-                  {inclineInvalid && (
-                    <p className="text-sm text-destructive">
-                      {t('cardioInclineError', {
-                        min: MACHINE_INCLINE_PCT_MIN,
-                        max: MACHINE_INCLINE_PCT_MAX,
-                      })}
-                    </p>
-                  )}
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="targetResistance">{t('cardioResistance')}</Label>
-                <Input
-                  id="targetResistance"
-                  type="number"
-                  inputMode="numeric"
-                  min={MACHINE_RESISTANCE_MIN}
-                  max={MACHINE_RESISTANCE_MAX}
-                  step="1"
-                  value={resistanceInput}
-                  onChange={(e) => setResistanceInput(e.target.value)}
-                  aria-invalid={resistanceInvalid ? true : undefined}
-                />
-                {resistanceInvalid && (
-                  <p className="text-sm text-destructive">
-                    {t('cardioResistanceError', {
-                      min: MACHINE_RESISTANCE_MIN,
-                      max: MACHINE_RESISTANCE_MAX,
-                    })}
-                  </p>
-                )}
-              </div>
+                </>
+              )}
             </>
           ) : (
             <>
@@ -607,25 +618,27 @@ export function ProgramExerciseFormDialog(props: Props) {
                     {...form.register('targetSets')}
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="targetRIR">{effortScale}</Label>
-                  <EffortInput
-                    id="targetRIR"
-                    rir={
-                      typeof watchedRir === 'number' && Number.isFinite(watchedRir)
-                        ? watchedRir
-                        : null
-                    }
-                    aria-invalid={form.formState.errors.targetRIR ? true : undefined}
-                    onRirChange={(rir) => setTargetRir(rir)}
-                    onInvalidEntry={() => setTargetRir(null)}
-                  />
-                  {form.formState.errors.targetRIR && (
-                    <p className="text-sm text-destructive">
-                      {t('effortRange', effortRange(effortScale))}
-                    </p>
-                  )}
-                </div>
+                {advanced && (
+                  <div className="space-y-2">
+                    <Label htmlFor="targetRIR">{effortScale}</Label>
+                    <EffortInput
+                      id="targetRIR"
+                      rir={
+                        typeof watchedRir === 'number' && Number.isFinite(watchedRir)
+                          ? watchedRir
+                          : null
+                      }
+                      aria-invalid={form.formState.errors.targetRIR ? true : undefined}
+                      onRirChange={(rir) => setTargetRir(rir)}
+                      onInvalidEntry={() => setTargetRir(null)}
+                    />
+                    {form.formState.errors.targetRIR && (
+                      <p className="text-sm text-destructive">
+                        {t('effortRange', effortRange(effortScale))}
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -658,87 +671,91 @@ export function ProgramExerciseFormDialog(props: Props) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-2">
-                  <Label htmlFor="restSec">{t('rest')}</Label>
-                  <Input
-                    id="restSec"
-                    type="number"
-                    inputMode="numeric"
-                    min={15}
-                    max={600}
-                    {...form.register('restSec')}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="tempo">{t('tempo')}</Label>
-                  <Input id="tempo" placeholder="3-1-1-0" {...form.register('tempo')} />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="autoregulationMode">{t('autoregulationMode')}</Label>
-                <Select
-                  value={form.watch('autoregulationMode') ?? 'PRESERVE_RIR'}
-                  onValueChange={(value) =>
-                    form.setValue('autoregulationMode', value as SetAutoregulationMode)
-                  }
-                >
-                  <SelectTrigger id="autoregulationMode">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="PRESERVE_RIR">{t('preserveRir')}</SelectItem>
-                    <SelectItem value="PRESERVE_REPS">{t('preserveReps')}</SelectItem>
-                  </SelectContent>
-                </Select>
-                <p className="text-xs text-muted-foreground">
-                  {form.watch('autoregulationMode') === 'PRESERVE_REPS'
-                    ? t('preserveRepsHelp')
-                    : t('preserveRirHelp')}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-2">
-                  <Label htmlFor="fatigueRate">{t('fatigueRate')}</Label>
-                  <Input
-                    id="fatigueRate"
-                    type="number"
-                    inputMode="decimal"
-                    min="0.25"
-                    max="2"
-                    step="0.05"
-                    placeholder={t('automatic')}
-                    {...form.register('fatigueRate', {
-                      setValueAs: optionalNumber,
-                    })}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="loadAdjustmentPct">{t('loadAdjustment')}</Label>
-                  <Input
-                    id="loadAdjustmentPct"
-                    type="number"
-                    inputMode="decimal"
-                    min="1"
-                    max="5"
-                    step="0.1"
-                    placeholder={t('automatic')}
-                    {...form.register('loadAdjustmentPct', {
-                      setValueAs: optionalNumber,
-                    })}
-                  />
-                </div>
-              </div>
+              {advanced && (
+                <>
+                  {' '}
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-2">
+                      <Label htmlFor="restSec">{t('rest')}</Label>
+                      <Input
+                        id="restSec"
+                        type="number"
+                        inputMode="numeric"
+                        min={15}
+                        max={600}
+                        {...form.register('restSec')}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="tempo">{t('tempo')}</Label>
+                      <Input id="tempo" placeholder="3-1-1-0" {...form.register('tempo')} />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="autoregulationMode">{t('autoregulationMode')}</Label>
+                    <Select
+                      value={form.watch('autoregulationMode') ?? 'PRESERVE_RIR'}
+                      onValueChange={(value) =>
+                        form.setValue('autoregulationMode', value as SetAutoregulationMode)
+                      }
+                    >
+                      <SelectTrigger id="autoregulationMode">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="PRESERVE_RIR">{t('preserveRir')}</SelectItem>
+                        <SelectItem value="PRESERVE_REPS">{t('preserveReps')}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <p className="text-xs text-muted-foreground">
+                      {form.watch('autoregulationMode') === 'PRESERVE_REPS'
+                        ? t('preserveRepsHelp')
+                        : t('preserveRirHelp')}
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-2">
+                      <Label htmlFor="fatigueRate">{t('fatigueRate')}</Label>
+                      <Input
+                        id="fatigueRate"
+                        type="number"
+                        inputMode="decimal"
+                        min="0.25"
+                        max="2"
+                        step="0.05"
+                        placeholder={t('automatic')}
+                        {...form.register('fatigueRate', {
+                          setValueAs: optionalNumber,
+                        })}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="loadAdjustmentPct">{t('loadAdjustment')}</Label>
+                      <Input
+                        id="loadAdjustmentPct"
+                        type="number"
+                        inputMode="decimal"
+                        min="1"
+                        max="5"
+                        step="0.1"
+                        placeholder={t('automatic')}
+                        {...form.register('loadAdjustmentPct', {
+                          setValueAs: optionalNumber,
+                        })}
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
             </>
           )}
 
-          <div className="space-y-2">
-            <Label htmlFor="notes">{t('notes')}</Label>
-            <Textarea id="notes" rows={2} {...form.register('notes')} />
-          </div>
-
+          {advanced && (
+            <div className="space-y-2">
+              <Label htmlFor="notes">{t('notes')}</Label>
+              <Textarea id="notes" rows={2} {...form.register('notes')} />
+            </div>
+          )}
           <DialogFooter>
             <Button
               type="button"

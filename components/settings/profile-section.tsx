@@ -1,5 +1,6 @@
 'use client';
 
+import { useAdvanced } from '@/components/shared/advanced-provider';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, Loader2, User } from 'lucide-react';
@@ -63,6 +64,7 @@ function numOrEmpty(n: number | null): string {
 export function ProfileSection({ initial }: Props) {
   const t = useTranslations('settings.profile');
   const headings = useTranslations('headings');
+  const advanced = useAdvanced();
   const common = useTranslations('common');
   const [displayName, setDisplayName] = useState(initial.displayName ?? '');
   const [bodyweight, setBodyweight] = useState(numOrEmpty(initial.bodyweight));
@@ -183,20 +185,22 @@ export function ProfileSection({ initial }: Props) {
           </Select>
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="weeklyFrequency">{t('weeklyFrequencyLabel')}</Label>
-          <Input
-            id="weeklyFrequency"
-            type="number"
-            inputMode="numeric"
-            step="1"
-            value={weeklyFrequency}
-            onChange={(e) => setWeeklyFrequency(e.target.value)}
-          />
-          {!rangeOk(weeklyFrequency, 1, 14) && (
-            <p className="text-xs text-rose-600">{t('weeklyFrequencyRange')}</p>
-          )}
-        </div>
+        {advanced && (
+          <div className="space-y-2">
+            <Label htmlFor="weeklyFrequency">{t('weeklyFrequencyLabel')}</Label>
+            <Input
+              id="weeklyFrequency"
+              type="number"
+              inputMode="numeric"
+              step="1"
+              value={weeklyFrequency}
+              onChange={(e) => setWeeklyFrequency(e.target.value)}
+            />
+            {!rangeOk(weeklyFrequency, 1, 14) && (
+              <p className="text-xs text-rose-600">{t('weeklyFrequencyRange')}</p>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="space-y-2">
@@ -239,42 +243,48 @@ export function ProfileSection({ initial }: Props) {
         </Select>
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="distanceUnit">{t('distanceUnit')}</Label>
-        <Select value={distanceUnit} onValueChange={(v) => setDistanceUnit(v as DistanceChoice)}>
-          <SelectTrigger id="distanceUnit">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {DISTANCE_OPTIONS.map((option) => (
-              <SelectItem key={option} value={option}>
-                {option === 'KM'
-                  ? t('kilometers')
-                  : option === 'MI'
-                    ? t('miles')
-                    : t('distanceAuto')}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="effortScale">{t('effortScale')}</Label>
-        <Select value={effortScale} onValueChange={(v) => setEffortScale(v as EffortScale)}>
-          <SelectTrigger id="effortScale">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {EFFORT_SCALES.map((option) => (
-              <SelectItem key={option} value={option}>
-                {option === 'RPE' ? t('effortRpe') : t('effortRir')}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
+      {advanced && (
+        <>
+          {' '}
+          <div className="space-y-2">
+            <Label htmlFor="distanceUnit">{t('distanceUnit')}</Label>
+            <Select
+              value={distanceUnit}
+              onValueChange={(v) => setDistanceUnit(v as DistanceChoice)}
+            >
+              <SelectTrigger id="distanceUnit">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {DISTANCE_OPTIONS.map((option) => (
+                  <SelectItem key={option} value={option}>
+                    {option === 'KM'
+                      ? t('kilometers')
+                      : option === 'MI'
+                        ? t('miles')
+                        : t('distanceAuto')}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="effortScale">{t('effortScale')}</Label>
+            <Select value={effortScale} onValueChange={(v) => setEffortScale(v as EffortScale)}>
+              <SelectTrigger id="effortScale">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {EFFORT_SCALES.map((option) => (
+                  <SelectItem key={option} value={option}>
+                    {option === 'RPE' ? t('effortRpe') : t('effortRir')}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </>
+      )}
       <div className="flex flex-col">
         <Button type="button" onClick={save} disabled={pending || !isValid} className="min-h-tap">
           {pending ? <Loader2 className="size-4 animate-spin" /> : <Check aria-hidden />}

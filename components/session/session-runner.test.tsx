@@ -375,10 +375,17 @@ describe('SessionRunner rest timers and auto-advance', () => {
     act(async () => {
       vi.advanceTimersByTime(ms);
     });
-  const selectInStrip = (id: string) =>
-    act(async () => {
+  const selectInStrip = async (id: string) => {
+    // The list is closed until its button is tapped.
+    if (!screen.queryByTestId(`strip-${id}`)) {
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: 'Workout exercises' }));
+      });
+    }
+    await act(async () => {
       fireEvent.click(screen.getByTestId(`strip-${id}`));
     });
+  };
   const skipRest = () => screen.queryByRole('button', { name: 'skip rest' });
 
   it('navigates to the next member once (issue #542, PR1: per-exercise rest)', async () => {

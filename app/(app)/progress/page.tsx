@@ -1,4 +1,5 @@
 import { TrendingUp } from 'lucide-react';
+import { AdvancedOnly } from '@/components/shared/advanced-provider';
 import { getTranslations } from 'next-intl/server';
 import { db } from '@/lib/db';
 import { requireSession } from '@/lib/auth';
@@ -456,7 +457,7 @@ export default async function ProgressPage(props: { searchParams: Promise<Search
       goalKg={user?.bodyweightGoalKg ?? null}
     />
   );
-  const rows = (
+  const bodyRows = (
     <>
       <MeasurementsCard
         entries={bodyMeasurements.map((e) => ({
@@ -474,20 +475,19 @@ export default async function ProgressPage(props: { searchParams: Promise<Search
           note: p.note,
         }))}
       />
-      {conditioningWeeks && (
-        <ConditioningCard
-          weeks={conditioningWeeks.map((w) => ({
-            weekKey: w.weekKey,
-            weekStartIso: w.weekStart.toISOString(),
-            minutes: w.minutes,
-            distanceKm: w.distanceKm,
-            sessions: w.sessions,
-          }))}
-          distanceUnit={cardioDistanceUnit(user)}
-        />
-      )}
-      {records.length > 0 && <RecordsCard records={records} unit={unit} />}
     </>
+  );
+  const cardio = conditioningWeeks && (
+    <ConditioningCard
+      weeks={conditioningWeeks.map((w) => ({
+        weekKey: w.weekKey,
+        weekStartIso: w.weekStart.toISOString(),
+        minutes: w.minutes,
+        distanceKm: w.distanceKm,
+        sessions: w.sessions,
+      }))}
+      distanceUnit={cardioDistanceUnit(user)}
+    />
   );
 
   return (
@@ -501,7 +501,13 @@ export default async function ProgressPage(props: { searchParams: Promise<Search
             action={{ label: common('actions.start'), href: '/session/new' }}
           />
           {weight}
-          <Rows>{rows}</Rows>
+          <AdvancedOnly>
+            {' '}
+            <Rows>
+              {bodyRows}
+              {cardio}
+            </Rows>
+          </AdvancedOnly>
         </>
       ) : (
         <>
@@ -539,16 +545,22 @@ export default async function ProgressPage(props: { searchParams: Promise<Search
             }
             selectedBestE1RM={selectedBestE1RM}
             selectedUsesBodyweight={selectedUsesBodyweight}
-            primary={
+            body={
               <>
                 {weight}
-                <ConsistencyCard
-                  weeks={consistency.weeks}
-                  currentStreak={consistency.currentStreak}
-                />
+                <AdvancedOnly>
+                  <Rows>{bodyRows}</Rows>
+                </AdvancedOnly>
               </>
             }
-            rows={rows}
+            activity={
+              <ConsistencyCard
+                weeks={consistency.weeks}
+                currentStreak={consistency.currentStreak}
+              />
+            }
+            activityRows={cardio}
+            records={records.length > 0 && <RecordsCard records={records} unit={unit} />}
           />
         </>
       )}

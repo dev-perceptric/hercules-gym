@@ -247,6 +247,7 @@ describe('WorkoutStartList', () => {
       .mockResolvedValueOnce(respond(201, { sessionId: 's3' }));
     render(
       <WorkoutStartList
+        nextWorkoutId={null}
         workouts={[]}
         gyms={[
           { id: 'g1', name: 'Home' },

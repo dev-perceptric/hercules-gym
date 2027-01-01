@@ -1,5 +1,6 @@
 'use client';
 
+import { useAdvanced } from '@/components/shared/advanced-provider';
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { FastForward, Minus, Pause, Play, Plus, Timer } from 'lucide-react';
@@ -41,6 +42,7 @@ export function RestTimer({
 }: Props) {
   const t = useTranslations('session.rest');
   const headings = useTranslations('headings');
+  const advanced = useAdvanced();
   const locale = useLocale();
   const [now, setNow] = useState(() => Date.now());
   const endedRef = useRef(false);
@@ -105,31 +107,33 @@ export function RestTimer({
         </div>
       )}
 
-      <div className="grid w-full grid-cols-3 gap-3">
-        <Button
-          variant="secondary"
-          onClick={() => onAdjust(-REST_ADJUST_STEP_MS)}
-          disabled={remainingMs <= 0}
-          aria-label={t('removeFifteenLabel')}
-          className="h-14"
-        >
-          <Minus className="size-4" />
-          <span className="ml-1">{t('fifteen')}</span>
-        </Button>
-        <Button variant="secondary" onClick={paused ? onResume : onPause} className="h-14">
-          {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
-          <span className="ml-1">{paused ? t('resume') : t('pause')}</span>
-        </Button>
-        <Button
-          variant="secondary"
-          onClick={() => onAdjust(REST_ADJUST_STEP_MS)}
-          aria-label={t('addFifteenLabel')}
-          className="h-14"
-        >
-          <Plus className="size-4" />
-          <span className="ml-1">{t('fifteen')}</span>
-        </Button>
-      </div>
+      {advanced && (
+        <div className="grid w-full grid-cols-3 gap-3">
+          <Button
+            variant="secondary"
+            onClick={() => onAdjust(-REST_ADJUST_STEP_MS)}
+            disabled={remainingMs <= 0}
+            aria-label={t('removeFifteenLabel')}
+            className="h-14"
+          >
+            <Minus className="size-4" />
+            <span className="ml-1">{t('fifteen')}</span>
+          </Button>
+          <Button variant="secondary" onClick={paused ? onResume : onPause} className="h-14">
+            {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
+            <span className="ml-1">{paused ? t('resume') : t('pause')}</span>
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={() => onAdjust(REST_ADJUST_STEP_MS)}
+            aria-label={t('addFifteenLabel')}
+            className="h-14"
+          >
+            <Plus className="size-4" />
+            <span className="ml-1">{t('fifteen')}</span>
+          </Button>
+        </div>
+      )}
       <Button variant="default" onClick={onSkip} className="min-h-tap w-full text-lg font-semibold">
         <FastForward className="size-4" />
         <span className="ml-1">{t('skip')}</span>

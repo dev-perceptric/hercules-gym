@@ -204,8 +204,10 @@ export function FoodView() {
 
   return (
     <>
-      <PageTitle title={headings('food')}>
-        <div className="flex items-center">
+      <PageTitle title={headings('food')} />
+
+      <section className="flex flex-col gap-8">
+        <div className="-mx-3 -mt-6 flex items-center justify-between">
           <Button
             variant="ghost"
             size="icon"
@@ -229,7 +231,7 @@ export function FoodView() {
           <Button
             variant="ghost"
             size="icon"
-            className="-mr-3 rounded-full"
+            className="rounded-full"
             aria-label={t('nextDay')}
             disabled={!day || day === todayKey}
             onClick={() => day && setDay(shiftDay(day, 1))}
@@ -237,9 +239,6 @@ export function FoodView() {
             <ChevronRight aria-hidden />
           </Button>
         </div>
-      </PageTitle>
-
-      <section className="flex flex-col gap-8">
         <MacroSummary eaten={eaten} targets={targets} />
         <div className="flex min-h-7 flex-wrap gap-2">
           {shown && (

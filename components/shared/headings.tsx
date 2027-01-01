@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ChevronDown, ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react';
+import { HeaderLinks } from '@/components/shared/nav-links';
 import { cn } from '@/lib/utils';
 
 // The building blocks every page shares, so they line up the same way: one
@@ -9,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 export function Page({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <main className="flex-1 px-5 py-8">
+    <main className="flex-1 px-5 pb-8 pt-5 md:pt-8">
       <div className={cn('mx-auto flex max-w-2xl flex-col gap-12', className)}>{children}</div>
     </main>
   );
@@ -37,6 +38,11 @@ export function PageTitle({
       )}
       <h1 className="min-w-0 flex-1 break-words text-3xl font-bold tracking-tight">{title}</h1>
       {children}
+      {!back && (
+        <div className="-mr-2 flex items-center md:hidden">
+          <HeaderLinks />
+        </div>
+      )}
     </div>
   );
 }
@@ -79,6 +85,29 @@ export function RowLink({
       <Icon className="size-5 shrink-0 text-brand" aria-hidden />
       <span className="min-w-0 flex-1">{children}</span>
       <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+    </Link>
+  );
+}
+
+// An icon over its name, for a few equal places side by side.
+export function TileLink({
+  href,
+  icon: Icon,
+  children,
+}: {
+  href: string;
+  icon: LucideIcon;
+  children: ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className="flex min-w-0 flex-col items-center gap-2 rounded-2xl py-2 text-sm font-medium hover:bg-accent"
+    >
+      <span className="flex size-14 items-center justify-center rounded-full bg-secondary">
+        <Icon className="size-6 text-brand" aria-hidden />
+      </span>
+      <span className="max-w-full truncate">{children}</span>
     </Link>
   );
 }

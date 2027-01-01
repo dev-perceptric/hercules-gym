@@ -104,7 +104,10 @@ export function HeaderLinks() {
 }
 
 export function BottomNav() {
+  const pathname = usePathname();
   const tabs = useTabs();
+  // A live workout has the screen to itself; its X leads back here.
+  if (pathname.startsWith('/session/') && pathname !== '/session/new') return null;
   return (
     <>
       {/* Keeps the end of the page clear of the fixed bar. */}
@@ -119,11 +122,18 @@ export function BottomNav() {
             href={href}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'flex h-[4.5rem] min-w-0 flex-1 flex-col items-center justify-center gap-1.5 text-xs font-medium outline-none transition-colors focus-visible:bg-accent',
-              active ? 'text-brand' : 'text-muted-foreground',
+              'flex h-[4.5rem] min-w-0 flex-1 flex-col items-center justify-center gap-1 text-xs font-medium outline-none transition-colors focus-visible:bg-accent',
+              active ? 'text-foreground' : 'text-muted-foreground',
             )}
           >
-            <Icon className="size-6" aria-hidden />
+            <span
+              className={cn(
+                'flex h-8 w-14 items-center justify-center rounded-full',
+                active && 'bg-primary text-primary-foreground',
+              )}
+            >
+              <Icon className="size-6" aria-hidden />
+            </span>
             <span className="max-w-full truncate">{label}</span>
           </Link>
         ))}

@@ -1,5 +1,6 @@
 'use client';
 
+import { AdvancedOnly } from '@/components/shared/advanced-provider';
 import { useCallback, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
@@ -296,72 +297,77 @@ export function BodyweightCard({ entries, unit, goalKg = null, listLimit = 5 }: 
         </div>
       )}
 
-      <Rows>
-        <Fold icon={Target} title={headings('goal')}>
-          {/* Goal (issue #398), in the display unit */}
-          <form
-            className="flex flex-wrap items-end gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              submitGoal();
-            }}
-          >
-            <div className="min-w-0 flex-1 space-y-2">
-              <Label htmlFor="bodyweight-goal-input">{t('goalLabel', { unit: unitSuffix })}</Label>
-              <Input
-                id="bodyweight-goal-input"
-                type="number"
-                inputMode="decimal"
-                step="0.1"
-                min={goalBounds.min}
-                max={goalBounds.max}
-                placeholder={goalDisplay != null ? String(goalDisplay) : undefined}
-                value={goalField}
-                onChange={(e) => setGoalField(e.target.value)}
-              />
-            </div>
-            <Button type="submit" variant="outline" disabled={busy}>
-              {common('actions.save')}
-            </Button>
-            {goalKg != null && (
-              <Button
-                type="button"
-                variant="ghost"
-                disabled={busy}
-                onClick={() => void saveGoal(null)}
-              >
-                {common('actions.remove')}
+      <AdvancedOnly>
+        {' '}
+        <Rows>
+          <Fold icon={Target} title={headings('goal')}>
+            {/* Goal (issue #398), in the display unit */}
+            <form
+              className="flex flex-wrap items-end gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                submitGoal();
+              }}
+            >
+              <div className="min-w-0 flex-1 space-y-2">
+                <Label htmlFor="bodyweight-goal-input">
+                  {t('goalLabel', { unit: unitSuffix })}
+                </Label>
+                <Input
+                  id="bodyweight-goal-input"
+                  type="number"
+                  inputMode="decimal"
+                  step="0.1"
+                  min={goalBounds.min}
+                  max={goalBounds.max}
+                  placeholder={goalDisplay != null ? String(goalDisplay) : undefined}
+                  value={goalField}
+                  onChange={(e) => setGoalField(e.target.value)}
+                />
+              </div>
+              <Button type="submit" variant="outline" disabled={busy}>
+                {common('actions.save')}
               </Button>
-            )}
-          </form>
-        </Fold>
-        {entries.length > 0 && (
-          <Fold icon={HistoryIcon} title={headings('history')}>
-            <ul className="flex flex-col gap-1">
-              {entries.slice(0, listLimit).map((e) => (
-                <li key={e.id} className="flex items-center justify-between gap-3">
-                  <span>
-                    <span className="font-medium">
-                      {formatWeight(e.weightKg, unit, { locale })}
-                    </span>{' '}
-                    <span className="text-muted-foreground">{shortDate(e.measuredAt)}</span>
-                  </span>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    aria-label={`Delete entry of ${shortDate(e.measuredAt)}`}
-                    onClick={() => void deleteEntry(e.id)}
-                    disabled={busy}
-                  >
-                    <Trash2 className="size-4" />
-                  </Button>
-                </li>
-              ))}
-            </ul>
+              {goalKg != null && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  disabled={busy}
+                  onClick={() => void saveGoal(null)}
+                >
+                  {common('actions.remove')}
+                </Button>
+              )}
+            </form>
           </Fold>
-        )}
-      </Rows>
+          {entries.length > 0 && (
+            <Fold icon={HistoryIcon} title={headings('history')}>
+              <ul className="flex flex-col gap-1">
+                {entries.slice(0, listLimit).map((e) => (
+                  <li key={e.id} className="flex items-center justify-between gap-3">
+                    <span>
+                      <span className="font-medium">
+                        {formatWeight(e.weightKg, unit, { locale })}
+                      </span>{' '}
+                      <span className="text-muted-foreground">{shortDate(e.measuredAt)}</span>
+                    </span>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`Delete entry of ${shortDate(e.measuredAt)}`}
+                      onClick={() => void deleteEntry(e.id)}
+                      disabled={busy}
+                    >
+                      <Trash2 className="size-4" />
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </Fold>
+          )}
+        </Rows>
+      </AdvancedOnly>
     </section>
   );
 }

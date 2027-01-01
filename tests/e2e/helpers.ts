@@ -19,3 +19,10 @@ export async function openFold(page: Page, title: string, index = -1): Promise<L
 export async function openSetsTable(page: Page) {
   await page.getByRole('button', { name: 'Edit sets' }).click();
 }
+
+// The exercise list of a live session is closed until its counter is tapped.
+export async function openExerciseList(page: Page) {
+  const toggle = page.getByRole('button', { name: 'Workout exercises' });
+  await toggle.waitFor();
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+}

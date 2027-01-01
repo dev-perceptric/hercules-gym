@@ -1,5 +1,6 @@
 'use client';
 
+import { AdvancedOnly } from '@/components/shared/advanced-provider';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Dumbbell } from 'lucide-react';
@@ -26,10 +27,13 @@ export function WorkoutStartList({
   workouts,
   gyms,
   activeGymId,
+  nextWorkoutId,
 }: {
   workouts: WorkoutOption[];
   gyms: Array<{ id: string; name: string }>;
   activeGymId: string | null;
+  // The one to do now: its button is the yellow one.
+  nextWorkoutId: string | null;
 }) {
   const t = useTranslations('headings');
   const session = useTranslations('session');
@@ -38,7 +42,7 @@ export function WorkoutStartList({
 
   const gym = gymId === 'none' ? null : gymId;
   return (
-    <section className="flex flex-col gap-6">
+    <section className="flex flex-col gap-2">
       <div className="flex min-h-12 items-center justify-between gap-3">
         <SectionTitle icon={Dumbbell}>{t('workouts')}</SectionTitle>
         {gyms.length > 1 && (
@@ -72,6 +76,7 @@ export function WorkoutStartList({
               workoutId={workout.id}
               gymId={gym}
               disabled={workout.exerciseCount === 0}
+              variant={workout.id === nextWorkoutId ? 'default' : 'secondary'}
               label={workout.name}
             />
           </li>
@@ -79,15 +84,17 @@ export function WorkoutStartList({
         {/* Freestyle (issue #388): train off-plan without a throwaway program. */}
         <li className="flex items-center gap-4 py-4">
           <h3 className="min-w-0 flex-1 text-lg font-semibold">{t('freeWorkout')}</h3>
-          <StartWorkoutButton gymId={gym} variant="outline" label={t('freeWorkout')} />
+          <StartWorkoutButton gymId={gym} variant="secondary" label={t('freeWorkout')} />
         </li>
       </ul>
 
-      <Rows>
-        {/* A generated session for the gym selected above (issue #539). */}
-        <PlanTodayCard gymId={gym} />
-        <ReadinessCheckin />
-      </Rows>
+      <AdvancedOnly>
+        <Rows>
+          {/* A generated session for the gym selected above (issue #539). */}
+          <PlanTodayCard gymId={gym} />
+          <ReadinessCheckin />
+        </Rows>
+      </AdvancedOnly>
     </section>
   );
 }

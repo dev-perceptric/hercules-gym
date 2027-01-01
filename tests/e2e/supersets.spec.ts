@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { openFold } from './helpers';
+import { openExerciseList, openFold } from './helpers';
 
 // Supersets slice 1 (issue #146): pair two exercises in the program builder
 // (A1/A2 labels), then run the workout - the session runner presents the pair
@@ -385,6 +385,7 @@ test('timer badges persist on both superset exercises during navigation (issue #
   await expect(page.getByTestId('rest-remaining')).toBeVisible();
 
   // A1 should show timer badge (resting), A2 is viewing (green dot, not timer badge)
+  await openExerciseList(page);
   const a1Badge = page.getByRole('button', { name: /1\. Badge Bench/ });
   const a2Badge = page.getByRole('button', { name: /2\. Badge Row/ });
 
@@ -464,6 +465,7 @@ test('a superset rest is shared by both members and its controls work from eithe
   await expect(page.getByTestId('rest-remaining')).toBeVisible();
 
   // A2 carries the timer badge: A1's rest is the one holding it back
+  await openExerciseList(page);
   const a1Badge = page.getByRole('button', { name: /1\. Edge Bench/ });
   const a2Badge = page.getByRole('button', { name: /2\. Edge Row/ });
   await expect(a2Badge.getByTestId('exercise-strip-timer-badge')).toBeVisible();
@@ -569,6 +571,7 @@ test('allows switching between exercises during rest (issue #542)', async ({ pag
   const initialTime = Number(await restValue.textContent());
 
   // Switch back to A1 - should show rest timer, not input
+  await openExerciseList(page);
   await page.getByRole('button', { name: /1\. Switch Bench/ }).click();
   await expect(page.getByRole('heading', { name: 'Switch Bench' })).toBeVisible();
   await expect(page.getByTestId('rest-timer')).toBeVisible();
@@ -649,6 +652,7 @@ test('superset partner resting blocks input and shares timer (issue #542 edge ca
   const restValue = page.getByTestId('rest-remaining');
 
   // Switch to A1 - should show RestTimer (not SetInput) because A2 is resting
+  await openExerciseList(page);
   await page.getByRole('button', { name: /1\. Edge Bench/ }).click();
   await expect(page.getByRole('heading', { name: 'Edge Bench' })).toBeVisible();
   await expect(page.getByTestId('rest-timer')).toBeVisible();

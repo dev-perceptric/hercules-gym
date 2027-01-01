@@ -1,4 +1,6 @@
 import { CircleUser, Shield } from 'lucide-react';
+import { AdvancedOnly } from '@/components/shared/advanced-provider';
+import { AdvancedSwitch } from '@/components/settings/advanced-switch';
 import { getTranslations } from 'next-intl/server';
 import { requireSession } from '@/lib/auth';
 import { db } from '@/lib/db';
@@ -76,23 +78,28 @@ export default async function SettingsPage() {
           }}
         />
         <SettingsClient />
-        <GymProfilesSection
-          initialGyms={gyms}
-          activeGymId={user?.activeGymId ?? null}
-          exercises={exercises}
-        />
-        <PlateFallbackSection />
-        <ImportSection distanceUnit={cardioDistanceUnit(user)} />
+        <AdvancedOnly>
+          <GymProfilesSection
+            initialGyms={gyms}
+            activeGymId={user?.activeGymId ?? null}
+            exercises={exercises}
+          />
+          <PlateFallbackSection />
+          <ImportSection distanceUnit={cardioDistanceUnit(user)} />
+        </AdvancedOnly>
         <BackupSection />
-        <McpSection
-          grantableScopes={GYMCOACH_MCP_GRANTABLE_SCOPES}
-          initialTokens={mcpTokens.map((token) => ({
-            ...token,
-            scopes: parseStoredMcpScopes(token.scopes),
-            createdAt: token.createdAt.toISOString(),
-            lastUsedAt: token.lastUsedAt?.toISOString() ?? null,
-          }))}
-        />
+        <AdvancedOnly>
+          <McpSection
+            grantableScopes={GYMCOACH_MCP_GRANTABLE_SCOPES}
+            initialTokens={mcpTokens.map((token) => ({
+              ...token,
+              scopes: parseStoredMcpScopes(token.scopes),
+              createdAt: token.createdAt.toISOString(),
+              lastUsedAt: token.lastUsedAt?.toISOString() ?? null,
+            }))}
+          />
+        </AdvancedOnly>
+        <AdvancedSwitch />
         <Fold icon={Shield} title={headings('privacy')}>
           <p>{food('privacy')}</p>
         </Fold>

@@ -30,7 +30,9 @@ beforeEach(() => {
 // that starts a session without a workout.
 describe('WorkoutStartList freestyle entry', () => {
   it('offers the empty session after the workouts of the active program', () => {
-    render(<WorkoutStartList workouts={workouts} gyms={[]} activeGymId={null} />);
+    render(
+      <WorkoutStartList nextWorkoutId={null} workouts={workouts} gyms={[]} activeGymId={null} />,
+    );
     const items = screen.getAllByRole('listitem');
     expect(items).toHaveLength(2);
     expect(within(items[0]!).getByText('Push day')).toBeInTheDocument();
@@ -39,14 +41,16 @@ describe('WorkoutStartList freestyle entry', () => {
   });
 
   it('is the only entry when there is no program', () => {
-    render(<WorkoutStartList workouts={[]} gyms={[]} activeGymId={null} />);
+    render(<WorkoutStartList nextWorkoutId={null} workouts={[]} gyms={[]} activeGymId={null} />);
     expect(screen.getAllByRole('listitem')).toHaveLength(1);
     expect(screen.getByRole('button', { name: 'Start: Free workout' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Start: Push day' })).not.toBeInTheDocument();
   });
 
   it('starts a session without a workout id and opens it', async () => {
-    render(<WorkoutStartList workouts={workouts} gyms={[]} activeGymId={null} />);
+    render(
+      <WorkoutStartList nextWorkoutId={null} workouts={workouts} gyms={[]} activeGymId={null} />,
+    );
     fireEvent.click(within(freestyleCard()).getByRole('button', { name: 'Start: Free workout' }));
 
     await waitFor(() => expect(router.push).toHaveBeenCalledWith('/session/s9'));
@@ -60,6 +64,7 @@ describe('WorkoutStartList freestyle entry', () => {
   it('sends the selected gym with the freestyle start', async () => {
     render(
       <WorkoutStartList
+        nextWorkoutId={null}
         workouts={[]}
         gyms={[
           { id: 'g1', name: 'Home' },
@@ -74,7 +79,9 @@ describe('WorkoutStartList freestyle entry', () => {
   });
 
   it('still sends the workout id from a workout card', async () => {
-    render(<WorkoutStartList workouts={workouts} gyms={[]} activeGymId={null} />);
+    render(
+      <WorkoutStartList nextWorkoutId={null} workouts={workouts} gyms={[]} activeGymId={null} />,
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Start: Push day' }));
     await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
     expect(JSON.parse(vi.mocked(fetch).mock.calls[0]![1]?.body as string)).toEqual({
@@ -85,7 +92,7 @@ describe('WorkoutStartList freestyle entry', () => {
 
   it('reports a failed start and stays on the page', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false } as Response));
-    render(<WorkoutStartList workouts={[]} gyms={[]} activeGymId={null} />);
+    render(<WorkoutStartList nextWorkoutId={null} workouts={[]} gyms={[]} activeGymId={null} />);
     fireEvent.click(screen.getByRole('button', { name: 'Start: Free workout' }));
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Could not start the session.'));
     expect(router.push).not.toHaveBeenCalled();

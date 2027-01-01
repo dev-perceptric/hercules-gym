@@ -34,7 +34,10 @@ interface Props {
   // so every action goes to the session's own routes and no saved program
   // changes. Absent, the actions edit the workout the session runs.
   freestyleSessionId?: string;
-  onChanged: (options?: { selectProgramExerciseId?: string; removedProgramExerciseId?: string }) => void;
+  onChanged: (options?: {
+    selectProgramExerciseId?: string;
+    removedProgramExerciseId?: string;
+  }) => void;
 }
 
 // Targets for a program row created from the session menu. Cardio follows the

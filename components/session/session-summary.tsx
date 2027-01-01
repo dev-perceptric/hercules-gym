@@ -1,5 +1,6 @@
 'use client';
 
+import { useAdvanced } from '@/components/shared/advanced-provider';
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Check, ChevronLeft, Dumbbell, Trophy } from 'lucide-react';
@@ -108,6 +109,7 @@ export function SessionSummary({
 }: Props) {
   const t = useTranslations('session.summary');
   const headings = useTranslations('headings');
+  const advanced = useAdvanced();
   const locale = useLocale();
   const distanceUnit = useDistanceUnit();
   const exerciseName = useExerciseName();
@@ -264,15 +266,17 @@ export function SessionSummary({
           </CardContent>
         </Card>
 
-        <div className="space-y-2">
-          <Label htmlFor="session-notes">{headings('note')}</Label>
-          <Textarea
-            id="session-notes"
-            rows={3}
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-          />
-        </div>
+        {advanced && (
+          <div className="space-y-2">
+            <Label htmlFor="session-notes">{headings('note')}</Label>
+            <Textarea
+              id="session-notes"
+              rows={3}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
+          </div>
+        )}
 
         <Button
           onClick={handleClose}

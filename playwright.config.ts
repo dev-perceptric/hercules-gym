@@ -41,6 +41,23 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',
+    // The specs cover every field, so they run with Advanced on. What a new
+    // user sees is covered by simple.spec.ts, which turns it off.
+    storageState: {
+      cookies: [
+        {
+          name: 'advanced',
+          value: '1',
+          domain: 'localhost',
+          path: '/',
+          expires: -1,
+          httpOnly: false,
+          secure: false,
+          sameSite: 'Lax',
+        },
+      ],
+      origins: [],
+    },
   },
   webServer: {
     // LLM_PROVIDER=demo serves canned coach responses, so the AI flows (chat,

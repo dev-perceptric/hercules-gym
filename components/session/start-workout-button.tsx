@@ -19,7 +19,7 @@ export function StartWorkoutButton({
   workoutId?: string;
   gymId?: string | null;
   disabled?: boolean;
-  variant?: 'default' | 'outline';
+  variant?: 'default' | 'secondary';
   // In a list: a round play button, named after what it starts.
   label?: string;
 }) {

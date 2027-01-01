@@ -1,5 +1,6 @@
 'use client';
 
+import { useAdvanced } from '@/components/shared/advanced-provider';
 import { useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { useRouter } from 'next/navigation';
@@ -82,6 +83,7 @@ export function ProgramExerciseRow({
   dragging = false,
 }: Props) {
   const t = useTranslations('programs.exercise');
+  const advanced = useAdvanced();
   const locale = useLocale();
   const effortScale = useEffortScale();
   const common = useTranslations('common');
@@ -188,6 +190,8 @@ export function ProgramExerciseRow({
             <p className="mt-1 text-sm text-muted-foreground" data-prescription>
               {isCardio ? (
                 (cardioTarget ?? t('cardioNoTarget'))
+              ) : !advanced ? (
+                `${programExercise.targetSets} × ${repsLabel}`
               ) : (
                 <>
                   {t('prescription', {

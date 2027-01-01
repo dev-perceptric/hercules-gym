@@ -1,12 +1,23 @@
 'use client';
 
+import { useAdvanced } from '@/components/shared/advanced-provider';
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { aiErrorMessage, type AiErrorFields } from '@/lib/ai-error-message';
-import { Check, ChevronDown, Minus, Plus, Repeat, SlidersHorizontal, Weight } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  Minus,
+  Pencil,
+  Plus,
+  Repeat,
+  SlidersHorizontal,
+  Weight,
+} from 'lucide-react';
 import type { Exercise, ProgramExercise, WeightUnit } from '@/lib/prisma-client';
 import {
   displayIncrement,
+  formatWeight,
   fromDisplayWeight,
   roundWeight,
   toDisplayWeight,
@@ -150,6 +161,8 @@ export function SetInput({
   onSubmit,
 }: Props) {
   const t = useTranslations('session.input');
+  const cardT = useTranslations('session.exerciseCard');
+  const advanced = useAdvanced();
   const headings = useTranslations('headings');
   const common = useTranslations('common');
   const effortScale = useEffortScale();
@@ -228,6 +241,11 @@ export function SetInput({
   const stepKg = fromDisplayWeight(stepDisplay, unit);
   // Show the kg-stored weight in the user's unit. KG renders the raw value
   // (unchanged behavior); LB shows a rounded conversion.
+  // Simple mode shows the numbers and asks for nothing, except for a first
+  // load, which nobody but the lifter knows.
+  const [adjusting, setAdjusting] = useState(false);
+  const firstLoad = form.weight === 0 && !programExercise.exercise.usesBodyweight;
+  const showSteppers = advanced || adjusting || firstLoad;
   const displayWeight =
     unit === 'LB' ? roundWeight(toDisplayWeight(form.weight, unit), 1) : form.weight;
 
@@ -466,6 +484,29 @@ export function SetInput({
             )}
           </div>
         </>
+      ) : !showSteppers ? (
+        // What to lift, already filled in. A tap on it opens the steppers.
+        <button
+          type="button"
+          onClick={() => setAdjusting(true)}
+          className="flex flex-col items-center gap-4 rounded-3xl py-6 active:bg-accent"
+        >
+          <span
+            className={
+              form.weight > 0
+                ? 'text-6xl font-bold tabular-nums tracking-tight'
+                : 'text-3xl font-bold first-letter:uppercase'
+            }
+          >
+            {form.weight > 0
+              ? formatWeight(form.weight, unit, { decimals: 2, group: false, locale })
+              : cardT('bodyweight')}
+          </span>
+          <span className="flex items-center gap-3 text-4xl font-semibold tabular-nums text-muted-foreground">
+            × {form.reps}
+            <Pencil className="size-5" aria-hidden />
+          </span>
+        </button>
       ) : (
         <>
           {/* Load */}
@@ -557,228 +598,234 @@ export function SetInput({
         className="h-20 w-full text-xl font-semibold"
       >
         <Check className="!size-7" aria-hidden />
-        {submitting ? common('actions.saving') : t('logSet')}
+        {submitting ? common('actions.saving') : advanced ? t('logSet') : headings('done')}
       </Button>
 
       {/* Everything a plain set does not need. The fields keep their values
             while this is closed, so nothing typed here is lost. */}
-      <details
-        className="group/more"
-        open={moreOpen}
-        onToggle={(event) => onMoreOpenChange?.(event.currentTarget.open)}
-      >
-        <summary className="flex min-h-14 cursor-pointer list-none items-center gap-4 border-y border-border text-base font-medium [&::-webkit-details-marker]:hidden">
-          <SlidersHorizontal className="size-5 shrink-0 text-brand" aria-hidden />
-          <span className="flex-1">{headings('more')}</span>
-          <ChevronDown
-            className="size-5 text-muted-foreground transition-transform group-open/more:rotate-180"
-            aria-hidden
-          />
-        </summary>
-        <div className="flex flex-col gap-8 py-8">
-          {isCardio ? (
-            <>
-              {/* Machine settings (optional): speed, incline, resistance level */}
-              <div className="space-y-2">
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="space-y-2">
-                    <Label htmlFor="cardio-speed">
-                      {t('machineSpeed', { unit: speedUnitText })}
-                    </Label>
-                    <Input
-                      id="cardio-speed"
-                      type="text"
-                      inputMode="decimal"
-                      autoComplete="off"
-                      value={form.speedInput}
-                      onChange={(e) => setForm((f) => ({ ...f, speedInput: e.target.value }))}
-                      aria-invalid={machineInvalid}
-                      aria-describedby={machineInvalid ? 'cardio-machine-error' : undefined}
-                      className="px-2 text-center"
-                    />
+      {advanced && (
+        <details
+          className="group/more"
+          open={moreOpen}
+          onToggle={(event) => onMoreOpenChange?.(event.currentTarget.open)}
+        >
+          <summary className="flex min-h-14 cursor-pointer list-none items-center gap-4 border-y border-border text-base font-medium [&::-webkit-details-marker]:hidden">
+            <SlidersHorizontal className="size-5 shrink-0 text-brand" aria-hidden />
+            <span className="flex-1">{headings('more')}</span>
+            <ChevronDown
+              className="size-5 text-muted-foreground transition-transform group-open/more:rotate-180"
+              aria-hidden
+            />
+          </summary>
+          <div className="flex flex-col gap-8 py-8">
+            {isCardio ? (
+              <>
+                {/* Machine settings (optional): speed, incline, resistance level */}
+                <div className="space-y-2">
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="space-y-2">
+                      <Label htmlFor="cardio-speed">
+                        {t('machineSpeed', { unit: speedUnitText })}
+                      </Label>
+                      <Input
+                        id="cardio-speed"
+                        type="text"
+                        inputMode="decimal"
+                        autoComplete="off"
+                        value={form.speedInput}
+                        onChange={(e) => setForm((f) => ({ ...f, speedInput: e.target.value }))}
+                        aria-invalid={machineInvalid}
+                        aria-describedby={machineInvalid ? 'cardio-machine-error' : undefined}
+                        className="px-2 text-center"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="cardio-incline">{t('machineIncline')}</Label>
+                      <Input
+                        id="cardio-incline"
+                        type="text"
+                        inputMode="text"
+                        autoComplete="off"
+                        value={form.inclineInput}
+                        onChange={(e) => setForm((f) => ({ ...f, inclineInput: e.target.value }))}
+                        aria-invalid={machineInvalid}
+                        aria-describedby={machineInvalid ? 'cardio-machine-error' : undefined}
+                        className="px-2 text-center"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="cardio-resistance">{t('machineResistance')}</Label>
+                      <Input
+                        id="cardio-resistance"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        value={form.resistanceInput}
+                        onChange={(e) =>
+                          setForm((f) => ({ ...f, resistanceInput: e.target.value }))
+                        }
+                        aria-invalid={machineInvalid}
+                        aria-describedby={machineInvalid ? 'cardio-machine-error' : undefined}
+                        className="px-2 text-center"
+                      />
+                    </div>
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="cardio-incline">{t('machineIncline')}</Label>
-                    <Input
-                      id="cardio-incline"
-                      type="text"
-                      inputMode="text"
-                      autoComplete="off"
-                      value={form.inclineInput}
-                      onChange={(e) => setForm((f) => ({ ...f, inclineInput: e.target.value }))}
-                      aria-invalid={machineInvalid}
-                      aria-describedby={machineInvalid ? 'cardio-machine-error' : undefined}
-                      className="px-2 text-center"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="cardio-resistance">{t('machineResistance')}</Label>
-                    <Input
-                      id="cardio-resistance"
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete="off"
-                      value={form.resistanceInput}
-                      onChange={(e) => setForm((f) => ({ ...f, resistanceInput: e.target.value }))}
-                      aria-invalid={machineInvalid}
-                      aria-describedby={machineInvalid ? 'cardio-machine-error' : undefined}
-                      className="px-2 text-center"
-                    />
-                  </div>
+                  {machineInvalid && (
+                    <p id="cardio-machine-error" className="text-xs text-muted-foreground">
+                      {t('machineError', {
+                        maxSpeed: String(maxMachineSpeed(distanceUnit)),
+                        unit: speedUnitText,
+                        minIncline: String(MACHINE_INCLINE_PCT_MIN),
+                        maxIncline: String(MACHINE_INCLINE_PCT_MAX),
+                        minLevel: String(MACHINE_RESISTANCE_MIN),
+                        maxLevel: String(MACHINE_RESISTANCE_MAX),
+                      })}
+                    </p>
+                  )}
                 </div>
-                {machineInvalid && (
-                  <p id="cardio-machine-error" className="text-xs text-muted-foreground">
-                    {t('machineError', {
-                      maxSpeed: String(maxMachineSpeed(distanceUnit)),
-                      unit: speedUnitText,
-                      minIncline: String(MACHINE_INCLINE_PCT_MIN),
-                      maxIncline: String(MACHINE_INCLINE_PCT_MAX),
-                      minLevel: String(MACHINE_RESISTANCE_MIN),
-                      maxLevel: String(MACHINE_RESISTANCE_MAX),
-                    })}
-                  </p>
-                )}
-              </div>
-            </>
-          ) : (
-            <>
-              {/* Effort: RIR or RPE chips (issue #390). The form always holds
+              </>
+            ) : (
+              <>
+                {/* Effort: RIR or RPE chips (issue #390). The form always holds
                 the RIR; the scale only changes the number on each chip. */}
-              <div className="space-y-2">
-                <Label>{effortScale === 'RPE' ? t('perceivedExertion') : t('repsInReserve')}</Label>
-                <div className="grid grid-cols-4 gap-2" data-testid="effort-chips">
-                  {effortOptions(effortScale, RIR_OPTIONS).map((opt) => (
-                    <Button
-                      key={opt}
-                      type="button"
-                      variant={form.rir === opt ? 'default' : 'secondary'}
-                      aria-pressed={form.rir === opt}
-                      title={t('effortLevel', { rir: opt })}
-                      aria-label={`${formatEffort(effortScale, opt)}: ${t('effortLevel', { rir: opt })}`}
-                      onClick={() => setForm((f) => ({ ...f, rir: opt }))}
-                      className={`min-h-tap border-b-4 text-lg font-semibold ${EFFORT_TONE_CLASSES[effortTone(opt)]}`}
-                    >
-                      {effortValue(effortScale, opt)}
-                    </Button>
-                  ))}
+                <div className="space-y-2">
+                  <Label>
+                    {effortScale === 'RPE' ? t('perceivedExertion') : t('repsInReserve')}
+                  </Label>
+                  <div className="grid grid-cols-4 gap-2" data-testid="effort-chips">
+                    {effortOptions(effortScale, RIR_OPTIONS).map((opt) => (
+                      <Button
+                        key={opt}
+                        type="button"
+                        variant={form.rir === opt ? 'default' : 'secondary'}
+                        aria-pressed={form.rir === opt}
+                        title={t('effortLevel', { rir: opt })}
+                        aria-label={`${formatEffort(effortScale, opt)}: ${t('effortLevel', { rir: opt })}`}
+                        onClick={() => setForm((f) => ({ ...f, rir: opt }))}
+                        className={`min-h-tap border-b-4 text-lg font-semibold ${EFFORT_TONE_CLASSES[effortTone(opt)]}`}
+                      >
+                        {effortValue(effortScale, opt)}
+                      </Button>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              {/* Toggles */}
-              <div className="flex flex-col gap-6">
-                <label className="flex cursor-pointer items-center justify-between gap-4">
-                  <span>{t('dropSet')}</span>
-                  <Switch
-                    checked={form.isDropSet}
-                    disabled={
-                      returnRecommendation != null && returnRecommendation.mode !== 'normal'
-                    }
-                    onCheckedChange={(v) => setForm((f) => ({ ...f, isDropSet: v }))}
+                {/* Toggles */}
+                <div className="flex flex-col gap-6">
+                  <label className="flex cursor-pointer items-center justify-between gap-4">
+                    <span>{t('dropSet')}</span>
+                    <Switch
+                      checked={form.isDropSet}
+                      disabled={
+                        returnRecommendation != null && returnRecommendation.mode !== 'normal'
+                      }
+                      onCheckedChange={(v) => setForm((f) => ({ ...f, isDropSet: v }))}
+                    />
+                  </label>
+                  <label className="flex cursor-pointer items-center justify-between gap-4">
+                    <span>{t('warmup')}</span>
+                    <Switch
+                      checked={form.isWarmup}
+                      onCheckedChange={(v) => setForm((f) => ({ ...f, isWarmup: v }))}
+                    />
+                  </label>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  <WarmupCalculator
+                    weightKg={form.weight}
+                    unit={unit}
+                    barWeightsKg={loadConstraints?.barWeights}
                   />
-                </label>
-                <label className="flex cursor-pointer items-center justify-between gap-4">
-                  <span>{t('warmup')}</span>
-                  <Switch
-                    checked={form.isWarmup}
-                    onCheckedChange={(v) => setForm((f) => ({ ...f, isWarmup: v }))}
+                  <PlateCalculator
+                    weightKg={form.weight}
+                    unit={unit}
+                    barWeightsKg={loadConstraints?.barWeights}
+                    plateWeightsKg={loadConstraints?.plateWeights}
                   />
-                </label>
-              </div>
+                </div>
 
-              <div className="flex flex-wrap gap-3">
-                <WarmupCalculator
-                  weightKg={form.weight}
-                  unit={unit}
-                  barWeightsKg={loadConstraints?.barWeights}
-                />
-                <PlateCalculator
-                  weightKg={form.weight}
-                  unit={unit}
-                  barWeightsKg={loadConstraints?.barWeights}
-                  plateWeightsKg={loadConstraints?.plateWeights}
-                />
-              </div>
-
-              {/* Quick entry shorthand */}
+                {/* Quick entry shorthand */}
+                <div className="space-y-2">
+                  <Label htmlFor="quick-entry">{t('quickEntry')}</Label>
+                  <Input
+                    id="quick-entry"
+                    type="text"
+                    inputMode="text"
+                    autoComplete="off"
+                    value={quickEntry}
+                    onChange={(e) => handleQuickEntry(e.target.value)}
+                    placeholder={t('quickEntryExample', { unit: unitLabel(unit) })}
+                    aria-invalid={quickEntryInvalid}
+                  />
+                  {quickEntryInvalid && (
+                    <p className="text-xs text-muted-foreground">{t('quickEntryError')}</p>
+                  )}
+                </div>
+              </>
+            )}
+            {equipmentOptions.length > 0 && (
               <div className="space-y-2">
-                <Label htmlFor="quick-entry">{t('quickEntry')}</Label>
+                <Label htmlFor="gym-equipment">{t('equipment')}</Label>
+                <select
+                  id="gym-equipment"
+                  value={gymEquipmentId}
+                  onChange={(event) => setGymEquipmentId(event.target.value)}
+                  className="flex h-12 w-full rounded-xl border border-input bg-background px-4 py-2 text-base"
+                >
+                  <option value="">{t('equipmentNone')}</option>
+                  {equipmentOptions.map((equipment) => (
+                    <option key={equipment.id} value={equipment.id}>
+                      {equipment.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* Notes */}
+            <div className="space-y-2">
+              <Label htmlFor="set-notes">{headings('note')}</Label>
+              <Textarea
+                id="set-notes"
+                rows={2}
+                value={form.notes}
+                onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
+              />
+            </div>
+
+            {/* Opt-in AI free-text parse (issue #210): fills the form below from a
+            plain-language description. Deliberate action, never auto-logs. */}
+            <div className="space-y-2">
+              <Label htmlFor="ai-parse">{t('describe')}</Label>
+              <div className="flex items-center gap-2">
                 <Input
-                  id="quick-entry"
+                  id="ai-parse"
                   type="text"
                   inputMode="text"
                   autoComplete="off"
-                  value={quickEntry}
-                  onChange={(e) => handleQuickEntry(e.target.value)}
-                  placeholder={t('quickEntryExample', { unit: unitLabel(unit) })}
-                  aria-invalid={quickEntryInvalid}
+                  value={aiText}
+                  onChange={(e) => {
+                    setAiText(e.target.value);
+                    if (aiHint) setAiHint(null);
+                  }}
+                  placeholder={isCardio ? t('cardioExample') : t('strengthExample')}
                 />
-                {quickEntryInvalid && (
-                  <p className="text-xs text-muted-foreground">{t('quickEntryError')}</p>
-                )}
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={handleAiParse}
+                  disabled={aiParsing || aiText.trim() === ''}
+                  className="shrink-0"
+                >
+                  {aiParsing ? t('parsing') : t('parse')}
+                </Button>
               </div>
-            </>
-          )}
-          {equipmentOptions.length > 0 && (
-            <div className="space-y-2">
-              <Label htmlFor="gym-equipment">{t('equipment')}</Label>
-              <select
-                id="gym-equipment"
-                value={gymEquipmentId}
-                onChange={(event) => setGymEquipmentId(event.target.value)}
-                className="flex h-12 w-full rounded-xl border border-input bg-background px-4 py-2 text-base"
-              >
-                <option value="">{t('equipmentNone')}</option>
-                {equipmentOptions.map((equipment) => (
-                  <option key={equipment.id} value={equipment.id}>
-                    {equipment.name}
-                  </option>
-                ))}
-              </select>
+              {aiHint && <p className="text-xs text-muted-foreground">{aiHint}</p>}
             </div>
-          )}
-
-          {/* Notes */}
-          <div className="space-y-2">
-            <Label htmlFor="set-notes">{headings('note')}</Label>
-            <Textarea
-              id="set-notes"
-              rows={2}
-              value={form.notes}
-              onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
-            />
           </div>
-
-          {/* Opt-in AI free-text parse (issue #210): fills the form below from a
-            plain-language description. Deliberate action, never auto-logs. */}
-          <div className="space-y-2">
-            <Label htmlFor="ai-parse">{t('describe')}</Label>
-            <div className="flex items-center gap-2">
-              <Input
-                id="ai-parse"
-                type="text"
-                inputMode="text"
-                autoComplete="off"
-                value={aiText}
-                onChange={(e) => {
-                  setAiText(e.target.value);
-                  if (aiHint) setAiHint(null);
-                }}
-                placeholder={isCardio ? t('cardioExample') : t('strengthExample')}
-              />
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={handleAiParse}
-                disabled={aiParsing || aiText.trim() === ''}
-                className="shrink-0"
-              >
-                {aiParsing ? t('parsing') : t('parse')}
-              </Button>
-            </div>
-            {aiHint && <p className="text-xs text-muted-foreground">{aiHint}</p>}
-          </div>
-        </div>
-      </details>
+        </details>
+      )}
     </section>
   );
 }

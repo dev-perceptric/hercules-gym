@@ -1,5 +1,6 @@
 'use client';
 
+import { AdvancedOnly } from '@/components/shared/advanced-provider';
 import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { useTranslations } from 'next-intl';
@@ -85,36 +86,38 @@ export function SettingsClient() {
         </div>
       </Fold>
 
-      <Fold icon={Timer} title={headings('timer')}>
-        <PrefRow
-          icon={<Smartphone className="size-5" />}
-          label={t('vibration')}
-          checked={prefs.vibration}
-          onChange={(v) => update('vibration', v)}
-          disabled={!hydrated}
-        />
-        <PrefRow
-          icon={<Volume2 className="size-5" />}
-          label={t('timerSound')}
-          checked={prefs.restTimerSound}
-          onChange={(v) => update('restTimerSound', v)}
-          disabled={!hydrated}
-        />
-        <PrefRow
-          icon={<Zap className="size-5" />}
-          label={t('restFlash')}
-          checked={prefs.restEndFlash}
-          onChange={(v) => update('restEndFlash', v)}
-          disabled={!hydrated}
-        />
-        <PrefRow
-          icon={<Activity className="size-5" />}
-          label={t('readiness')}
-          checked={prefs.readinessAutoRegulation}
-          onChange={(v) => update('readinessAutoRegulation', v)}
-          disabled={!hydrated}
-        />
-      </Fold>
+      <AdvancedOnly>
+        <Fold icon={Timer} title={headings('timer')}>
+          <PrefRow
+            icon={<Smartphone className="size-5" />}
+            label={t('vibration')}
+            checked={prefs.vibration}
+            onChange={(v) => update('vibration', v)}
+            disabled={!hydrated}
+          />
+          <PrefRow
+            icon={<Volume2 className="size-5" />}
+            label={t('timerSound')}
+            checked={prefs.restTimerSound}
+            onChange={(v) => update('restTimerSound', v)}
+            disabled={!hydrated}
+          />
+          <PrefRow
+            icon={<Zap className="size-5" />}
+            label={t('restFlash')}
+            checked={prefs.restEndFlash}
+            onChange={(v) => update('restEndFlash', v)}
+            disabled={!hydrated}
+          />
+          <PrefRow
+            icon={<Activity className="size-5" />}
+            label={t('readiness')}
+            checked={prefs.readinessAutoRegulation}
+            onChange={(v) => update('readinessAutoRegulation', v)}
+            disabled={!hydrated}
+          />
+        </Fold>
+      </AdvancedOnly>
     </>
   );
 }

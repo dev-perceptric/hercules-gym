@@ -1,10 +1,20 @@
 'use client';
 
+import { useAdvanced } from '@/components/shared/advanced-provider';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, Flag, Layers, MessageSquare, Pencil, X } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Flag,
+  Layers,
+  MessageSquare,
+  Pencil,
+  X,
+} from 'lucide-react';
 import type {
   Exercise,
   Program,
@@ -66,6 +76,7 @@ import { RestTimer } from '@/components/session/rest-timer';
 import { RestEndFlash } from '@/components/session/rest-end-flash';
 import { SessionSummary } from '@/components/session/session-summary';
 import { ReturnToTrainingNotice } from '@/components/session/return-to-training-notice';
+import { cn } from '@/lib/utils';
 import { SessionExerciseStrip } from '@/components/session/session-exercise-strip';
 import { useExerciseName } from '@/components/shared/use-exercise-name';
 import type { GymLoadConstraints } from '@/lib/gym-loads';
@@ -220,6 +231,11 @@ export function SessionRunner({
   );
 
   const initialExerciseIndex = selectedExerciseIndex(programExercises, initialProgramExerciseId);
+  // The exercise list: closed until it is asked for, or until the rest of
+  // another exercise is running, whose countdown shows only there. It then
+  // stays open until it is closed by hand. null: not touched yet.
+  const advanced = useAdvanced();
+  const [stripOpen, setStripOpen] = useState<boolean | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState(initialExerciseIndex);
   // Removing an exercise shortens the list one render before the pending
@@ -330,6 +346,13 @@ export function SessionRunner({
     () => [...exerciseStates.values()].some((s) => s.kind === 'rest'),
     [exerciseStates],
   );
+
+  const otherResting = programExercises.some(
+    (pe, index) => index !== currentIdx && exerciseStates.get(pe.id)?.kind === 'rest',
+  );
+  useEffect(() => {
+    if (otherResting) setStripOpen((open) => open ?? true);
+  }, [otherResting]);
 
   // Write the clamp back. If a pending selection never lands (failed refresh,
   // target row gone), an index left past the end would make a later add jump
@@ -1152,7 +1175,7 @@ export function SessionRunner({
     <main className="flex flex-1 flex-col">
       <RestEndFlash count={restFlashCount} />
       {/* Sticky header: leave, progress, coach. */}
-      <div className="sticky top-16 z-10 border-b border-border bg-background px-5 pb-3">
+      <div className="sticky top-0 z-10 bg-background px-5 py-3 md:top-16">
         <div className="mx-auto flex max-w-2xl items-center gap-2">
           <Button
             variant="ghost"
@@ -1173,41 +1196,57 @@ export function SessionRunner({
             })}
           </p>
           <Progress value={progressPct} className="h-2 flex-1" />
-          <span className="text-sm font-medium tabular-nums" aria-hidden>
-            {currentIdx + 1}/{programExercises.length}
-          </span>
-          {/* In-session coach access (issue #111): opens the chat with this
-              session attached so the advice is grounded in the live workout. */}
-          <Button
-            variant="ghost"
-            size="icon"
-            asChild
-            className="-mr-3 shrink-0 rounded-full"
-            aria-label={t('askCoach')}
+          <button
+            type="button"
+            className="flex h-11 items-center gap-1 px-1 text-sm font-medium tabular-nums"
+            aria-label={t('exerciseStripLabel')}
+            aria-expanded={stripOpen === true}
+            onClick={() => setStripOpen(!stripOpen)}
           >
-            <Link href={`/chat?sessionId=${session.id}`}>
-              <MessageSquare aria-hidden />
-            </Link>
-          </Button>
+            {currentIdx + 1}/{programExercises.length}
+            <ChevronDown
+              className={cn('size-4 transition-transform', stripOpen && 'rotate-180')}
+              aria-hidden
+            />
+          </button>
+          {advanced && (
+            <>
+              {/* In-session coach access (issue #111): opens the chat with this
+              session attached so the advice is grounded in the live workout. */}
+              <Button
+                variant="ghost"
+                size="icon"
+                asChild
+                className="-mr-3 shrink-0 rounded-full"
+                aria-label={t('askCoach')}
+              >
+                <Link href={`/chat?sessionId=${session.id}`}>
+                  <MessageSquare aria-hidden />
+                </Link>
+              </Button>
+            </>
+          )}
         </div>
-        <SessionExerciseStrip
-          exercises={programExercises}
-          currentIndex={currentIdx}
-          completedProgramExerciseIds={completedProgramExerciseIds}
-          startedProgramExerciseIds={startedProgramExerciseIds}
-          exerciseProgress={exerciseProgress}
-          exerciseStates={exerciseStates}
-          anyResting={anyResting}
-          onSelect={(index) => {
-            selectExercise(index);
-          }}
-          onOpen={(index) => {
-            const pe = programExercises[index];
-            if (!pe) return;
-            const returnTo = sessionExercisePath(session.id, pe.id);
-            router.push(exerciseDetailPath(pe.exerciseId, returnTo));
-          }}
-        />
+        {stripOpen && (
+          <SessionExerciseStrip
+            exercises={programExercises}
+            currentIndex={currentIdx}
+            completedProgramExerciseIds={completedProgramExerciseIds}
+            startedProgramExerciseIds={startedProgramExerciseIds}
+            exerciseProgress={exerciseProgress}
+            exerciseStates={exerciseStates}
+            anyResting={anyResting}
+            onSelect={(index) => {
+              selectExercise(index);
+            }}
+            onOpen={(index) => {
+              const pe = programExercises[index];
+              if (!pe) return;
+              const returnTo = sessionExercisePath(session.id, pe.id);
+              router.push(exerciseDetailPath(pe.exerciseId, returnTo));
+            }}
+          />
+        )}
       </div>
 
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-10 px-5 py-8">
@@ -1318,13 +1357,20 @@ export function SessionRunner({
             a logged set, pick from the gym's weights, calculated columns. */}
         <section className="flex flex-col gap-3">
           <div className="flex min-h-11 items-center justify-between gap-2">
-            <SectionTitle icon={Layers}>
-              {headings('sets')}
+            <SectionTitle icon={advanced ? Layers : undefined}>
+              {advanced ? (
+                headings('sets')
+              ) : (
+                <SetDots
+                  done={currentSets.filter((set) => !set.isWarmup).length}
+                  total={currentTarget.targetSets}
+                />
+              )}
               <span className="font-normal tabular-nums text-muted-foreground">
                 {currentSets.filter((set) => !set.isWarmup).length}/{currentTarget.targetSets}
               </span>
             </SectionTitle>
-            {!isCardio && (
+            {(advanced ? !isCardio : currentSets.length > 0) && (
               <Button
                 type="button"
                 variant={editingSets ? 'secondary' : 'ghost'}
@@ -1338,7 +1384,7 @@ export function SessionRunner({
               </Button>
             )}
           </div>
-          {isCardio || !editingSets ? (
+          {!advanced && !editingSets ? null : !advanced || isCardio || !editingSets ? (
             <SetsList
               programExercise={currentTarget}
               sets={currentSets}
@@ -1373,11 +1419,15 @@ export function SessionRunner({
           )}
         </section>
 
-        <ExerciseDetails
-          programExercise={currentPE}
-          lastDoneDaysAgo={lastDoneDays ? (lastDoneDays[currentPE.exerciseId] ?? null) : undefined}
-          gymName={session.gym?.name ?? null}
-        />
+        {advanced && (
+          <ExerciseDetails
+            programExercise={currentPE}
+            lastDoneDaysAgo={
+              lastDoneDays ? (lastDoneDays[currentPE.exerciseId] ?? null) : undefined
+            }
+            gymName={session.gym?.name ?? null}
+          />
+        )}
 
         <div className="flex items-center gap-3">
           <Button
@@ -1409,5 +1459,19 @@ export function SessionRunner({
         </div>
       </div>
     </main>
+  );
+}
+
+// One dot per set, filled when it is done.
+function SetDots({ done, total }: { done: number; total: number }) {
+  return (
+    <span className="flex flex-wrap gap-2" aria-hidden>
+      {Array.from({ length: Math.max(done, total) }, (_, index) => (
+        <span
+          key={index}
+          className={cn('size-4 rounded-full', index < done ? 'bg-primary' : 'bg-muted')}
+        />
+      ))}
+    </span>
   );
 }

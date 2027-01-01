@@ -1,5 +1,6 @@
 'use client';
 
+import { useAdvanced } from '@/components/shared/advanced-provider';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import {
   History as HistoryIcon,
@@ -12,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { Exercise, ProgramExercise, WeightUnit } from '@/lib/prisma-client';
 import { Fold } from '@/components/shared/headings';
+import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { muscleGroupMessageKeys } from '@/i18n/enum-keys';
@@ -75,6 +77,7 @@ export function ExerciseCard({
 }: Props) {
   const t = useTranslations('session.exerciseCard');
   const headings = useTranslations('headings');
+  const advanced = useAdvanced();
   const locale = useLocale();
   const exerciseName = useExerciseName();
   const format = useFormatter();
@@ -143,8 +146,21 @@ export function ExerciseCard({
 
   return (
     <section className="flex min-w-0 flex-col gap-6">
-      <div className="flex min-w-0 items-start gap-2">
-        <h2 className="min-w-0 flex-1 break-words text-3xl font-bold tracking-tight">
+      <div className={cn('flex min-w-0 gap-2', advanced ? 'items-start' : 'items-center gap-4')}>
+        {!advanced && (
+          <ExerciseMediaDialog
+            compact
+            exerciseName={exo.name}
+            displayName={exerciseName(exo.name)}
+            equipmentType={exo.equipmentType}
+          />
+        )}
+        <h2
+          className={cn(
+            'min-w-0 flex-1 break-words font-bold tracking-tight',
+            advanced ? 'text-3xl' : 'text-2xl',
+          )}
+        >
           {exerciseName(exo.name)}
         </h2>
         {onOpenMenu && (
@@ -171,27 +187,29 @@ export function ExerciseCard({
         </div>
       )}
 
-      <dl className="flex flex-wrap gap-x-10 gap-y-4">
-        {isCardio ? (
-          cardioTarget && <Fact icon={Target} label={headings('target')} value={cardioTarget} />
-        ) : (
-          <Fact
-            icon={Layers}
-            label={headings('sets')}
-            value={`${programExercise.targetSets} × ${repsLabel}`}
-          />
-        )}
-        {!isCardio && suggestion.weight != null && (
-          <Fact
-            icon={suggestion.reason === 'progression' ? TrendingUp : Target}
-            label={headings('target')}
-            value={suggestion.weight === 0 ? t('bodyweight') : weightLabel(suggestion.weight)}
-          />
-        )}
-        {last && (
-          <Fact icon={HistoryIcon} label={headings('last')} value={last} title={lastDate ?? ''} />
-        )}
-      </dl>
+      {(advanced || isCardio) && (
+        <dl className="flex flex-wrap gap-x-10 gap-y-4">
+          {isCardio ? (
+            cardioTarget && <Fact icon={Target} label={headings('target')} value={cardioTarget} />
+          ) : (
+            <Fact
+              icon={Layers}
+              label={headings('sets')}
+              value={`${programExercise.targetSets} × ${repsLabel}`}
+            />
+          )}
+          {!isCardio && suggestion.weight != null && (
+            <Fact
+              icon={suggestion.reason === 'progression' ? TrendingUp : Target}
+              label={headings('target')}
+              value={suggestion.weight === 0 ? t('bodyweight') : weightLabel(suggestion.weight)}
+            />
+          )}
+          {last && (
+            <Fact icon={HistoryIcon} label={headings('last')} value={last} title={lastDate ?? ''} />
+          )}
+        </dl>
+      )}
     </section>
   );
 }

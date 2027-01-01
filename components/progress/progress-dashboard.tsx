@@ -1,7 +1,8 @@
 'use client';
 
+import { useAdvanced } from '@/components/shared/advanced-provider';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useTransition, useMemo, type ReactNode } from 'react';
+import { useTransition, useMemo, useState, type ReactNode } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import {
   Bar,
@@ -15,7 +16,16 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowUpDown, ChartColumn, Layers, Minus, Percent, TrendingUp } from 'lucide-react';
+import {
+  Activity,
+  ArrowUpDown,
+  ChartColumn,
+  Layers,
+  Minus,
+  Percent,
+  PersonStanding,
+  TrendingUp,
+} from 'lucide-react';
 import { Fold, Rows, SectionTitle } from '@/components/shared/headings';
 import { Badge } from '@/components/ui/badge';
 import { muscleGroupMessageKeys } from '@/i18n/enum-keys';
@@ -32,6 +42,7 @@ import {
   type ExerciseChartPoint,
   type VolumeLandmarkZone,
 } from '@/lib/stats';
+import { cn } from '@/lib/utils';
 import { roundWeight, toDisplayWeight, unitLabel } from '@/lib/units';
 import { computeLoadingTable } from '@/lib/loading-table';
 import { ExerciseGoalCard, type GoalView } from '@/components/progress/exercise-goal-card';
@@ -39,6 +50,12 @@ import { MuscleMapCard } from '@/components/progress/muscle-map-card';
 import type { MuscleMapRegion } from '@/lib/muscle-map';
 import { VolumeTargetEditor } from '@/components/progress/volume-target-editor';
 import { useExerciseName } from '@/components/shared/use-exercise-name';
+
+const TABS = [
+  { key: 'strength', icon: TrendingUp },
+  { key: 'body', icon: PersonStanding },
+  { key: 'activity', icon: Activity },
+] as const;
 
 interface RecapRow {
   exerciseId: string;
@@ -87,10 +104,11 @@ interface VolumeLandmarks {
 }
 
 interface Props {
-  // Weight and streak, shown open under the chart; the rows join the closed
-  // ones of this dashboard so the page has one list.
-  primary?: ReactNode;
-  rows?: ReactNode;
+  // Server-rendered parts, each on the tab it belongs to.
+  body: ReactNode;
+  activity: ReactNode;
+  activityRows?: ReactNode;
+  records?: ReactNode;
   exercises: { id: string; name: string; muscleGroup: string }[];
   selectedExerciseId: string | undefined;
   exercisePoints: ExerciseChartPoint[];
@@ -153,11 +171,14 @@ export function ProgressDashboard({
   selectedGoal,
   selectedBestE1RM,
   selectedUsesBodyweight,
-  primary,
-  rows,
+  body,
+  activity,
+  activityRows,
+  records,
 }: Props) {
   const t = useTranslations('progress.dashboard');
   const headings = useTranslations('headings');
+  const advanced = useAdvanced();
   const common = useTranslations('common');
   const exerciseT = useTranslations('exercises');
   const format = useFormatter();
@@ -182,6 +203,8 @@ export function ProgressDashboard({
   const unitSuffix = unitLabel(unit);
   const toDisplay = (kg: number) =>
     unit === 'KG' ? kg : roundWeight(toDisplayWeight(kg, unit), 1);
+
+  const [tab, setTab] = useState<(typeof TABS)[number]['key']>('strength');
 
   function selectExercise(id: string) {
     const params = new URLSearchParams(search.toString());
@@ -249,10 +272,9 @@ export function ProgressDashboard({
     estimated1RM: toDisplay(p.estimated1RM),
   }));
 
-  return (
+  const strength = (
     <>
       <section className="flex flex-col gap-6">
-        <SectionTitle icon={TrendingUp}>{headings('strength')}</SectionTitle>
         <Select
           value={selectedExerciseId ?? ''}
           onValueChange={selectExercise}
@@ -296,61 +318,133 @@ export function ProgressDashboard({
                   strokeWidth={2}
                   dot={{ r: 3 }}
                 />
-                <Line
-                  type="monotone"
-                  dataKey="estimated1RM"
-                  name={t('oneRmSeries', { unit: unitSuffix })}
-                  stroke="#a855f7"
-                  strokeDasharray="4 4"
-                  strokeWidth={2}
-                  dot={{ r: 3 }}
-                />
+                {advanced && (
+                  <Line
+                    type="monotone"
+                    dataKey="estimated1RM"
+                    name={t('oneRmSeries', { unit: unitSuffix })}
+                    stroke="#a855f7"
+                    strokeDasharray="4 4"
+                    strokeWidth={2}
+                    dot={{ r: 3 }}
+                  />
+                )}
               </LineChart>
             </ResponsiveContainer>
           </div>
         )}
-        <Rows>
-          {selectedExerciseId && selectedExo && (
-            <ExerciseGoalCard
-              exerciseId={selectedExerciseId}
-              exerciseName={exerciseName(selectedExo.name)}
-              usesBodyweight={selectedUsesBodyweight}
-              goal={selectedGoal}
-              bestE1RM={selectedBestE1RM}
-              unit={unit}
-            />
-          )}
+        {advanced && (
+          <Rows>
+            {selectedExerciseId && selectedExo && (
+              <ExerciseGoalCard
+                exerciseId={selectedExerciseId}
+                exerciseName={exerciseName(selectedExo.name)}
+                usesBodyweight={selectedUsesBodyweight}
+                goal={selectedGoal}
+                bestE1RM={selectedBestE1RM}
+                unit={unit}
+              />
+            )}
 
-          {/* Percentages of the exercise's best estimated 1RM (issue #226). */}
-          {selectedExerciseId && loadingRows.length > 0 && (
-            <Fold icon={Percent} title={headings('loads')}>
-              <table className="w-full">
-                <thead>
-                  <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
-                    <th className="py-2 font-medium">{t('oneRmPercent')}</th>
-                    <th className="py-2 text-right font-medium">{t('load')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {loadingRows.map((row) => (
-                    <tr key={row.percent} className="border-b last:border-0">
-                      <td className="py-1.5">{row.percent}%</td>
-                      <td className="py-1.5 text-right tabular-nums">
-                        {row.weight} {unitSuffix}
-                      </td>
+            {/* Percentages of the exercise's best estimated 1RM (issue #226). */}
+            {selectedExerciseId && loadingRows.length > 0 && (
+              <Fold icon={Percent} title={headings('loads')}>
+                <table className="w-full">
+                  <thead>
+                    <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+                      <th className="py-2 font-medium">{t('oneRmPercent')}</th>
+                      <th className="py-2 text-right font-medium">{t('load')}</th>
                     </tr>
+                  </thead>
+                  <tbody>
+                    {loadingRows.map((row) => (
+                      <tr key={row.percent} className="border-b last:border-0">
+                        <td className="py-1.5">{row.percent}%</td>
+                        <td className="py-1.5 text-right tabular-nums">
+                          {row.weight} {unitSuffix}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </Fold>
+            )}
+            {recap.length > 0 && (
+              <Fold icon={ArrowUpDown} title={headings('trends')}>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
+                        <th className="py-2 font-medium">{t('exercise')}</th>
+                        <th className="hidden py-2 font-medium sm:table-cell">{t('sessions')}</th>
+                        <th className="hidden py-2 font-medium sm:table-cell">{t('loadRange')}</th>
+                        <th className="py-2 font-medium">{t('deltaLoad')}</th>
+                        <th className="py-2 font-medium">Δ 1RM</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {recap.map((r) => (
+                        <tr key={r.exerciseId} className="border-b border-border/40">
+                          <td className="py-2">
+                            <div className="flex items-center gap-2">
+                              <span className="font-medium">{exerciseName(r.exerciseName)}</span>
+                              {r.stalled && (
+                                <Badge
+                                  variant="secondary"
+                                  className="text-[10px] font-medium uppercase tracking-wide text-amber-700 dark:text-amber-400"
+                                  title={t('noProgress', { count: STALL_LOOKBACK_SESSIONS })}
+                                >
+                                  {t('stalledBadge')}
+                                </Badge>
+                              )}
+                            </div>
+                            <div className="text-xs text-muted-foreground">
+                              {muscleGroupLabel(r.muscleGroup)}
+                            </div>
+                          </td>
+                          <td className="hidden py-2 sm:table-cell">{r.sessions}</td>
+                          <td className="hidden py-2 sm:table-cell">
+                            {toDisplay(r.firstWeight)} → {toDisplay(r.lastWeight)} {unitSuffix}
+                          </td>
+                          <td className={`py-2 font-medium ${deltaClass(r.weightDelta)}`}>
+                            {formatDelta(toDisplay(r.weightDelta))} {unitSuffix}
+                          </td>
+                          <td className={`py-2 ${deltaClass(r.e1rmDelta)}`}>
+                            {formatDelta(toDisplay(r.e1rmDelta))} {unitSuffix}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Fold>
+            )}
+            {stalledLifts.length > 0 && (
+              <Fold icon={Minus} title={headings('plateaus')} value={stalledLifts.length}>
+                <ul className="flex flex-wrap gap-2">
+                  {stalledLifts.map((r) => (
+                    <li key={r.exerciseId}>
+                      <Badge variant="secondary" className="text-amber-700 dark:text-amber-400">
+                        {exerciseName(r.exerciseName)}
+                      </Badge>
+                    </li>
                   ))}
-                </tbody>
-              </table>
-            </Fold>
-          )}
-        </Rows>
+                </ul>
+              </Fold>
+            )}
+            {records}
+          </Rows>
+        )}
       </section>
+    </>
+  );
 
-      {primary}
+  const activityPanel = (
+    <>
+      {activity}
 
       <Rows>
-        {rows}
+        {activityRows}
         {weeklyChartData.length > 0 && (
           <Fold icon={ChartColumn} title={headings('volume')}>
             <div className="h-72 w-full">
@@ -424,70 +518,45 @@ export function ProgressDashboard({
             </ul>
           </Fold>
         )}
-        {recap.length > 0 && (
-          <Fold icon={ArrowUpDown} title={headings('trends')}>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
-                    <th className="py-2 font-medium">{t('exercise')}</th>
-                    <th className="py-2 font-medium">{t('sessions')}</th>
-                    <th className="py-2 font-medium">{t('loadRange')}</th>
-                    <th className="py-2 font-medium">{t('deltaLoad')}</th>
-                    <th className="py-2 font-medium">Δ 1RM</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {recap.map((r) => (
-                    <tr key={r.exerciseId} className="border-b border-border/40">
-                      <td className="py-2">
-                        <div className="flex items-center gap-2">
-                          <span className="font-medium">{exerciseName(r.exerciseName)}</span>
-                          {r.stalled && (
-                            <Badge
-                              variant="secondary"
-                              className="text-[10px] font-medium uppercase tracking-wide text-amber-700 dark:text-amber-400"
-                              title={t('noProgress', { count: STALL_LOOKBACK_SESSIONS })}
-                            >
-                              {t('stalledBadge')}
-                            </Badge>
-                          )}
-                        </div>
-                        <div className="text-xs text-muted-foreground">
-                          {muscleGroupLabel(r.muscleGroup)}
-                        </div>
-                      </td>
-                      <td className="py-2">{r.sessions}</td>
-                      <td className="py-2">
-                        {toDisplay(r.firstWeight)} → {toDisplay(r.lastWeight)} {unitSuffix}
-                      </td>
-                      <td className={`py-2 font-medium ${deltaClass(r.weightDelta)}`}>
-                        {formatDelta(toDisplay(r.weightDelta))} {unitSuffix}
-                      </td>
-                      <td className={`py-2 ${deltaClass(r.e1rmDelta)}`}>
-                        {formatDelta(toDisplay(r.e1rmDelta))} {unitSuffix}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Fold>
-        )}
-        {stalledLifts.length > 0 && (
-          <Fold icon={Minus} title={headings('plateaus')} value={stalledLifts.length}>
-            <ul className="flex flex-wrap gap-2">
-              {stalledLifts.map((r) => (
-                <li key={r.exerciseId}>
-                  <Badge variant="secondary" className="text-amber-700 dark:text-amber-400">
-                    {exerciseName(r.exerciseName)}
-                  </Badge>
-                </li>
-              ))}
-            </ul>
-          </Fold>
-        )}
       </Rows>
+    </>
+  );
+
+  // Three charts and nothing to fill in but the weight.
+  if (!advanced) {
+    return (
+      <>
+        {activity}
+        <div className="flex flex-col gap-6">
+          <SectionTitle icon={TrendingUp}>{headings('strength')}</SectionTitle>
+          {strength}
+        </div>
+        {body}
+      </>
+    );
+  }
+
+  return (
+    <>
+      <div role="tablist" className="-mt-4 grid grid-cols-3 gap-1 rounded-full bg-muted p-1">
+        {TABS.map(({ key, icon: Icon }) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={tab === key}
+            onClick={() => setTab(key)}
+            className={cn(
+              'flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-medium',
+              tab === key ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground',
+            )}
+          >
+            <Icon className="size-4 shrink-0" aria-hidden />
+            <span className="truncate">{headings(key)}</span>
+          </button>
+        ))}
+      </div>
+      {tab === 'strength' ? strength : tab === 'body' ? body : activityPanel}
     </>
   );
 }

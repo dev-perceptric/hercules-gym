@@ -3,12 +3,22 @@
 import { useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Copy, Dumbbell, MoreHorizontal, Plus, Pencil, Printer, Trash2 } from 'lucide-react';
+import {
+  ChevronDown,
+  Copy,
+  Dumbbell,
+  MoreHorizontal,
+  Plus,
+  Pencil,
+  Printer,
+  Trash2,
+} from 'lucide-react';
 import type { Exercise, ProgramExercise, Workout } from '@/lib/prisma-client';
 import { toast } from 'sonner';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { SectionTitle } from '@/components/shared/headings';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -51,9 +61,11 @@ type WorkoutWithExercises = Workout & { exercises: ProgramExerciseWithExercise[]
 interface Props {
   workout: WorkoutWithExercises;
   catalog: Exercise[];
+  // A plan with several days shows their names; a tap opens one.
+  defaultOpen?: boolean;
 }
 
-export function WorkoutCard({ workout, catalog }: Props) {
+export function WorkoutCard({ workout, catalog, defaultOpen = true }: Props) {
   const t = useTranslations('programs.workout');
   const exerciseT = useTranslations('programs.exercise');
   const printT = useTranslations('programs.print');
@@ -61,6 +73,8 @@ export function WorkoutCard({ workout, catalog }: Props) {
   const trainingName = useTrainingName();
   const exerciseName = useExerciseName();
   const router = useRouter();
+  const [open, setOpen] = useState(defaultOpen);
+  const contentId = useId();
   const [editOpen, setEditOpen] = useState(false);
   const [addExoOpen, setAddExoOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -293,9 +307,26 @@ export function WorkoutCard({ workout, catalog }: Props) {
     <Card>
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <SectionTitle icon={Dumbbell}>{trainingName(workout.name)}</SectionTitle>
-            {dayLabel && <p className="ml-8 text-sm text-muted-foreground">{dayLabel}</p>}
+          <div className="relative flex min-w-0 flex-1 items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <SectionTitle icon={Dumbbell}>{trainingName(workout.name)}</SectionTitle>
+              {dayLabel && <p className="ml-8 text-sm text-muted-foreground">{dayLabel}</p>}
+            </div>
+            <ChevronDown
+              className={cn(
+                'size-5 shrink-0 text-muted-foreground transition-transform',
+                open && 'rotate-180',
+              )}
+              aria-hidden
+            />
+            <button
+              type="button"
+              className="absolute -inset-y-2 inset-x-0 rounded-lg"
+              aria-label={trainingName(workout.name)}
+              aria-expanded={open}
+              aria-controls={contentId}
+              onClick={() => setOpen(!open)}
+            />
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -339,7 +370,7 @@ export function WorkoutCard({ workout, catalog }: Props) {
         </div>
       </CardHeader>
 
-      <CardContent className="flex flex-col gap-2">
+      <CardContent id={contentId} hidden={!open} className={cn('flex-col gap-2', open && 'flex')}>
         {workout.exercises.length > 0 && (
           // z-0 makes the list its own stacking context: a dragged row is above
           // its neighbours but stays below the sticky app header.

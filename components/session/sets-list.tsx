@@ -1,5 +1,6 @@
 'use client';
 
+import { useAdvanced } from '@/components/shared/advanced-provider';
 import { useLocale, useTranslations } from 'next-intl';
 import { Check, Circle, CircleDot, CloudOff, Loader2, Trash2, Trophy } from 'lucide-react';
 import type { Exercise, ProgramExercise, WeightUnit } from '@/lib/prisma-client';
@@ -92,6 +93,7 @@ function RowDone({
   const t = useTranslations('session.setsList');
   const locale = useLocale();
   const effortScale = useEffortScale();
+  const advanced = useAdvanced();
   const distanceUnit = useDistanceUnit();
   const weightLabel =
     set.weight === 0
@@ -121,7 +123,7 @@ function RowDone({
           ) : (
             <>
               {weightLabel} × {set.reps}
-              {set.rir != null && ` · ${formatEffort(effortScale, set.rir)}`}
+              {advanced && set.rir != null && ` · ${formatEffort(effortScale, set.rir)}`}
             </>
           )}
         </span>

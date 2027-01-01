@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { openFold } from './helpers';
+import { openExerciseList, openFold } from './helpers';
 
 // Multi-exercise independent rest timers (issue #542, PR1): each exercise tracks
 // its own rest timer independently. Switching between exercises preserves all
@@ -109,6 +109,7 @@ test('switches between exercises preserving rest timers', async ({ page }) => {
   expect(initialSeconds).toBeLessThanOrEqual(15);
 
   // Switch to exercise 2 via strip (find by aria-label containing "2.")
+  await openExerciseList(page);
   const ex2Button = page.getByRole('button', { name: /2\. E2E Multi Ex 2/ });
   await ex2Button.click();
 
@@ -238,6 +239,7 @@ test('does not auto-navigate when timer expires on non-viewed exercise', async (
   await expect(page.getByTestId('rest-timer')).toBeVisible({ timeout: 3000 });
 
   // Switch to ex 3 right away: ex 1 rests in the background
+  await openExerciseList(page);
   const ex1Button = page.getByRole('button', { name: /1\. E2E Auto Nav Ex 1/ });
   const ex3Button = page.getByRole('button', { name: /3\. E2E Auto Nav Ex 3/ });
   await ex3Button.click();

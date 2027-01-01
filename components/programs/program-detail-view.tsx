@@ -149,9 +149,17 @@ export function ProgramDetailView({ program, catalog }: Props) {
         </Button>
       )}
 
-      {program.workouts.map((w) => (
-        <WorkoutCard key={w.id} workout={w} catalog={catalog} />
-      ))}
+      <div className="flex flex-col divide-y divide-border">
+        {program.workouts.map((w) => (
+          <div key={w.id} className="py-5">
+            <WorkoutCard
+              workout={w}
+              catalog={catalog}
+              defaultOpen={program.workouts.length === 1 || w.exercises.length === 0}
+            />
+          </div>
+        ))}
+      </div>
 
       <Button
         variant="secondary"

@@ -87,7 +87,7 @@ export default async function TodayPage() {
         <SectionTitle icon={Dumbbell}>{t('workout')}</SectionTitle>
         {inProgress ? (
           <>
-            <p className="text-4xl font-bold tracking-tight">
+            <p className="text-2xl font-semibold tracking-tight">
               {inProgress.workout
                 ? getTrainingDisplayName(inProgress.workout.name, locale)
                 : t('freeWorkout')}
@@ -102,7 +102,7 @@ export default async function TodayPage() {
         ) : next ? (
           <>
             <div className="flex flex-col gap-2">
-              <p className="text-4xl font-bold tracking-tight">
+              <p className="text-2xl font-semibold tracking-tight">
                 {getTrainingDisplayName(next.name, locale)}
               </p>
               <p className="text-muted-foreground">

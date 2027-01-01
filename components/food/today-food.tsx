@@ -35,7 +35,11 @@ export function TodayFood() {
 
   return (
     <>
-      <MacroSummary eaten={data?.eaten ?? sumMacros([])} targets={data?.targets ?? null} />
+      <MacroSummary
+        caloriesOnly
+        eaten={data?.eaten ?? sumMacros([])}
+        targets={data?.targets ?? null}
+      />
       <Button asChild variant="secondary" className="h-14 text-base">
         <Link href="/food">
           <Camera aria-hidden />
