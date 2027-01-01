@@ -755,6 +755,23 @@ model ReadinessCheckin {
   @@index([userId, createdAt])
 }
 
+// A packaged food as Open Food Facts describes it, kept after its first scan.
+// Its data is under the Open Database License: this table holds nothing else,
+// and belongs to no user.
+model FoodProduct {
+  barcode   String   @id
+  name      String
+  brand     String?
+  // Per 100 g, or per 100 ml when `liquid`.
+  calories  Float
+  proteinG  Float
+  carbsG    Float
+  fatG      Float
+  servingG  Float?
+  liquid    Boolean  @default(false)
+  fetchedAt DateTime
+}
+
 // One logged meal. The photo it may have been read from is never stored: only
 // the numbers the user confirmed are.
 model Meal {

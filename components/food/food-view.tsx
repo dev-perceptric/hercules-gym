@@ -14,10 +14,12 @@ import {
   Moon,
   Pencil,
   Scale,
+  ScanBarcode,
   Trash2,
   Utensils,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { BarcodeDialog } from '@/components/food/barcode-dialog';
 import { MacroSummary } from '@/components/food/macro-summary';
 import { MealDialog, type MealDialogMode } from '@/components/food/meal-dialog';
 import { shrinkPhoto } from '@/components/food/shrink-photo';
@@ -62,6 +64,8 @@ export function FoodView() {
   const [data, setData] = useState<DayData | null>(null);
   const [scanning, setScanning] = useState(false);
   const [editor, setEditor] = useState<Editor | null>(null);
+  // The day the barcode scanner was opened for, or null while it is closed.
+  const [barcodeDay, setBarcodeDay] = useState<string | null>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
   const galleryRef = useRef<HTMLInputElement>(null);
   // The day asked for last, so a slow answer never replaces a newer one.
@@ -134,7 +138,10 @@ export function FoodView() {
     }
   }
 
-  async function save(target: Editor, meal: MealEstimate): Promise<boolean> {
+  async function save(
+    target: Pick<Editor, 'day' | 'mealId'>,
+    meal: MealEstimate,
+  ): Promise<boolean> {
     try {
       const res = await fetch(target.mealId ? `/api/meals/${target.mealId}` : '/api/meals', {
         method: target.mealId ? 'PUT' : 'POST',
@@ -147,6 +154,7 @@ export function FoodView() {
       return false;
     }
     setEditor(null);
+    setBarcodeDay(null);
     if (wantedDay.current === target.day) await load(target.day);
     return true;
   }
@@ -274,7 +282,16 @@ export function FoodView() {
           {scanning ? <Loader2 className="animate-spin" aria-hidden /> : <Camera aria-hidden />}
           {t('takePhoto')}
         </Button>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-3 gap-3">
+          <Button
+            variant="secondary"
+            className="h-14"
+            disabled={busy}
+            onClick={() => setBarcodeDay(day)}
+          >
+            <ScanBarcode aria-hidden />
+            {t('barcode.title')}
+          </Button>
           <Button
             variant="secondary"
             className="h-14"
@@ -330,6 +347,20 @@ export function FoodView() {
         </section>
       )}
 
+      {barcodeDay && (
+        <BarcodeDialog
+          onClose={() => setBarcodeDay(null)}
+          onPhoto={() => {
+            setBarcodeDay(null);
+            cameraRef.current?.click();
+          }}
+          onManual={() => {
+            setBarcodeDay(null);
+            setEditor({ mode: 'add', initial: null, day: barcodeDay });
+          }}
+          onSave={(meal) => save({ day: barcodeDay }, meal)}
+        />
+      )}
       {editor && (
         <MealDialog
           mode={editor.mode}

@@ -18,7 +18,8 @@ const withPWA = require('@ducanh2912/next-pwa').default({
     skipWaiting: true,
     clientsClaim: true,
     // Do not pre-cache API routes: too volatile and auth-dependent.
-    exclude: [/middleware-manifest\.json$/, /app-build-manifest\.json$/],
+    // The barcode reader (about 1 MB) is fetched when the scanner first opens.
+    exclude: [/middleware-manifest\.json$/, /app-build-manifest\.json$/, /\.wasm$/],
     runtimeCaching: [
       {
         // App pages: NetworkFirst, fall back to cache when offline.

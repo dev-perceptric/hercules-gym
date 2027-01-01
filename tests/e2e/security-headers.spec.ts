@@ -7,7 +7,7 @@ const expected = {
   'referrer-policy': 'strict-origin-when-cross-origin',
   'x-frame-options': 'DENY',
   'content-security-policy': "frame-ancestors 'none'",
-  'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+  'permissions-policy': 'camera=(self), microphone=(), geolocation=()',
 };
 
 // A page, an API route and the MCP endpoint (unauthenticated, so a 401).

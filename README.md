@@ -9,6 +9,10 @@ Hercules Gym is a fork of [GymCoach](https://github.com/gymcoach-app/gymcoach)
 - **Food camera**: AI reads a meal photo into foods, calories and macros. You
   check them before they are saved. The app sends the photo to your AI provider
   and never stores it.
+- **Barcode scanner**: packaged food by its barcode, with the numbers from
+  [Open Food Facts](https://world.openfoodfacts.org) (Open Database License). The
+  phone reads the barcode itself; only the number is looked up, and no AI is used.
+  The live camera needs HTTPS; the number can also be typed in.
 - **Targets that follow the plan**: more carbs around long cardio, steady
   protein, a calorie floor. Fixed formulas in `lib/nutrition.ts`, no AI.
 - **Coach link**: the AI coach reads the last days of food next to the training.

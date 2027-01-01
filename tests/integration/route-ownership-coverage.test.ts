@@ -28,6 +28,8 @@ const COVERED_ELSEWHERE: Record<string, string> = {
   'app/api/goals/[id]/route.ts': 'tests/integration/goals-route.test.ts',
   'app/api/measurements/[id]/route.ts': 'tests/integration/measurements-route.test.ts',
   'app/api/meals/[id]/route.ts': 'tests/integration/meals-route.test.ts',
+  // Products are shared by everyone; the answer never tells who scanned one.
+  'app/api/foods/barcode/[code]/route.ts': 'tests/integration/food-barcode-route.test.ts',
   'app/api/gym-equipment/[id]/route.ts': 'tests/integration/gym-equipment-api.test.ts',
   'app/api/gym-equipment/[id]/image/route.ts': 'tests/integration/gym-equipment-api.test.ts',
   'app/api/gym-equipment/[id]/weights/route.ts':
@@ -42,8 +44,7 @@ const COVERED_ELSEWHERE: Record<string, string> = {
   'app/api/sessions/[id]/save-as-workout/route.ts': 'tests/integration/program-copy.test.ts',
   // Freestyle list (issue #388). Also body-addressed: the exerciseId is checked there too.
   'app/api/sessions/[id]/exercises/route.ts': 'tests/integration/freestyle-session.test.ts',
-  'app/api/sessions/[id]/exercises/[rowId]/route.ts':
-    'tests/integration/freestyle-session.test.ts',
+  'app/api/sessions/[id]/exercises/[rowId]/route.ts': 'tests/integration/freestyle-session.test.ts',
   // Attach a watch file (issue #562): stranger and unknown ids are 404 there.
   'app/api/sessions/[id]/watch-file/route.ts': 'tests/integration/session-watch-file.test.ts',
   // Log a past workout (issue #389): a stranger's workoutId is 404 there.
