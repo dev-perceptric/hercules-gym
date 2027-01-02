@@ -212,10 +212,7 @@ export function ExercisesView({
 
   return (
     <Page>
-      <PageTitle
-        title={headings('exercises')}
-        back={{ href: '/session/new', label: common('actions.back') }}
-      >
+      <PageTitle title={headings('exercises')} back={{ href: '/', label: common('actions.back') }}>
         <Button onClick={() => setCreateOpen(true)}>
           <Plus aria-hidden />
           {common('actions.add')}
@@ -301,7 +298,7 @@ export function ExercisesView({
               <h2 id="exercise-favorites-heading" className="text-xl font-semibold">
                 {t('favorites')}
               </h2>
-              <div className="flex flex-col divide-y divide-border">
+              <div className="panel flex flex-col divide-y divide-border">
                 {favorites.map((ex) => (
                   <ExerciseRow key={ex.id} {...rowProps(ex)} />
                 ))}
@@ -313,7 +310,7 @@ export function ExercisesView({
               <h2 className="text-xl font-semibold">
                 {t(`muscleGroups.${muscleGroupMessageKeys[group as MuscleGroup]}`)}
               </h2>
-              <div className="flex flex-col divide-y divide-border">
+              <div className="panel flex flex-col divide-y divide-border">
                 {list.map((ex) => (
                   <ExerciseRow key={ex.id} {...rowProps(ex)} />
                 ))}

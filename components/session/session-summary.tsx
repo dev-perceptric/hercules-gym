@@ -173,7 +173,7 @@ export function SessionSummary({
 
   return (
     <main className="flex flex-1 flex-col">
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-12 px-5 py-8">
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 py-5">
         <div className="flex items-center gap-2">
           <Button
             variant="ghost"
@@ -187,7 +187,7 @@ export function SessionSummary({
           <h1 className="text-3xl font-bold tracking-tight">{headings('summary')}</h1>
         </div>
 
-        <dl className="grid grid-cols-3 gap-6">
+        <dl className="panel grid grid-cols-3 gap-4 p-5">
           <Stat label={t('duration')} value={t('minutes', { count: durationMin })} />
           <Stat label={t('sets')} value={totalSets} />
           <Stat
@@ -202,15 +202,13 @@ export function SessionSummary({
               <SectionTitle icon={Trophy}>{headings('records')}</SectionTitle>
             </CardHeader>
             <CardContent className="pt-0">
-              <ul className="divide-y divide-border">
+              <ul className="panel divide-y divide-border">
                 {sessionPRs.map((pr) => (
-                  <li key={pr.exerciseId} className="flex items-center justify-between gap-3 py-4">
-                    <span className="min-w-0 truncate font-medium">
-                      {exerciseName(pr.exerciseName)}
-                    </span>
-                    <div className="flex flex-shrink-0 items-center gap-1.5">
+                  <li key={pr.exerciseId} className="flex flex-col gap-2 py-4">
+                    <span className="font-medium">{exerciseName(pr.exerciseName)}</span>
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {pr.types.map((type) => (
-                        <Badge key={type} className="gap-1 text-xs">
+                        <Badge key={type} variant="secondary" className="gap-1 text-xs">
                           <Trophy className="size-3" />
                           {t(PR_TYPE_KEYS[type])}
                         </Badge>
@@ -235,7 +233,7 @@ export function SessionSummary({
             <SectionTitle icon={Dumbbell}>{headings('exercises')}</SectionTitle>
           </CardHeader>
           <CardContent className="pt-0">
-            <ul className="divide-y divide-border">
+            <ul className="panel divide-y divide-border">
               {exerciseStats.map((s) => (
                 <li key={s.pe.id} className="flex items-center justify-between gap-3 py-4">
                   <div className="flex min-w-0 items-center gap-4">

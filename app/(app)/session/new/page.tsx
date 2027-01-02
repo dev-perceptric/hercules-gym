@@ -1,8 +1,7 @@
-import { BookOpen, CalendarDays, ClipboardList } from 'lucide-react';
 import { getLocale, getTimeZone, getTranslations } from 'next-intl/server';
 import { db } from '@/lib/db';
 import { requireSession } from '@/lib/auth';
-import { Page, PageTitle, TileLink } from '@/components/shared/headings';
+import { Page, PageTitle } from '@/components/shared/headings';
 import { WorkoutStartList } from '@/components/session/workout-start-list';
 import { dateKeyInTimeZone } from '@/lib/history-calendar';
 import { pickNextWorkout } from '@/lib/next-workout';
@@ -19,7 +18,7 @@ const DAY_KEYS = [
   'sunday',
 ] as const;
 
-export default async function NewSessionPage() {
+export default async function WorkoutsPage() {
   const headings = await getTranslations('headings');
   const common = await getTranslations('common');
   const locale = await getLocale();
@@ -50,7 +49,7 @@ export default async function NewSessionPage() {
     getTimeZone(),
   ]);
 
-  // The same pick as on Today, so both pages point at one workout.
+  // The same pick as on Train, so both pages point at one workout.
   const today = dateKeyInTimeZone(new Date(), timeZone);
   const next = pickNextWorkout(
     (activeProgram?.workouts ?? []).map((w) => ({ ...w, exerciseCount: w._count.exercises })),
@@ -63,18 +62,7 @@ export default async function NewSessionPage() {
 
   return (
     <Page>
-      <PageTitle title={headings('train')} />
-      <nav className="grid grid-cols-3 gap-2">
-        <TileLink href="/programs" icon={ClipboardList}>
-          {headings('plans')}
-        </TileLink>
-        <TileLink href="/exercises" icon={BookOpen}>
-          {headings('exercises')}
-        </TileLink>
-        <TileLink href="/history" icon={CalendarDays}>
-          {headings('history')}
-        </TileLink>
-      </nav>
+      <PageTitle title={headings('workouts')} back={{ href: '/', label: common('actions.back') }} />
       {/* Always rendered: with no plan it still offers the free workout (issue
           #388) and the gym choice that goes with it. */}
       <WorkoutStartList

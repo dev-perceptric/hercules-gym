@@ -89,21 +89,6 @@ export const common = {
     incline: '坡度 {value}',
     level: '{value} 档',
   },
-  palette: {
-    label: '主题颜色',
-    gold: '金色',
-    blue: '蓝色',
-    green: '绿色',
-    purple: '紫色',
-    mono: '黑白',
-  },
-  theme: {
-    dark: '深色',
-    light: '浅色',
-    system: '跟随系统',
-    switchToDark: '切换到深色模式',
-    switchToLight: '切换到浅色模式',
-  },
   offline: {
     offline: '离线',
     syncNow: '立即同步',

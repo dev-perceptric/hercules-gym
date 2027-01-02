@@ -22,7 +22,7 @@ export function ConsistencyCard({ weeks, currentStreak }: Props) {
   const maxTrained = Math.max(1, ...weeks.map((w) => w.trainedDays));
 
   return (
-    <section className="flex flex-col gap-6">
+    <section className="panel flex flex-col gap-4 p-5">
       <SectionTitle icon={Flame}>{headings('streak')}</SectionTitle>
       <p className="flex items-baseline gap-2">
         <span className="text-4xl font-bold tabular-nums">{currentStreak}</span>

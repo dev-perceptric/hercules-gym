@@ -41,7 +41,7 @@ export function RecordsCard({ records, unit }: Props) {
 
   return (
     <Fold icon={Trophy} title={headings('records')} value={records.length}>
-      <ul className="flex flex-col divide-y divide-border" role="list">
+      <ul className="panel flex flex-col divide-y divide-border" role="list">
         {records.map((r) => (
           <li key={r.exerciseName} className="flex items-baseline justify-between gap-4 py-4">
             <span className="min-w-0">

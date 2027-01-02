@@ -3,8 +3,7 @@
 import { AdvancedOnly } from '@/components/shared/advanced-provider';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Dumbbell } from 'lucide-react';
-import { Rows, SectionTitle } from '@/components/shared/headings';
+import { Rows } from '@/components/shared/headings';
 import {
   Select,
   SelectContent,
@@ -42,30 +41,27 @@ export function WorkoutStartList({
 
   const gym = gymId === 'none' ? null : gymId;
   return (
-    <section className="flex flex-col gap-2">
-      <div className="flex min-h-12 items-center justify-between gap-3">
-        <SectionTitle icon={Dumbbell}>{t('workouts')}</SectionTitle>
-        {gyms.length > 1 && (
-          <Select value={gymId} onValueChange={setGymId}>
-            <SelectTrigger aria-label={session('trainingGym')} className="w-auto max-w-44 gap-2">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {gyms.map((g) => (
-                <SelectItem key={g.id} value={g.id}>
-                  {g.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        )}
-      </div>
+    <section className="flex flex-col gap-6">
+      {gyms.length > 1 && (
+        <Select value={gymId} onValueChange={setGymId}>
+          <SelectTrigger aria-label={session('trainingGym')} className="bg-card">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {gyms.map((g) => (
+              <SelectItem key={g.id} value={g.id}>
+                {g.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
 
-      <ul className="flex flex-col divide-y divide-border">
+      <ul className="panel flex flex-col divide-y divide-border">
         {workouts.map((workout) => (
-          <li key={workout.id} className="flex items-center gap-4 py-4">
+          <li key={workout.id} className="flex items-center gap-4 py-3">
             <div className="min-w-0 flex-1">
-              <h3 className="text-lg font-semibold">{workout.name}</h3>
+              <h3 className="text-base font-semibold">{workout.name}</h3>
               <p className="text-sm text-muted-foreground">
                 {[workout.day, common('counts.exercises', { count: workout.exerciseCount })]
                   .filter(Boolean)
@@ -82,8 +78,8 @@ export function WorkoutStartList({
           </li>
         ))}
         {/* Freestyle (issue #388): train off-plan without a throwaway program. */}
-        <li className="flex items-center gap-4 py-4">
-          <h3 className="min-w-0 flex-1 text-lg font-semibold">{t('freeWorkout')}</h3>
+        <li className="flex items-center gap-4 py-3">
+          <h3 className="min-w-0 flex-1 text-base font-semibold">{t('freeWorkout')}</h3>
           <StartWorkoutButton gymId={gym} variant="secondary" label={t('freeWorkout')} />
         </li>
       </ul>

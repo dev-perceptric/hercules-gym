@@ -1,5 +1,5 @@
 import { Dumbbell } from 'lucide-react';
-import { BottomNav, HeaderLinks, NavLinks } from '@/components/shared/nav-links';
+import { BottomNav, SettingsLink, NavLinks } from '@/components/shared/nav-links';
 import { OfflineIndicator } from '@/components/shared/offline-indicator';
 import { SyncBootstrap } from '@/components/shared/sync-bootstrap';
 import { UnsentSetsNotice } from '@/components/shared/unsent-sets-notice';
@@ -19,8 +19,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <AdvancedProvider value={advanced}>
       <div className="flex min-h-screen flex-col">
         <SyncBootstrap userId={userId} />
-        {/* On a phone the page title is the header (PageTitle carries the two
-          links), so this bar only appears there when there is a sync notice. */}
+        {/* On a phone the page title is the header (PageTitle carries the
+          settings link), so this bar only appears there when there is a sync notice. */}
         <header className="z-10 bg-background md:sticky md:top-0">
           <div className="flex items-center justify-between gap-2 px-5 md:h-16">
             <Link href="/" className="hidden items-center gap-2 md:flex">
@@ -36,7 +36,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                 <UnsentSetsNotice userId={userId} />
               </div>
               <div className="hidden items-center gap-1 md:flex">
-                <HeaderLinks />
+                <SettingsLink />
               </div>
             </div>
           </div>

@@ -32,11 +32,6 @@ test('a slow or failed load shows no number, and retry brings the meals back', a
 
   await page.unroute('**/api/meals?**');
   await page.route('**/api/meals?**', (route) => route.fulfill({ status: 500, json: {} }));
-  const refused = page.waitForResponse('**/api/meals?**');
-  await page.goto('/');
-  await refused;
-  await expect(calories).toHaveText('-');
-
   await page.goto('/food');
   await expect(page.getByText('Could not load your meals.')).toBeVisible();
   await expect(calories).toHaveText('-');
@@ -45,5 +40,5 @@ test('a slow or failed load shows no number, and retry brings the meals back', a
   await retry.click();
   await expect(calories).toHaveText('0');
   await expect(retry).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Manual' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Add', exact: true })).toBeEnabled();
 });

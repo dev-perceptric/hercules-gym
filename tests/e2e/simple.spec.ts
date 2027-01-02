@@ -75,6 +75,7 @@ test('logs a set with one tap and keeps the rest under Advanced', async ({ page 
 
   await page.goto('/settings');
   await expect(page.getByText('Gyms', { exact: true })).toHaveCount(0);
+  await openFold(page, 'Account');
   await page.getByRole('switch', { name: 'Advanced' }).click();
   await expect(page.getByText('Gyms', { exact: true })).toBeVisible();
   await openFold(page, 'Profile');

@@ -1249,9 +1249,9 @@ export function SessionRunner({
         )}
       </div>
 
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-10 px-5 py-8">
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pb-8 pt-4">
         {(supersetView.labels.has(currentPE.id) || deloadActive) && (
-          <div className="-mb-6 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2">
             {supersetView.labels.has(currentPE.id) && (
               <Badge variant="secondary">
                 {t('superset', { label: supersetView.labels.get(currentPE.id) ?? '' })}
@@ -1296,62 +1296,69 @@ export function SessionRunner({
           usesBodyweight={currentTarget.exercise.usesBodyweight}
         />
 
-        {!hydrated ? null : currentState.kind === 'input' ? (
-          <SetInput
-            programExercise={currentTarget}
-            existingSets={currentSets}
-            lastPerformance={lastPerf}
-            readiness={effectiveReadiness}
-            deloadActive={deloadActive}
-            unit={unit}
-            returnRecommendation={currentReturnRecommendation}
-            loadConstraints={loadConstraintsFor(currentTarget)}
-            equipmentOptions={sessionEquipment.filter(
-              (item) =>
-                !droppedEquipmentIds.includes(item.id) &&
-                item.exerciseLinks.some((link) => link.exerciseId === currentPE.exerciseId),
-            )}
-            moreOpen={moreOpen}
-            onMoreOpenChange={setMoreOpen}
-            onSubmit={handleValidate}
-          />
-        ) : currentState.kind === 'rest' ? (
-          <RestTimer
-            endsAt={currentState.endsAt}
-            pausedRemainingMs={currentState.pausedRemainingMs}
-            totalSec={currentState.totalSec}
-            nextLabel={restNextLabel}
-            recommendation={restRecommendation}
-            unit={unit}
-            onEnd={() => {
-              // RestTimer's countdown can reach 0 up to 1s before the interval detects it
-              // (maintainer review): flip state immediately to prevent re-beep on remount
-              const restingId = getRestingExerciseId();
-              if (restingId && currentState.kind === 'rest') {
-                updateExerciseStates((prev) => {
-                  const next = new Map(prev);
-                  next.set(restingId, { kind: 'input' });
-                  return next;
-                });
+        {hydrated && (
+          <div className="panel p-5">
+            {currentState.kind === 'input' ? (
+              <SetInput
+                programExercise={currentTarget}
+                existingSets={currentSets}
+                lastPerformance={lastPerf}
+                readiness={effectiveReadiness}
+                deloadActive={deloadActive}
+                unit={unit}
+                returnRecommendation={currentReturnRecommendation}
+                loadConstraints={loadConstraintsFor(currentTarget)}
+                equipmentOptions={sessionEquipment.filter(
+                  (item) =>
+                    !droppedEquipmentIds.includes(item.id) &&
+                    item.exerciseLinks.some((link) => link.exerciseId === currentPE.exerciseId),
+                )}
+                moreOpen={moreOpen}
+                onMoreOpenChange={setMoreOpen}
+                onSubmit={handleValidate}
+              />
+            ) : currentState.kind === 'rest' ? (
+              <RestTimer
+                endsAt={currentState.endsAt}
+                pausedRemainingMs={currentState.pausedRemainingMs}
+                totalSec={currentState.totalSec}
+                nextLabel={restNextLabel}
+                recommendation={restRecommendation}
+                unit={unit}
+                onEnd={() => {
+                  // RestTimer's countdown can reach 0 up to 1s before the interval detects it
+                  // (maintainer review): flip state immediately to prevent re-beep on remount
+                  const restingId = getRestingExerciseId();
+                  if (restingId && currentState.kind === 'rest') {
+                    updateExerciseStates((prev) => {
+                      const next = new Map(prev);
+                      next.set(restingId, { kind: 'input' });
+                      return next;
+                    });
 
-                // Fire cues (same as interval expiry)
-                vibrate(VIBRATION_PATTERNS.restEnd);
-                if (isRestEndFlashEnabled()) {
-                  setRestFlashCount((count) => count + 1);
-                }
+                    // Fire cues (same as interval expiry)
+                    vibrate(VIBRATION_PATTERNS.restEnd);
+                    if (isRestEndFlashEnabled()) {
+                      setRestFlashCount((count) => count + 1);
+                    }
 
-                // Auto-advance if needed
-                if (!currentState.navigatedImmediately && currentState.nextExerciseIdx != null) {
-                  selectExercise(currentState.nextExerciseIdx);
-                }
-              }
-            }}
-            onSkip={handleSkipRest}
-            onPause={handlePauseRest}
-            onResume={handleResumeRest}
-            onAdjust={handleAdjustRest}
-          />
-        ) : null}
+                    // Auto-advance if needed
+                    if (
+                      !currentState.navigatedImmediately &&
+                      currentState.nextExerciseIdx != null
+                    ) {
+                      selectExercise(currentState.nextExerciseIdx);
+                    }
+                  }
+                }}
+                onSkip={handleSkipRest}
+                onPause={handlePauseRest}
+                onResume={handleResumeRest}
+                onAdjust={handleAdjustRest}
+              />
+            ) : null}
+          </div>
+        )}
 
         {/* The sets so far. The pencil swaps the list for the full table: change
             a logged set, pick from the gym's weights, calculated columns. */}

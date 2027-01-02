@@ -1,5 +1,4 @@
 export const headings = {
-  today: 'Dzisiaj',
   workout: 'Trening',
   workouts: 'Treningi',
   train: 'Trening',
@@ -54,7 +53,6 @@ export const headings = {
   done: 'Gotowe',
   account: 'Konto',
   profile: 'Profil',
-  theme: 'Motyw',
   language: 'Język',
   timer: 'Minutnik',
   gyms: 'Siłownie',
@@ -62,5 +60,4 @@ export const headings = {
   import: 'Import',
   backup: 'Kopia zapasowa',
   connections: 'Połączenia',
-  privacy: 'Prywatność',
 };

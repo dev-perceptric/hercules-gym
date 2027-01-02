@@ -155,9 +155,9 @@ export function HistoryCalendar({
   }
 
   return (
-    <div className="flex flex-col gap-10" aria-busy={isPending}>
-      <div className={cn('transition-opacity', isPending && 'opacity-60')}>
-        <div className="mb-6 flex items-center justify-between gap-2">
+    <div className="flex flex-col gap-8" aria-busy={isPending}>
+      <div className={cn('panel p-4 transition-opacity', isPending && 'opacity-60')}>
+        <div className="mb-4 flex items-center justify-between gap-2">
           <Button
             type="button"
             variant="ghost"
@@ -229,7 +229,7 @@ export function HistoryCalendar({
                 className={cn(
                   'relative flex aspect-square min-h-11 flex-col items-center justify-center rounded-lg border border-transparent text-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   isToday && 'border-brand font-semibold',
-                  isSelected && 'bg-primary text-primary-foreground hover:bg-primary/90',
+                  isSelected && 'bg-foreground text-background hover:bg-foreground/90',
                 )}
               >
                 <span>{cell.dayNumber}</span>
@@ -237,7 +237,7 @@ export function HistoryCalendar({
                   <span
                     className={cn(
                       'mt-0.5 flex min-h-3 min-w-3 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold leading-3 text-primary-foreground',
-                      isSelected && 'bg-primary-foreground text-primary',
+                      isSelected && 'bg-background text-foreground',
                     )}
                     aria-hidden
                   >
@@ -263,7 +263,7 @@ export function HistoryCalendar({
         {selectedSessions.length === 0 ? (
           <p className="text-muted-foreground">{t('noSessions')}</p>
         ) : (
-          <ul className="flex flex-col divide-y divide-border">
+          <ul className="panel flex flex-col divide-y divide-border">
             {selectedSessions.map((session) => {
               const returnParams = new URLSearchParams({ month: monthKey, day: selectedDate });
               if (selectedProgramId) returnParams.set('programId', selectedProgramId);

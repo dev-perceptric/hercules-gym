@@ -266,7 +266,7 @@ export function ProgramGenerator() {
                   </Button>
                 </div>
 
-                <ul className="flex flex-col divide-y divide-border">
+                <ul className="panel flex flex-col divide-y divide-border">
                   {w.exercises.map((ex, ei) => (
                     <li key={ei}>
                       <details className="group/row">

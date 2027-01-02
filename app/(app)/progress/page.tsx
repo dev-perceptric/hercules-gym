@@ -1,5 +1,7 @@
-import { TrendingUp } from 'lucide-react';
+import { cookies } from 'next/headers';
+import { Scale, TrendingUp } from 'lucide-react';
 import { AdvancedOnly } from '@/components/shared/advanced-provider';
+import { ADVANCED_COOKIE, parseAdvanced } from '@/lib/advanced';
 import { getTranslations } from 'next-intl/server';
 import { db } from '@/lib/db';
 import { requireSession } from '@/lib/auth';
@@ -38,7 +40,7 @@ import { MeasurementsCard } from '@/components/progress/measurements-card';
 import { PhotosCard } from '@/components/progress/photos-card';
 import { ConditioningCard } from '@/components/progress/conditioning-card';
 import { cardioDistanceUnit } from '@/lib/cardio';
-import { Page, PageTitle, Rows } from '@/components/shared/headings';
+import { Fold, Page, PageTitle, Rows } from '@/components/shared/headings';
 import { RecordsCard } from '@/components/progress/records-card';
 
 interface SearchParams {
@@ -446,8 +448,9 @@ export default async function ProgressPage(props: { searchParams: Promise<Search
   const deloadActive = isDeloadActive(user?.deloadUntil ?? null, new Date());
   const deloadUntilIso = deloadActive ? user!.deloadUntil!.toISOString() : null;
 
-  const weight = (
+  const weightCard = (untitled: boolean) => (
     <BodyweightCard
+      untitled={untitled}
       entries={bodyweightEntries.map((e) => ({
         id: e.id,
         weightKg: e.weightKg,
@@ -456,6 +459,16 @@ export default async function ProgressPage(props: { searchParams: Promise<Search
       unit={unit}
       goalKg={user?.bodyweightGoalKg ?? null}
     />
+  );
+  // One closed row, open only while there is no weight to scale the food from.
+  const weight = parseAdvanced((await cookies()).get(ADVANCED_COOKIE)?.value) ? (
+    weightCard(false)
+  ) : (
+    <Rows>
+      <Fold icon={Scale} title={headings('weight')} open={bodyweightEntries.length === 0}>
+        {weightCard(true)}
+      </Fold>
+    </Rows>
   );
   const bodyRows = (
     <>

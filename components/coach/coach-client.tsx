@@ -133,7 +133,7 @@ export function CoachClient({
       {history.length > 1 && (
         <div>
           <SectionTitle icon={HistoryIcon}>{headings('history')}</SectionTitle>
-          <ul className="mt-3 flex flex-col divide-y divide-border">
+          <ul className="panel mt-3 flex flex-col divide-y divide-border">
             {history.map((h) => {
               const isActive = h.id === active?.id;
               return (

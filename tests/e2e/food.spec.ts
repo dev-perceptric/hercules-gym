@@ -26,6 +26,13 @@ test('a phone user snaps a meal, corrects it and sees it in the day', async ({ p
   await page.reload();
   await expect(page.getByTestId('food-target')).toContainText('2,420');
 
+  // Protein always shows; the total opens the rest.
+  await expect(page.getByText('Protein', { exact: true })).toBeVisible();
+  await expect(page.getByText('Carbs', { exact: true })).toBeHidden();
+  await page.getByRole('button', { name: /2,420/ }).click();
+  await expect(page.getByText('Carbs', { exact: true })).toBeVisible();
+  await expect(page.getByText('Fat', { exact: true })).toBeVisible();
+
   const camera = page.locator('input[capture="environment"]');
   await camera.setInputFiles({
     name: 'note.txt',
@@ -35,7 +42,10 @@ test('a phone user snaps a meal, corrects it and sees it in the day', async ({ p
   await expect(page.getByText('Could not open that photo.')).toBeVisible();
 
   const photo = await page.screenshot();
-  await camera.setInputFiles({ name: 'lunch.png', mimeType: 'image/png', buffer: photo });
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Photo' }).click();
+  await (await chooser).setFiles({ name: 'lunch.png', mimeType: 'image/png', buffer: photo });
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText('Total: 615 kcal')).toBeVisible();
   await dialog.getByLabel('kcal').first().fill('300');

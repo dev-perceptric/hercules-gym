@@ -89,21 +89,6 @@ export const common = {
     incline: '{value} helling',
     level: 'niveau {value}',
   },
-  palette: {
-    label: 'Kleurthema',
-    gold: 'Goud',
-    blue: 'Blauw',
-    green: 'Groen',
-    purple: 'Paars',
-    mono: 'Zwart-wit',
-  },
-  theme: {
-    dark: 'Donker',
-    light: 'Licht',
-    system: 'Systeem',
-    switchToDark: 'Overschakelen naar donkere modus',
-    switchToLight: 'Overschakelen naar lichte modus',
-  },
   offline: {
     offline: 'Offline',
     syncNow: 'Nu synchroniseren',

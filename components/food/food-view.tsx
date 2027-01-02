@@ -4,24 +4,20 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 import {
-  Camera,
   ChevronLeft,
   ChevronRight,
   Dumbbell,
   HeartPulse,
-  ImageIcon,
   Loader2,
   Moon,
-  Pencil,
   Plus,
-  Repeat,
   RotateCw,
   Scale,
-  ScanBarcode,
   Trash2,
   Utensils,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { AddSheet } from '@/components/food/add-sheet';
 import { BarcodeDialog } from '@/components/food/barcode-dialog';
 import { MacroSummary } from '@/components/food/macro-summary';
 import { MealDialog, type MealDialogMode } from '@/components/food/meal-dialog';
@@ -74,7 +70,7 @@ export function FoodView() {
   const [editor, setEditor] = useState<Editor | null>(null);
   // The day the barcode scanner was opened for, or null while it is closed.
   const [barcodeDay, setBarcodeDay] = useState<string | null>(null);
-  const [repeating, setRepeating] = useState(false);
+  const [adding, setAdding] = useState(false);
   const cameraRef = useRef<HTMLInputElement>(null);
   const galleryRef = useRef<HTMLInputElement>(null);
   // The day asked for last, so a slow answer never replaces a newer one.
@@ -174,7 +170,6 @@ export function FoodView() {
   // Saved as it was eaten last time, with a way back for a wrong tap.
   async function repeat(meal: Meal) {
     if (!day) return;
-    setRepeating(true);
     try {
       const res = await fetch('/api/meals', {
         method: 'POST',
@@ -189,8 +184,6 @@ export function FoodView() {
       if (wantedDay.current === day) await load(day);
     } catch {
       toast.error(t('errors.save'));
-    } finally {
-      setRepeating(false);
     }
   }
 
@@ -261,8 +254,8 @@ export function FoodView() {
     <>
       <PageTitle title={headings('food')} />
 
-      <section className="flex flex-col gap-8">
-        <div className="-mx-3 -mt-6 flex items-center justify-between">
+      <section className="flex flex-col gap-4">
+        <div className="-mt-4 flex items-center justify-between">
           <Button
             variant="ghost"
             size="icon"
@@ -294,28 +287,29 @@ export function FoodView() {
             <ChevronRight aria-hidden />
           </Button>
         </div>
-        <MacroSummary eaten={eaten} targets={targets} />
-        <div className="flex min-h-7 flex-wrap gap-2">
+        <MacroSummary eaten={eaten} targets={targets}>
           {shown && (
-            <Badge variant="secondary" className="gap-1.5">
+            <Badge variant="secondary" className="gap-1.5 self-start">
               <DayIcon className="size-3.5" aria-hidden />
               {t(`kind.${shown.plan.today}`)}
             </Badge>
           )}
+        </MacroSummary>
+        <div className="flex flex-wrap gap-2 empty:hidden">
           {!shown && day && failedDay === day && (
-            <Button variant="secondary" onClick={() => void load(day)}>
+            <Button variant="outline" onClick={() => void load(day)}>
               <RotateCw aria-hidden />
               {common('actions.retry')}
             </Button>
           )}
           {gap && (
-            <Badge className="gap-1" data-testid="food-gap">
+            <Badge variant="secondary" className="text-sm" data-testid="food-gap">
               {gap.label} +{t('grams', { value: gap.grams })}
             </Badge>
           )}
           {tip?.code === 'needWeight' && (
             <Link href="/progress">
-              <Badge className="gap-1.5" data-testid="food-weight">
+              <Badge variant="secondary" className="gap-1.5 text-sm" data-testid="food-weight">
                 <Scale className="size-3.5" aria-hidden />
                 {headings('weight')}
               </Badge>
@@ -324,52 +318,22 @@ export function FoodView() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-3">
-        {photoInput(cameraRef, t('takePhoto'), true)}
-        {photoInput(galleryRef, t('choosePhoto'), false)}
-        <Button
-          className="min-h-tap text-lg font-semibold"
-          disabled={busy}
-          onClick={() => cameraRef.current?.click()}
-        >
-          {scanning ? <Loader2 className="animate-spin" aria-hidden /> : <Camera aria-hidden />}
-          {t('takePhoto')}
-        </Button>
-        <div className="grid grid-cols-3 gap-3">
-          <Button
-            variant="secondary"
-            className="h-14"
-            disabled={busy}
-            onClick={() => setBarcodeDay(day)}
-          >
-            <ScanBarcode aria-hidden />
-            {t('barcode.title')}
-          </Button>
-          <Button
-            variant="secondary"
-            className="h-14"
-            disabled={busy}
-            onClick={() => galleryRef.current?.click()}
-          >
-            <ImageIcon aria-hidden />
-            {t('choosePhoto')}
-          </Button>
-          <Button
-            variant="secondary"
-            className="h-14"
-            disabled={busy}
-            onClick={() => day && setEditor({ mode: 'add', initial: null, day })}
-          >
-            <Pencil aria-hidden />
-            {t('manual')}
-          </Button>
-        </div>
-      </section>
+      {/* Outside the sheet, which closes before the phone hands the photo back. */}
+      {photoInput(cameraRef, t('takePhoto'), true)}
+      {photoInput(galleryRef, t('choosePhoto'), false)}
+      <Button
+        className="min-h-tap text-lg font-semibold"
+        disabled={busy}
+        onClick={() => setAdding(true)}
+      >
+        {scanning ? <Loader2 className="animate-spin" aria-hidden /> : <Plus aria-hidden />}
+        {common('actions.add')}
+      </Button>
 
       {!!shown?.meals.length && (
         <section className="flex flex-col gap-4">
           <SectionTitle icon={Utensils}>{headings('meals')}</SectionTitle>
-          <ul className="flex flex-col divide-y divide-border">
+          <ul className="panel flex flex-col divide-y divide-border">
             {shown.meals.map((meal) => (
               <li key={meal.id} className="flex items-center gap-2 py-3">
                 <button
@@ -400,33 +364,17 @@ export function FoodView() {
         </section>
       )}
 
-      {!!shown?.usual?.length && (
-        <section className="flex flex-col gap-4">
-          <SectionTitle icon={Repeat}>{headings('usual')}</SectionTitle>
-          <ul className="flex flex-col divide-y divide-border">
-            {shown.usual.map((meal) => (
-              <li key={meal.id} className="py-3">
-                <button
-                  type="button"
-                  className="flex min-h-11 w-full items-center gap-4 text-left disabled:opacity-50"
-                  aria-label={t('repeatMeal', { name: meal.name })}
-                  disabled={repeating}
-                  onClick={() => void repeat(meal)}
-                >
-                  <span className="min-w-0 flex-1 truncate font-medium">{meal.name}</span>
-                  <span className="shrink-0 tabular-nums text-muted-foreground">
-                    {format.number(meal.calories)} {t('kcal')}
-                  </span>
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                    <Plus className="size-5" aria-hidden />
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
+      {adding && (
+        <AddSheet
+          usual={shown?.usual ?? []}
+          onClose={() => setAdding(false)}
+          onPhoto={() => cameraRef.current?.click()}
+          onGallery={() => galleryRef.current?.click()}
+          onBarcode={() => setBarcodeDay(day)}
+          onManual={() => day && setEditor({ mode: 'add', initial: null, day })}
+          onRepeat={(meal) => void repeat(meal)}
+        />
       )}
-
       {barcodeDay && (
         <BarcodeDialog
           onClose={() => setBarcodeDay(null)}

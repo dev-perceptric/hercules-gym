@@ -25,13 +25,10 @@ export default async function ProgramsPage() {
 
   return (
     <Page>
-      <PageTitle
-        title={headings('plans')}
-        back={{ href: '/session/new', label: common('actions.back') }}
-      />
+      <PageTitle title={headings('plans')} back={{ href: '/', label: common('actions.back') }} />
 
       {programs.length > 0 && (
-        <ul className="flex flex-col divide-y divide-border">
+        <ul className="panel flex flex-col divide-y divide-border">
           {programs.map((p) => (
             <li key={p.id}>
               <Link href={`/programs/${p.id}`} className="flex min-h-20 items-center gap-4 py-4">
@@ -46,7 +43,7 @@ export default async function ProgramsPage() {
                     {common('counts.workouts', { count: p._count.workouts })}
                   </span>
                 </span>
-                {p.isActive && <Badge>{t('active')}</Badge>}
+                {p.isActive && <Badge variant="secondary">{t('active')}</Badge>}
                 <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
               </Link>
             </li>

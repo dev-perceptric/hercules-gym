@@ -91,21 +91,6 @@ export const common = {
     incline: 'уклон {value}',
     level: 'уровень {value}',
   },
-  palette: {
-    label: 'Цветовая тема',
-    gold: 'Золотой',
-    blue: 'Синий',
-    green: 'Зелёный',
-    purple: 'Фиолетовый',
-    mono: 'Чёрно-белый',
-  },
-  theme: {
-    dark: 'Тёмная',
-    light: 'Светлая',
-    system: 'Системная',
-    switchToDark: 'Включить тёмную тему',
-    switchToLight: 'Включить светлую тему',
-  },
   offline: {
     offline: 'Нет сети',
     syncNow: 'Синхронизировать',

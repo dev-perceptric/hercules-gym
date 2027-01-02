@@ -19,7 +19,7 @@ export async function CoachTabs({ active }: { active: 'chat' | 'review' }) {
           aria-current={active === key ? 'page' : undefined}
           className={cn(
             'flex h-12 items-center justify-center gap-2 rounded-full font-medium',
-            active === key ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground',
+            active === key ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground',
           )}
         >
           <Icon className="size-5" aria-hidden />

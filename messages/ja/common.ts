@@ -85,21 +85,6 @@ export const common = {
     incline: '傾斜 {value}',
     level: 'レベル {value}',
   },
-  palette: {
-    label: 'テーマカラー',
-    gold: 'ゴールド',
-    blue: 'ブルー',
-    green: 'グリーン',
-    purple: 'パープル',
-    mono: 'モノクロ',
-  },
-  theme: {
-    dark: 'ダーク',
-    light: 'ライト',
-    system: '端末の設定に従う',
-    switchToDark: 'ダーク表示に切り替える',
-    switchToLight: 'ライト表示に切り替える',
-  },
   offline: {
     offline: 'オフライン',
     syncNow: '今すぐ同期',

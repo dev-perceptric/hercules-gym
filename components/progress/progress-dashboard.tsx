@@ -483,7 +483,7 @@ export function ProgressDashboard({
 
         {volumeLandmarks && landmarkRows.length > 0 && (
           <Fold icon={Layers} title={headings('sets')}>
-            <ul className="flex flex-col divide-y divide-border">
+            <ul className="panel flex flex-col divide-y divide-border">
               {landmarkRows.map((row) => {
                 const meta = ZONE_META[row.zone];
                 return (
@@ -527,7 +527,7 @@ export function ProgressDashboard({
     return (
       <>
         {activity}
-        <div className="flex flex-col gap-6">
+        <div className="panel flex flex-col gap-4 p-5">
           <SectionTitle icon={TrendingUp}>{headings('strength')}</SectionTitle>
           {strength}
         </div>
@@ -548,7 +548,7 @@ export function ProgressDashboard({
             onClick={() => setTab(key)}
             className={cn(
               'flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-medium',
-              tab === key ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground',
+              tab === key ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground',
             )}
           >
             <Icon className="size-4 shrink-0" aria-hidden />

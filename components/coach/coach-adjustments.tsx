@@ -176,7 +176,7 @@ export function CoachAdjustments({
         </div>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <ul className="flex flex-col divide-y divide-border">
+        <ul className="panel flex flex-col divide-y divide-border">
           {rows.map((row, i) => (
             <li key={i} className="py-6">
               <div className="flex items-start justify-between gap-3">

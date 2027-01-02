@@ -1,19 +1,20 @@
 import Link from 'next/link';
 import {
+  BookOpen,
+  CalendarDays,
   ClipboardList,
   Dumbbell,
   HeartPulse,
   Play,
+  Sparkles,
   TrendingUp,
   Trophy,
-  Utensils,
 } from 'lucide-react';
 import { getLocale, getTimeZone, getTranslations } from 'next-intl/server';
 import { db } from '@/lib/db';
 import { requireSession } from '@/lib/auth';
-import { TodayFood } from '@/components/food/today-food';
 import { StartWorkoutButton } from '@/components/session/start-workout-button';
-import { Page, PageTitle, RowLink, Rows, SectionTitle } from '@/components/shared/headings';
+import { Page, PageTitle, RowLink, Rows } from '@/components/shared/headings';
 import { Button } from '@/components/ui/button';
 import { dateKeyInTimeZone } from '@/lib/history-calendar';
 import { getHomeInsight } from '@/lib/home-insight';
@@ -27,7 +28,7 @@ const INSIGHTS = {
   pr: { icon: Trophy, title: 'records' },
 } as const;
 
-export default async function TodayPage() {
+export default async function TrainPage() {
   const t = await getTranslations('headings');
   const common = await getTranslations('common');
   const locale = await getLocale();
@@ -81,17 +82,23 @@ export default async function TodayPage() {
 
   return (
     <Page>
-      <PageTitle title={t('today')} />
+      <PageTitle title={t('train')}>
+        <Button asChild variant="secondary" size="sm" className="rounded-full">
+          <Link href="/chat">
+            <Sparkles aria-hidden />
+            {t('coach')}
+          </Link>
+        </Button>
+      </PageTitle>
 
-      <section className="flex flex-col gap-6">
-        <SectionTitle icon={Dumbbell}>{t('workout')}</SectionTitle>
+      <section className="panel flex flex-col gap-6 p-5">
         {inProgress ? (
           <>
-            <p className="text-2xl font-semibold tracking-tight">
+            <h2 className="text-2xl font-semibold tracking-tight">
               {inProgress.workout
                 ? getTrainingDisplayName(inProgress.workout.name, locale)
                 : t('freeWorkout')}
-            </p>
+            </h2>
             <Button asChild className={big}>
               <Link href={`/session/${inProgress.id}`}>
                 <Play className="fill-current" aria-hidden />
@@ -101,10 +108,10 @@ export default async function TodayPage() {
           </>
         ) : next ? (
           <>
-            <div className="flex flex-col gap-2">
-              <p className="text-2xl font-semibold tracking-tight">
+            <div className="flex flex-col gap-1">
+              <h2 className="text-2xl font-semibold tracking-tight">
                 {getTrainingDisplayName(next.name, locale)}
-              </p>
+              </h2>
               <p className="text-muted-foreground">
                 {common('counts.exercises', { count: next.exerciseCount })}
               </p>
@@ -112,18 +119,16 @@ export default async function TodayPage() {
             <StartWorkoutButton workoutId={next.id} gymId={user?.activeGymId ?? null} />
           </>
         ) : (
-          <Button asChild className={big}>
-            <Link href={program ? `/programs/${program.id}` : '/programs'}>
-              <ClipboardList aria-hidden />
-              {t(program ? 'plan' : 'plans')}
-            </Link>
-          </Button>
+          <>
+            <h2 className="text-2xl font-semibold tracking-tight">{t('workout')}</h2>
+            <Button asChild className={big}>
+              <Link href={program ? `/programs/${program.id}` : '/programs'}>
+                <ClipboardList aria-hidden />
+                {t(program ? 'plan' : 'plans')}
+              </Link>
+            </Button>
+          </>
         )}
-      </section>
-
-      <section className="flex flex-col gap-6">
-        <SectionTitle icon={Utensils}>{t('food')}</SectionTitle>
-        <TodayFood />
       </section>
 
       {insight && insight.kind !== 'on-track' && (
@@ -133,6 +138,21 @@ export default async function TodayPage() {
           </RowLink>
         </Rows>
       )}
+
+      <Rows>
+        <RowLink href="/session/new" icon={Dumbbell}>
+          {t('workouts')}
+        </RowLink>
+        <RowLink href="/programs" icon={ClipboardList}>
+          {t('plans')}
+        </RowLink>
+        <RowLink href="/exercises" icon={BookOpen}>
+          {t('exercises')}
+        </RowLink>
+        <RowLink href="/history" icon={CalendarDays}>
+          {t('history')}
+        </RowLink>
+      </Rows>
     </Page>
   );
 }

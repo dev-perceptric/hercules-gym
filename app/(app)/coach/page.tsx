@@ -17,6 +17,7 @@ import { GENERATED_CARDIO_FIELD, readCardioPrescription } from '@/lib/schemas/ca
 
 export default async function CoachPage() {
   const headings = await getTranslations('headings');
+  const common = await getTranslations('common');
   const auth = await requireSession();
 
   const [history, activeProgram, coachPayload, user] = await Promise.all([
@@ -97,7 +98,7 @@ export default async function CoachPage() {
 
   return (
     <Page>
-      <PageTitle title={headings('coach')} />
+      <PageTitle title={headings('coach')} back={{ href: '/', label: common('actions.back') }} />
       <CoachTabs active="review" />
       <EffortScaleProvider scale={user?.effortScale ?? 'RIR'}>
         <DistanceUnitProvider unit={cardioDistanceUnit(user)}>

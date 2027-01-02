@@ -163,10 +163,7 @@ export default async function HistoryPage(props: { searchParams: Promise<SearchP
 
   return (
     <Page>
-      <PageTitle
-        title={headings('history')}
-        back={{ href: '/session/new', label: common('actions.back') }}
-      >
+      <PageTitle title={headings('history')} back={{ href: '/', label: common('actions.back') }}>
         <LogPastWorkoutButton
           gyms={gyms}
           activeGymId={user?.activeGymId ?? null}

@@ -1,4 +1,4 @@
-import { CircleUser, Shield } from 'lucide-react';
+import { CircleUser } from 'lucide-react';
 import { AdvancedOnly } from '@/components/shared/advanced-provider';
 import { AdvancedSwitch } from '@/components/settings/advanced-switch';
 import { getTranslations } from 'next-intl/server';
@@ -99,12 +99,10 @@ export default async function SettingsPage() {
             }))}
           />
         </AdvancedOnly>
-        <AdvancedSwitch />
-        <Fold icon={Shield} title={headings('privacy')}>
-          <p>{food('privacy')}</p>
-        </Fold>
         <Fold icon={CircleUser} title={headings('account')}>
           <p className="break-all">{auth.email}</p>
+          <p className="text-sm text-muted-foreground">{food('privacy')}</p>
+          <AdvancedSwitch />
           <LogoutButton />
         </Fold>
       </Rows>

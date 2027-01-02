@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_PALETTE, PALETTES, parsePalette } from './palette';
 
 const css = readFileSync('app/globals.css', 'utf8');
 
@@ -28,27 +27,17 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-describe('parsePalette', () => {
-  it('keeps a known palette and falls back to the default', () => {
-    expect(parsePalette('blue')).toBe('blue');
-    for (const bad of [undefined, '', 'pink', '"><script>']) {
-      expect(parsePalette(bad)).toBe(DEFAULT_PALETTE);
-    }
-  });
-});
-
-describe.each(PALETTES)('the %s palette', (palette) => {
-  const own = `[data-palette='${palette}']`;
+describe.each([
+  ['light', ':root'],
+  ['dark', '.dark'],
+])('the %s colours', (_mode, selector) => {
+  const vars = block(selector);
   it.each([
-    ['light', ':root', own],
-    ['dark', '.dark', `.dark${own},\n  .dark ${own}`],
-  ])('is readable in %s mode (WCAG AA)', (_mode, base, selector) => {
-    const vars = block(selector);
-    expect(Object.keys(vars).sort()).toEqual(['brand', 'primary', 'primary-foreground', 'ring']);
-    const all = { ...block(base), ...vars } as Record<string, string>;
-    expect(contrast(all['primary-foreground']!, all.primary!)).toBeGreaterThanOrEqual(4.5);
-    for (const surface of ['background', 'card', 'secondary']) {
-      expect(contrast(all.brand!, all[surface]!), surface).toBeGreaterThanOrEqual(4.5);
-    }
+    ['primary-foreground', 'primary'],
+    ...['brand', 'foreground', 'muted-foreground'].flatMap((ink) =>
+      ['background', 'card', 'secondary'].map((surface) => [ink, surface]),
+    ),
+  ])('%s is readable on %s (WCAG AA)', (ink, surface) => {
+    expect(contrast(vars[ink!]!, vars[surface!]!)).toBeGreaterThanOrEqual(4.5);
   });
 });

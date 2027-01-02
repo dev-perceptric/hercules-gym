@@ -149,7 +149,7 @@ export function ProgramExerciseRow({
     <>
       <div
         className={cn(
-          'bg-background py-4 motion-safe:transition-shadow',
+          'bg-card py-4 motion-safe:transition-shadow',
           dragging && 'rounded-xl shadow-lg ring-1 ring-ring',
         )}
       >

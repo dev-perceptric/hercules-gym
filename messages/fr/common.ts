@@ -88,21 +88,6 @@ export const common = {
     incline: 'pente {value}',
     level: 'niveau {value}',
   },
-  palette: {
-    label: 'Thème de couleur',
-    gold: 'Or',
-    blue: 'Bleu',
-    green: 'Vert',
-    purple: 'Violet',
-    mono: 'Noir et blanc',
-  },
-  theme: {
-    dark: 'Sombre',
-    light: 'Clair',
-    system: 'Système',
-    switchToDark: 'Passer en mode sombre',
-    switchToLight: 'Passer en mode clair',
-  },
   offline: {
     offline: 'Hors ligne',
     syncNow: 'Synchroniser maintenant',

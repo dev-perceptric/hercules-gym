@@ -26,7 +26,7 @@ export function EmptyState({ icon: Icon, title, description, action, className }
           )}
         </div>
         {action && (
-          <Button asChild className="mt-1 min-h-tap">
+          <Button asChild className="mt-1 min-h-tap px-10 text-lg font-semibold">
             <Link href={action.href}>{action.label}</Link>
           </Button>
         )}

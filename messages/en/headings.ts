@@ -1,6 +1,5 @@
 // One-noun titles, shared by every page so the same thing has one name.
 export const headings = {
-  today: 'Today',
   workout: 'Workout',
   workouts: 'Workouts',
   train: 'Train',
@@ -55,7 +54,6 @@ export const headings = {
   done: 'Done',
   account: 'Account',
   profile: 'Profile',
-  theme: 'Theme',
   language: 'Language',
   timer: 'Timer',
   gyms: 'Gyms',
@@ -63,5 +61,4 @@ export const headings = {
   import: 'Import',
   backup: 'Backup',
   connections: 'Connections',
-  privacy: 'Privacy',
 };

@@ -81,12 +81,22 @@ export function BackupSection() {
 
   return (
     <Fold icon={Archive} title={headings('backup')}>
-      <Button variant="secondary" onClick={handleExport} disabled={exporting} className="min-h-tap">
+      <Button
+        variant="secondary"
+        onClick={handleExport}
+        disabled={exporting}
+        className="h-auto min-h-tap whitespace-normal py-2"
+      >
         {exporting ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
         <span>{t('export')}</span>
       </Button>
 
-      <Button variant="secondary" onClick={pickFile} disabled={importing} className="min-h-tap">
+      <Button
+        variant="secondary"
+        onClick={pickFile}
+        disabled={importing}
+        className="h-auto min-h-tap whitespace-normal py-2"
+      >
         <Upload className="size-4" />
         <span>{t('import')}</span>
       </Button>
@@ -112,7 +122,7 @@ export function BackupSection() {
                   size="sm"
                   onClick={confirmImport}
                   disabled={importing}
-                  className="min-h-tap"
+                  className="h-auto min-h-tap whitespace-normal py-2"
                 >
                   {importing ? <Loader2 className="size-4 animate-spin" /> : null}
                   <span className={importing ? 'ml-2' : ''}>{t('replace')}</span>

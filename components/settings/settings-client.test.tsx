@@ -6,10 +6,6 @@ import userEvent from '@testing-library/user-event';
 import { SettingsClient } from './settings-client';
 import { DEFAULT_PREFERENCES, loadPreferences, savePreferences } from '@/lib/preferences';
 
-vi.mock('next-themes', () => ({
-  useTheme: () => ({ theme: 'system', setTheme: vi.fn() }),
-}));
-
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ refresh: vi.fn(), push: vi.fn(), replace: vi.fn() }),
 }));

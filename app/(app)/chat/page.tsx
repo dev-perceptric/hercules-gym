@@ -17,6 +17,7 @@ interface SearchParams {
 export default async function ChatPage(props: { searchParams: Promise<SearchParams> }) {
   const t = await getTranslations('coach');
   const headings = await getTranslations('headings');
+  const common = await getTranslations('common');
   const searchParams = await props.searchParams;
   const auth = await requireSession();
 
@@ -65,7 +66,7 @@ export default async function ChatPage(props: { searchParams: Promise<SearchPara
 
   return (
     <Page>
-      <PageTitle title={headings('coach')} />
+      <PageTitle title={headings('coach')} back={{ href: '/', label: common('actions.back') }} />
       <CoachTabs active="chat" />
       <ChatClient
         initialConversations={initialConversations}

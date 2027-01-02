@@ -89,21 +89,6 @@ export const common = {
     incline: '{value} eğim',
     level: 'seviye {value}',
   },
-  palette: {
-    label: 'Renk teması',
-    gold: 'Altın',
-    blue: 'Mavi',
-    green: 'Yeşil',
-    purple: 'Mor',
-    mono: 'Siyah beyaz',
-  },
-  theme: {
-    dark: 'Koyu',
-    light: 'Açık',
-    system: 'Sistem',
-    switchToDark: 'Koyu moda geç',
-    switchToLight: 'Açık moda geç',
-  },
   offline: {
     offline: 'Çevrimdışı',
     syncNow: 'Şimdi eşitle',

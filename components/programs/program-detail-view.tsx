@@ -137,7 +137,9 @@ export function ProgramDetailView({ program, catalog }: Props) {
       </PageTitle>
 
       {program.isActive ? (
-        <Badge className="-mt-8 self-start">{t('active')}</Badge>
+        <Badge variant="secondary" className="-mt-4 self-start">
+          {t('active')}
+        </Badge>
       ) : (
         <Button
           onClick={toggleActive}
@@ -149,7 +151,7 @@ export function ProgramDetailView({ program, catalog }: Props) {
         </Button>
       )}
 
-      <div className="flex flex-col divide-y divide-border">
+      <div className="panel flex flex-col divide-y divide-border">
         {program.workouts.map((w) => (
           <div key={w.id} className="py-5">
             <WorkoutCard

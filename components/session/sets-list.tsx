@@ -59,7 +59,7 @@ export function SetsList({
   }
 
   return (
-    <div className="flex flex-col divide-y divide-border">
+    <div className="panel flex flex-col divide-y divide-border">
       {sets.map((s, i) => (
         <RowDone
           key={s.localId}

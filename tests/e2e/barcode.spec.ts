@@ -76,6 +76,7 @@ test('a phone user scans a product, picks an amount and sees it in the day', asy
   });
 
   await page.goto('/food');
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
   await page.getByRole('button', { name: 'Barcode' }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByRole('heading', { name: 'Nutella' })).toBeVisible();
@@ -114,6 +115,7 @@ test('with no camera the number is typed, and an unknown product goes to manual'
     );
 
   await page.goto('/food');
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
   await page.getByRole('button', { name: 'Barcode' }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText('No camera')).toBeVisible();

@@ -375,7 +375,7 @@ export function WorkoutCard({ workout, catalog, defaultOpen = true }: Props) {
           // z-0 makes the list its own stacking context: a dragged row is above
           // its neighbours but stays below the sticky app header.
           <div ref={containerRef} className="relative z-0">
-            <ul className="flex flex-col divide-y divide-border">
+            <ul className="panel flex flex-col divide-y divide-border">
               {supersetView.ordered.map((pe, index) => {
                 const previous = supersetView.ordered[index - 1];
                 const alreadyPairedWithPrevious =

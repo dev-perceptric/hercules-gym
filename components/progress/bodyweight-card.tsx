@@ -46,6 +46,8 @@ interface Props {
   goalKg?: number | null;
   // How many recent entries get a row in the list below the chart.
   listLimit?: number;
+  // Without its title, inside a row that already says it.
+  untitled?: boolean;
 }
 
 // Bodyweight trend card (issue #99): quick-add a measurement in the display
@@ -70,7 +72,7 @@ const TONE_CLASS = {
   neutral: 'text-muted-foreground',
 } as const;
 
-export function BodyweightCard({ entries, unit, goalKg = null, listLimit = 5 }: Props) {
+export function BodyweightCard({ entries, unit, goalKg = null, listLimit = 5, untitled }: Props) {
   const t = useTranslations('progress.bodyweight');
   const headings = useTranslations('headings');
   const common = useTranslations('common');
@@ -184,8 +186,8 @@ export function BodyweightCard({ entries, unit, goalKg = null, listLimit = 5 }: 
   }
 
   return (
-    <section className="flex flex-col gap-6">
-      <SectionTitle icon={Scale}>{headings('weight')}</SectionTitle>
+    <section className={cn('flex flex-col gap-6', !untitled && 'panel p-5')}>
+      {!untitled && <SectionTitle icon={Scale}>{headings('weight')}</SectionTitle>}
       {(latest || goalKg != null) && (
         <div>
           {latest && (
@@ -246,7 +248,7 @@ export function BodyweightCard({ entries, unit, goalKg = null, listLimit = 5 }: 
             onChange={(e) => setWeightField(e.target.value)}
           />
         </div>
-        <Button type="submit" disabled={busy}>
+        <Button type="submit" variant="secondary" disabled={busy}>
           {busy ? common('actions.saving') : common('actions.save')}
         </Button>
       </form>

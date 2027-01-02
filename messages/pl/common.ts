@@ -93,21 +93,6 @@ export const common = {
     incline: 'nachylenie {value}',
     level: 'poziom {value}',
   },
-  palette: {
-    label: 'Motyw kolorystyczny',
-    gold: 'Złoty',
-    blue: 'Niebieski',
-    green: 'Zielony',
-    purple: 'Fioletowy',
-    mono: 'Czarno-biały',
-  },
-  theme: {
-    dark: 'Ciemny',
-    light: 'Jasny',
-    system: 'Systemowy',
-    switchToDark: 'Przełącz na tryb ciemny',
-    switchToLight: 'Przełącz na tryb jasny',
-  },
   offline: {
     offline: 'Offline',
     syncNow: 'Synchronizuj teraz',

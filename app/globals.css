@@ -2,122 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Shadcn/UI variables: zinc greys, recoloured by the themes below. */
+/* Shadcn/UI variables, in the manner of iOS: a soft grey page, white cards,
+   and gold (--primary) for the one action or measure that matters. --brand is
+   for icons and lines. Light or dark follows the phone. */
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 240 24% 96%;
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
+    --primary: 45 97% 54%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 10% 92%;
     --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
+    --muted: 240 10% 92%;
+    --muted-foreground: 240 4% 40%;
+    --accent: 240 10% 92%;
     --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
+    --border: 240 6% 90%;
+    --input: 240 6% 86%;
+    --ring: 36 95% 29%;
     --brand: 240 5.9% 10%;
-    --radius: 0.5rem;
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
+    --background: 0 0% 0%;
     --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
+    --card: 240 3% 11%;
     --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
+    --popover: 240 3% 14%;
     --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
+    --primary: 45 97% 54%;
     --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
+    --secondary: 240 3% 19%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
+    --muted: 240 3% 19%;
+    --muted-foreground: 240 4% 66%;
+    --accent: 240 3% 19%;
     --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 62.8% 40%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --brand: 0 0% 98%;
-  }
-
-  /* Colour themes (lib/palette.ts). --primary fills buttons; --brand is the
-     same colour made readable as text, icons and lines on the page: bright
-     yellow on white is not. */
-  [data-palette='gold'] {
-    --primary: 45 97% 54%;
-    --primary-foreground: 240 5.9% 10%;
-    --brand: 240 5.9% 10%;
-    --ring: 36 95% 29%;
-  }
-  .dark[data-palette='gold'],
-  .dark [data-palette='gold'] {
-    --primary: 45 97% 54%;
-    --primary-foreground: 240 5.9% 10%;
-    --brand: 45 97% 60%;
+    --border: 240 3% 20%;
+    --input: 240 3% 28%;
     --ring: 45 97% 60%;
-  }
-  [data-palette='blue'] {
-    --primary: 217 91% 45%;
-    --primary-foreground: 0 0% 100%;
-    --brand: 217 91% 42%;
-    --ring: 217 91% 42%;
-  }
-  .dark[data-palette='blue'],
-  .dark [data-palette='blue'] {
-    --primary: 213 94% 68%;
-    --primary-foreground: 240 5.9% 10%;
-    --brand: 213 94% 70%;
-    --ring: 213 94% 70%;
-  }
-  [data-palette='green'] {
-    --primary: 150 75% 26%;
-    --primary-foreground: 0 0% 100%;
-    --brand: 150 75% 25%;
-    --ring: 150 75% 25%;
-  }
-  .dark[data-palette='green'],
-  .dark [data-palette='green'] {
-    --primary: 145 60% 52%;
-    --primary-foreground: 240 5.9% 10%;
-    --brand: 145 60% 55%;
-    --ring: 145 60% 55%;
-  }
-  [data-palette='purple'] {
-    --primary: 262 65% 50%;
-    --primary-foreground: 0 0% 100%;
-    --brand: 262 65% 48%;
-    --ring: 262 65% 48%;
-  }
-  .dark[data-palette='purple'],
-  .dark [data-palette='purple'] {
-    --primary: 260 90% 76%;
-    --primary-foreground: 240 5.9% 10%;
-    --brand: 260 90% 78%;
-    --ring: 260 90% 78%;
-  }
-  [data-palette='mono'] {
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --brand: 240 5.9% 10%;
-    --ring: 240 5.9% 10%;
-  }
-  .dark[data-palette='mono'],
-  .dark [data-palette='mono'] {
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
     --brand: 0 0% 98%;
-    --ring: 0 0% 98%;
+  }
+}
+
+/* A white card on the grey page. One inside another is drawn once. */
+@layer components {
+  .panel {
+    @apply min-w-0 rounded-2xl bg-card px-4 empty:hidden;
+  }
+  .panel .panel {
+    @apply rounded-none bg-transparent p-0;
   }
 }
 
