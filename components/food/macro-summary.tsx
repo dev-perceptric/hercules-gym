@@ -15,13 +15,18 @@ function percent(value: number, target: number): number {
   return Math.min(100, Math.round((value / target) * 100));
 }
 
+// Stands in for a number that is not known yet. A zero would read as "nothing
+// logged" while the meals are still loading, or could not be loaded.
+const UNKNOWN = '-';
+
 // The day in numbers: calories, then the three macros. Today shows the first.
+// `eaten` is null until the meals are known.
 export function MacroSummary({
   eaten,
   targets,
   caloriesOnly = false,
 }: {
-  eaten: Macros;
+  eaten: Macros | null;
   targets: Macros | null;
   caloriesOnly?: boolean;
 }) {
@@ -36,14 +41,14 @@ export function MacroSummary({
             className="text-5xl font-bold tabular-nums tracking-tight"
             data-testid="food-calories"
           >
-            {format.number(eaten.calories)}
+            {eaten ? format.number(eaten.calories) : UNKNOWN}
           </span>
           <span className="text-lg text-muted-foreground" data-testid="food-target">
             {targets ? `/ ${format.number(targets.calories)} ` : ''}
             {t('kcal')}
           </span>
         </p>
-        {targets && (
+        {eaten && targets && (
           <Progress
             className="h-3"
             aria-label={t('calories')}
@@ -60,11 +65,13 @@ export function MacroSummary({
                 {t(label)}
               </dt>
               <dd className="font-semibold tabular-nums">
-                {targets
-                  ? t('gramsOf', { value: eaten[key], target: targets[key] })
-                  : t('grams', { value: eaten[key] })}
+                {!eaten
+                  ? UNKNOWN
+                  : targets
+                    ? t('gramsOf', { value: eaten[key], target: targets[key] })
+                    : t('grams', { value: eaten[key] })}
               </dd>
-              {targets && (
+              {eaten && targets && (
                 <Progress
                   className="h-1.5"
                   aria-label={t(label)}

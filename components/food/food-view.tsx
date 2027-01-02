@@ -15,6 +15,7 @@ import {
   Pencil,
   Plus,
   Repeat,
+  RotateCw,
   Scale,
   ScanBarcode,
   Trash2,
@@ -67,6 +68,8 @@ export function FoodView() {
   // Set after mount: the server does not know the eater's day.
   const [day, setDay] = useState<string | null>(null);
   const [data, setData] = useState<DayData | null>(null);
+  // The day that could not be loaded, which offers a retry.
+  const [failedDay, setFailedDay] = useState<string | null>(null);
   const [scanning, setScanning] = useState(false);
   const [editor, setEditor] = useState<Editor | null>(null);
   // The day the barcode scanner was opened for, or null while it is closed.
@@ -80,6 +83,7 @@ export function FoodView() {
   const load = useCallback(
     async (target: string) => {
       wantedDay.current = target;
+      setFailedDay(null);
       try {
         const query = new URLSearchParams({ day: target, tz: browserTimeZone() });
         const res = await fetch(`/api/meals?${query}`);
@@ -87,7 +91,9 @@ export function FoodView() {
         const body = (await res.json()) as Omit<DayData, 'day'>;
         if (wantedDay.current === target) setData({ day: target, ...body });
       } catch {
-        if (wantedDay.current === target) toast.error(t('errors.load'));
+        if (wantedDay.current !== target) return;
+        setFailedDay(target);
+        toast.error(t('errors.load'));
       }
     },
     [t],
@@ -229,17 +235,19 @@ export function FoodView() {
 
   const shown = data && data.day === day ? data : null;
   const todayKey = day ? dateKeyInTimeZone(new Date()) : null;
-  const eaten = sumMacros(shown?.meals ?? []);
+  // Null until the meals are known: a zero would say nothing was eaten.
+  const eaten = shown ? sumMacros(shown.meals) : null;
   const targets = shown?.plan.targets ?? null;
-  const tip = shown
-    ? foodTip({
-        targets,
-        eaten,
-        mealCount: shown.meals.length,
-        today: shown.plan.today,
-        tomorrow: shown.plan.tomorrow,
-      })
-    : null;
+  const tip =
+    shown && eaten
+      ? foodTip({
+          targets,
+          eaten,
+          mealCount: shown.meals.length,
+          today: shown.plan.today,
+          tomorrow: shown.plan.tomorrow,
+        })
+      : null;
 
   const DayIcon = DAY_ICONS[shown?.plan.today ?? 'REST'];
   const busy = !shown || scanning;
@@ -293,6 +301,12 @@ export function FoodView() {
               <DayIcon className="size-3.5" aria-hidden />
               {t(`kind.${shown.plan.today}`)}
             </Badge>
+          )}
+          {!shown && day && failedDay === day && (
+            <Button variant="secondary" onClick={() => void load(day)}>
+              <RotateCw aria-hidden />
+              {common('actions.retry')}
+            </Button>
           )}
           {gap && (
             <Badge className="gap-1" data-testid="food-gap">

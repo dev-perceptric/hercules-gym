@@ -11,7 +11,8 @@ import { browserTimeZone } from '@/lib/last-done';
 import { sumMacros, type Macros } from '@/lib/nutrition';
 
 // Today's food on the Today page. Loaded after mount: only the browser knows
-// the eater's day. Offline or on an error it stays at zero; Food reports it.
+// the eater's day. Until then, offline or on an error, no number
+// is shown; Food reports the error.
 export function TodayFood() {
   const t = useTranslations('food');
   const [data, setData] = useState<{ eaten: Macros; targets: Macros | null } | null>(null);
@@ -35,11 +36,7 @@ export function TodayFood() {
 
   return (
     <>
-      <MacroSummary
-        caloriesOnly
-        eaten={data?.eaten ?? sumMacros([])}
-        targets={data?.targets ?? null}
-      />
+      <MacroSummary caloriesOnly eaten={data?.eaten ?? null} targets={data?.targets ?? null} />
       <Button asChild variant="secondary" className="h-14 text-base">
         <Link href="/food">
           <Camera aria-hidden />
