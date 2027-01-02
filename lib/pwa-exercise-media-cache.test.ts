@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-// Exercise images (public/exercise-media, about 10.9 MB) are no longer
+// Exercise images (public/exercise-media, about 18 MB) are no longer
 // precached at install (precache about 13.6 MB before, 2.6 MB after): the service worker keeps each one the first time it is
 // shown (CacheFirst), so the app shell installs light and a seen image still
 // works offline.

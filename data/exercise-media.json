@@ -12,7 +12,7 @@
     },
     {
       "datasetId": "Barbell_Bench_Press_-_Medium_Grip",
-      "names": ["Barbell bench press", "Bench Press · Barbell"]
+      "names": ["Barbell bench press", "Bench Press · Barbell", "Bench Press"]
     },
     {
       "datasetId": "Close-Grip_Barbell_Bench_Press",
@@ -20,20 +20,46 @@
     },
     {
       "datasetId": "Dumbbell_Bench_Press",
-      "names": ["Bench Press · Dumbbells", "Flat dumbbell bench press"]
+      "names": [
+        "Bench Press · Dumbbells",
+        "Flat dumbbell bench press",
+        "Dumbbell bench press",
+        "Dumbbell press"
+      ]
     },
-    { "datasetId": "Smith_Machine_Bench_Press", "names": ["Bench Press · Smith machine"] },
+    {
+      "datasetId": "Smith_Machine_Bench_Press",
+      "names": ["Bench Press · Smith machine"]
+    },
     {
       "datasetId": "Barbell_Incline_Bench_Press_-_Medium_Grip",
-      "names": ["Incline Bench Press · Barbell"]
+      "names": [
+        "Incline Bench Press · Barbell",
+        "Incline Bench Press",
+        "Incline barbell bench press"
+      ]
     },
     {
       "datasetId": "Incline_Dumbbell_Press",
-      "names": ["Incline Bench Press · Dumbbells", "Incline dumbbell press (30 deg)"]
+      "names": [
+        "Incline Bench Press · Dumbbells",
+        "Incline dumbbell press (30 deg)",
+        "Incline Dumbbell Press",
+        "Incline dumbbell bench press"
+      ]
     },
-    { "datasetId": "Good_Morning", "names": ["Barbell good morning"] },
-    { "datasetId": "Barbell_Hip_Thrust", "names": ["Barbell hip thrust (or machine)"] },
-    { "datasetId": "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench", "names": ["Barbell wrist curl"] },
+    {
+      "datasetId": "Good_Morning",
+      "names": ["Barbell good morning", "Good morning"]
+    },
+    {
+      "datasetId": "Barbell_Hip_Thrust",
+      "names": ["Barbell hip thrust (or machine)", "Hip thrust", "Barbell hip thrust"]
+    },
+    {
+      "datasetId": "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench",
+      "names": ["Barbell wrist curl"]
+    },
     {
       "datasetId": "Standing_Biceps_Cable_Curl",
       "names": ["Behind-the-Back Curls · Cable", "Standing cable curl (straight bar)"],
@@ -43,7 +69,10 @@
       "datasetId": "Reverse_Grip_Bent-Over_Rows",
       "names": ["Bent-Over Rows with Reverse Grip · Barbell"]
     },
-    { "datasetId": "Bent_Over_Barbell_Row", "names": ["Bent-over barbell row"] },
+    {
+      "datasetId": "Bent_Over_Barbell_Row",
+      "names": ["Bent-over barbell row", "Barbell Row", "Bent-over row"]
+    },
     {
       "datasetId": "Split_Squat_with_Dumbbells",
       "names": ["Bulgarian Split Squats · Dumbbells", "Bulgarian split squat"],
@@ -51,10 +80,22 @@
     },
     {
       "datasetId": "Butterfly",
-      "names": ["Butterfly with Close Grip · Machine", "Pec deck (or cable fly)"]
+      "names": [
+        "Butterfly with Close Grip · Machine",
+        "Pec deck (or cable fly)",
+        "Pec deck",
+        "Chest fly machine"
+      ]
     },
-    { "datasetId": "Cable_Crunch", "names": ["Cable crunch (kneeling)"] },
-    { "datasetId": "Glute_Kickback", "names": ["Cable glute kickback"], "approximate": true },
+    {
+      "datasetId": "Cable_Crunch",
+      "names": ["Cable crunch (kneeling)", "Cable crunch"]
+    },
+    {
+      "datasetId": "Glute_Kickback",
+      "names": ["Cable glute kickback"],
+      "approximate": true
+    },
     {
       "datasetId": "Cable_Seated_Lateral_Raise",
       "names": ["Cable lateral raises"],
@@ -65,9 +106,18 @@
       "names": ["Chest-supported machine row"],
       "approximate": true
     },
-    { "datasetId": "Concentration_Curls", "names": ["Concentration curl"] },
-    { "datasetId": "Bicycling", "names": ["Cycling"] },
-    { "datasetId": "Barbell_Deadlift", "names": ["Deadlifts · Barbell"] },
+    {
+      "datasetId": "Concentration_Curls",
+      "names": ["Concentration curl"]
+    },
+    {
+      "datasetId": "Bicycling",
+      "names": ["Cycling"]
+    },
+    {
+      "datasetId": "Barbell_Deadlift",
+      "names": ["Deadlifts · Barbell", "Deadlift", "Barbell deadlift", "Conventional deadlift"]
+    },
     {
       "datasetId": "Decline_Crunch",
       "names": ["Decline Sit-Ups · Bodyweight"],
@@ -80,27 +130,56 @@
     },
     {
       "datasetId": "Side_Lateral_Raise",
-      "names": ["Dumbbell lateral raise", "Lateral Raises · Dumbbells"]
+      "names": [
+        "Dumbbell lateral raise",
+        "Lateral Raises · Dumbbells",
+        "Lateral Raise",
+        "Side lateral raise"
+      ]
     },
-    { "datasetId": "EZ-Bar_Curl", "names": ["EZ-bar curl"] },
+    {
+      "datasetId": "EZ-Bar_Curl",
+      "names": ["EZ-bar curl"]
+    },
     {
       "datasetId": "EZ-Bar_Skullcrusher",
-      "names": ["EZ-bar skull crusher", "Skull Crushers · EZ bar"]
+      "names": ["EZ-bar skull crusher", "Skull Crushers · EZ bar", "Skullcrusher", "Skull crusher"]
     },
-    { "datasetId": "Face_Pull", "names": ["Face Pulls with Rope · Cable", "Face pull (rope)"] },
-    { "datasetId": "Goblet_Squat", "names": ["Goblet squat"] },
+    {
+      "datasetId": "Face_Pull",
+      "names": ["Face Pulls with Rope · Cable", "Face pull (rope)", "Face Pull"]
+    },
+    {
+      "datasetId": "Goblet_Squat",
+      "names": ["Goblet squat"]
+    },
     {
       "datasetId": "Hammer_Curls",
-      "names": ["Hammer Curls · Dumbbells", "Hammer curl (dumbbell)"]
+      "names": [
+        "Hammer Curls · Dumbbells",
+        "Hammer curl (dumbbell)",
+        "Hammer Curl",
+        "Dumbbell hammer curl"
+      ]
     },
-    { "datasetId": "Hanging_Leg_Raise", "names": ["Hanging leg raises"] },
+    {
+      "datasetId": "Hanging_Leg_Raise",
+      "names": ["Hanging leg raises", "Hanging Leg Raise"]
+    },
     {
       "datasetId": "Flat_Bench_Lying_Leg_Raise",
       "names": ["Leg Raises · Bodyweight"],
       "approximate": true
     },
-    { "datasetId": "Cable_Hip_Adduction", "names": ["Hip adduction machine"], "approximate": true },
-    { "datasetId": "Incline_Dumbbell_Flyes", "names": ["Incline Flys · Dumbbells"] },
+    {
+      "datasetId": "Cable_Hip_Adduction",
+      "names": ["Hip adduction machine"],
+      "approximate": true
+    },
+    {
+      "datasetId": "Incline_Dumbbell_Flyes",
+      "names": ["Incline Flys · Dumbbells"]
+    },
     {
       "datasetId": "Dumbbell_Lying_Rear_Lateral_Raise",
       "names": ["Incline Reverse Flys · Dumbbells"],
@@ -115,8 +194,14 @@
       "datasetId": "Alternate_Incline_Dumbbell_Curl",
       "names": ["Incline Twist Curls · Dumbbells"]
     },
-    { "datasetId": "Incline_Dumbbell_Curl", "names": ["Incline dumbbell curl (bench 60 deg)"] },
-    { "datasetId": "Rope_Jumping", "names": ["Jump rope"] },
+    {
+      "datasetId": "Incline_Dumbbell_Curl",
+      "names": ["Incline dumbbell curl (bench 60 deg)"]
+    },
+    {
+      "datasetId": "Rope_Jumping",
+      "names": ["Jump rope", "Skipping rope"]
+    },
     {
       "datasetId": "V-Bar_Pulldown",
       "names": ["Lat Pulldowns with Close Neutral Grip · Cable", "Neutral-grip lat pulldown"]
@@ -125,23 +210,52 @@
       "datasetId": "Close-Grip_Front_Lat_Pulldown",
       "names": ["Lat Pulldowns with Close Overhand Grip · Cable"]
     },
-    { "datasetId": "Wide-Grip_Lat_Pulldown", "names": ["Lat pulldown (wide grip)"] },
+    {
+      "datasetId": "Wide-Grip_Lat_Pulldown",
+      "names": ["Lat pulldown (wide grip)", "Lat Pulldown"]
+    },
     {
       "datasetId": "Seated_Leg_Curl",
       "names": ["Leg Curls on Leg Extension Machine · Machine", "Seated leg curl"],
       "approximate": true
     },
-    { "datasetId": "Leg_Extensions", "names": ["Leg Extensions · Machine", "Leg extension"] },
-    { "datasetId": "Leg_Press", "names": ["Leg Press · Machine", "Leg press (45 deg)"] },
-    { "datasetId": "Lying_Leg_Curls", "names": ["Lying Leg Curls · Machine", "Lying leg curl"] },
-    { "datasetId": "Leverage_Chest_Press", "names": ["Machine chest press"] },
-    { "datasetId": "Ab_Crunch_Machine", "names": ["Machine crunch"] },
-    { "datasetId": "Dip_Machine", "names": ["Machine dips or parallel bars"], "approximate": true },
-    { "datasetId": "Reverse_Flyes", "names": ["Machine rear delt fly"], "approximate": true },
-    { "datasetId": "Hack_Squat", "names": ["Machine squat (or Hack squat)"] },
+    {
+      "datasetId": "Leg_Extensions",
+      "names": ["Leg Extensions · Machine", "Leg extension"]
+    },
+    {
+      "datasetId": "Leg_Press",
+      "names": ["Leg Press · Machine", "Leg press (45 deg)", "Leg Press"]
+    },
+    {
+      "datasetId": "Lying_Leg_Curls",
+      "names": ["Lying Leg Curls · Machine", "Lying leg curl", "Leg Curl"]
+    },
+    {
+      "datasetId": "Leverage_Chest_Press",
+      "names": ["Machine chest press", "Chest press"]
+    },
+    {
+      "datasetId": "Ab_Crunch_Machine",
+      "names": ["Machine crunch"]
+    },
+    {
+      "datasetId": "Dip_Machine",
+      "names": ["Machine dips or parallel bars"],
+      "approximate": true
+    },
+    {
+      "datasetId": "Reverse_Flyes",
+      "names": ["Machine rear delt fly"],
+      "approximate": true
+    },
+    {
+      "datasetId": "Hack_Squat",
+      "names": ["Machine squat (or Hack squat)", "Hack squat"]
+    },
     {
       "datasetId": "One-Arm_Dumbbell_Row",
-      "names": ["One-Arm Rows · Dumbbells", "Single-arm dumbbell row"]
+      "names": ["One-Arm Rows · Dumbbells", "Single-arm dumbbell row", "Dumbbell Row"]
     },
     {
       "datasetId": "Standing_Overhead_Barbell_Triceps_Extension",
@@ -150,29 +264,56 @@
     },
     {
       "datasetId": "Cable_Rope_Overhead_Triceps_Extension",
-      "names": ["Overhead cable triceps extension"]
+      "names": ["Overhead cable triceps extension", "Overhead Triceps Extension"]
     },
-    { "datasetId": "Push_Up_to_Side_Plank", "names": ["Plank + side plank"], "approximate": true },
-    { "datasetId": "Preacher_Curl", "names": ["Preacher Curls · EZ bar"] },
-    { "datasetId": "Weighted_Pull_Ups", "names": ["Pronated pull-ups (weighted if possible)"] },
+    {
+      "datasetId": "Push_Up_to_Side_Plank",
+      "names": ["Plank + side plank"],
+      "approximate": true
+    },
+    {
+      "datasetId": "Preacher_Curl",
+      "names": ["Preacher Curls · EZ bar", "Preacher curl"]
+    },
+    {
+      "datasetId": "Weighted_Pull_Ups",
+      "names": ["Pronated pull-ups (weighted if possible)"]
+    },
     {
       "datasetId": "Wide-Grip_Rear_Pull-Up",
       "names": ["Pull-Ups with Wide Overhand Grip · Bodyweight"],
       "approximate": true
     },
-    { "datasetId": "Straight-Arm_Dumbbell_Pullover", "names": ["Pullovers on Bench · Dumbbells"] },
-    { "datasetId": "Rope_Straight-Arm_Pulldown", "names": ["Pullovers with Rope · Cable"] },
+    {
+      "datasetId": "Straight-Arm_Dumbbell_Pullover",
+      "names": ["Pullovers on Bench · Dumbbells"]
+    },
+    {
+      "datasetId": "Rope_Straight-Arm_Pulldown",
+      "names": ["Pullovers with Rope · Cable"]
+    },
     {
       "datasetId": "Reverse_Barbell_Curl",
       "names": ["Reverse Curls · EZ bar", "Reverse EZ-bar curl"]
     },
-    { "datasetId": "Romanian_Deadlift", "names": ["Romanian Deadlifts · Barbell"] },
+    {
+      "datasetId": "Romanian_Deadlift",
+      "names": [
+        "Romanian Deadlifts · Barbell",
+        "Romanian Deadlift",
+        "RDL",
+        "Barbell Romanian deadlift"
+      ]
+    },
     {
       "datasetId": "Smith_Machine_Stiff-Legged_Deadlift",
       "names": ["Romanian Deadlifts · Smith machine"],
       "approximate": true
     },
-    { "datasetId": "Rowing_Stationary", "names": ["Rowing machine"] },
+    {
+      "datasetId": "Rowing_Stationary",
+      "names": ["Rowing machine", "Rower"]
+    },
     {
       "datasetId": "Seated_Cable_Rows",
       "names": [
@@ -188,7 +329,10 @@
       "names": ["Rows with Wide Grip · Cable"],
       "approximate": true
     },
-    { "datasetId": "Running_Treadmill", "names": ["Running"] },
+    {
+      "datasetId": "Running_Treadmill",
+      "names": ["Running", "Treadmill", "Treadmill run"]
+    },
     {
       "datasetId": "Dumbbell_Incline_Row",
       "names": ["Seal Rows · Dumbbells"],
@@ -196,41 +340,363 @@
     },
     {
       "datasetId": "Seated_Calf_Raise",
-      "names": ["Seated Calf Raises · Machine", "Seated calf raise machine"]
+      "names": ["Seated Calf Raises · Machine", "Seated calf raise machine", "Seated Calf Raise"]
     },
     {
       "datasetId": "Seated_Dumbbell_Press",
       "names": [
         "Seated Shoulder Press with Close Grip · Dumbbells",
         "Seated Shoulder Press · Dumbbells",
-        "Seated dumbbell overhead press"
+        "Seated dumbbell overhead press",
+        "Seated dumbbell press",
+        "Dumbbell shoulder press",
+        "Dumbbell overhead press"
       ]
     },
-    { "datasetId": "Barbell_Shrug", "names": ["Shrugs · Barbell"] },
+    {
+      "datasetId": "Barbell_Shrug",
+      "names": ["Shrugs · Barbell", "Barbell shrug"]
+    },
     {
       "datasetId": "Smith_Machine_Squat",
       "names": ["Squats with Feet Forward · Smith machine"],
       "approximate": true
     },
-    { "datasetId": "Barbell_Squat", "names": ["Squats · Barbell"] },
+    {
+      "datasetId": "Barbell_Squat",
+      "names": ["Squats · Barbell", "Back Squat", "Squat", "Barbell Squat"]
+    },
     {
       "datasetId": "Barbell_Shoulder_Press",
       "names": ["Standing Shoulder Press · Barbell", "Standing barbell overhead press"]
     },
-    { "datasetId": "Standing_Calf_Raises", "names": ["Standing calf raise (or machine)"] },
-    { "datasetId": "Straight-Arm_Pulldown", "names": ["Straight-arm cable pulldown"] },
-    { "datasetId": "Sumo_Deadlift", "names": ["Sumo Deadlifts · Barbell"] },
+    {
+      "datasetId": "Standing_Calf_Raises",
+      "names": ["Standing calf raise (or machine)", "Standing Calf Raise", "Calf raise"]
+    },
+    {
+      "datasetId": "Straight-Arm_Pulldown",
+      "names": ["Straight-arm cable pulldown"]
+    },
+    {
+      "datasetId": "Sumo_Deadlift",
+      "names": ["Sumo Deadlifts · Barbell", "Sumo deadlift"]
+    },
     {
       "datasetId": "Triceps_Pushdown_-_Rope_Attachment",
-      "names": ["Triceps Pushdowns with Rope · Cable", "Triceps pushdown (rope)"]
+      "names": [
+        "Triceps Pushdowns with Rope · Cable",
+        "Triceps pushdown (rope)",
+        "Triceps Pushdown",
+        "Tricep pushdown",
+        "Rope pushdown"
+      ]
     },
-    { "datasetId": "Standing_Dumbbell_Upright_Row", "names": ["Upright Rows · Dumbbells"] },
-    { "datasetId": "Upright_Barbell_Row", "names": ["Upright Rows · EZ bar"], "approximate": true },
+    {
+      "datasetId": "Standing_Dumbbell_Upright_Row",
+      "names": ["Upright Rows · Dumbbells"]
+    },
+    {
+      "datasetId": "Upright_Barbell_Row",
+      "names": ["Upright Rows · EZ bar"],
+      "approximate": true
+    },
     {
       "datasetId": "Dumbbell_Lunges",
       "names": ["Walking lunges with dumbbells"],
       "approximate": true
     },
-    { "datasetId": "Lying_Face_Down_Plate_Neck_Resistance", "names": ["Шея зад · Misc"] }
+    {
+      "datasetId": "Lying_Face_Down_Plate_Neck_Resistance",
+      "names": ["Шея зад · Misc"]
+    },
+    {
+      "datasetId": "Bent_Over_Barbell_Row",
+      "names": ["Pendlay Row"],
+      "approximate": true
+    },
+    {
+      "datasetId": "Standing_Biceps_Cable_Curl",
+      "names": ["Cable Curl"]
+    },
+    {
+      "datasetId": "Chin-Up",
+      "names": ["Chin-up"]
+    },
+    {
+      "datasetId": "Standing_Military_Press",
+      "names": [
+        "Overhead Press",
+        "Military press",
+        "Standing overhead press",
+        "Barbell overhead press"
+      ]
+    },
+    {
+      "datasetId": "Barbell_Curl",
+      "names": ["Barbell Curl"]
+    },
+    {
+      "datasetId": "Dumbbell_Bicep_Curl",
+      "names": ["Biceps Curl", "Bicep curl", "Dumbbell curl", "Dumbbell biceps curl"]
+    },
+    {
+      "datasetId": "Cable_Crossover",
+      "names": ["Cable Fly", "Cable crossover", "Cable chest fly"]
+    },
+    {
+      "datasetId": "Front_Barbell_Squat",
+      "names": ["Front Squat", "Barbell front squat"]
+    },
+    {
+      "datasetId": "Power_Clean",
+      "names": ["Power Clean"]
+    },
+    {
+      "datasetId": "Pullups",
+      "names": ["Pull-up", "Bodyweight pull-up"]
+    },
+    {
+      "datasetId": "Reverse_Flyes",
+      "names": ["Rear Delt Fly", "Reverse fly"]
+    },
+    {
+      "datasetId": "Seated_Cable_Rows",
+      "names": ["Seated Cable Row", "Cable row"]
+    },
+    {
+      "datasetId": "Split_Squat_with_Dumbbells",
+      "names": ["Split squat", "Dumbbell split squat"]
+    },
+    {
+      "datasetId": "Dumbbell_Lunges",
+      "names": ["Dumbbell lunge", "Lunge"]
+    },
+    {
+      "datasetId": "Upright_Barbell_Row",
+      "names": ["Upright row"]
+    },
+    {
+      "datasetId": "Pushups",
+      "names": ["Push-up", "Press-up"]
+    },
+    {
+      "datasetId": "Incline_Push-Up",
+      "names": ["Incline push-up"]
+    },
+    {
+      "datasetId": "Decline_Push-Up",
+      "names": ["Decline push-up"]
+    },
+    {
+      "datasetId": "Dips_-_Chest_Version",
+      "names": ["Dip", "Chest dip", "Parallel bar dip"]
+    },
+    {
+      "datasetId": "Bench_Dips",
+      "names": ["Bench dip"]
+    },
+    {
+      "datasetId": "Dips_-_Triceps_Version",
+      "names": ["Triceps dip", "Tricep dip"]
+    },
+    {
+      "datasetId": "Inverted_Row",
+      "names": ["Inverted row", "Australian pull-up"]
+    },
+    {
+      "datasetId": "Plank",
+      "names": ["Plank"]
+    },
+    {
+      "datasetId": "Side_Bridge",
+      "names": ["Side plank"]
+    },
+    {
+      "datasetId": "Sit-Up",
+      "names": ["Sit-up"]
+    },
+    {
+      "datasetId": "Crunches",
+      "names": ["Crunch"]
+    },
+    {
+      "datasetId": "Reverse_Crunch",
+      "names": ["Reverse crunch"]
+    },
+    {
+      "datasetId": "Russian_Twist",
+      "names": ["Russian twist"]
+    },
+    {
+      "datasetId": "Mountain_Climbers",
+      "names": ["Mountain climber"]
+    },
+    {
+      "datasetId": "Dead_Bug",
+      "names": ["Dead bug"]
+    },
+    {
+      "datasetId": "Ab_Roller",
+      "names": ["Ab wheel", "Ab wheel rollout", "Ab rollout", "Ab roller"]
+    },
+    {
+      "datasetId": "Flutter_Kicks",
+      "names": ["Flutter kick"],
+      "approximate": true
+    },
+    {
+      "datasetId": "Bodyweight_Squat",
+      "names": ["Bodyweight squat", "Air squat"]
+    },
+    {
+      "datasetId": "Dumbbell_Squat",
+      "names": ["Dumbbell squat"]
+    },
+    {
+      "datasetId": "Barbell_Lunge",
+      "names": ["Barbell lunge"]
+    },
+    {
+      "datasetId": "Bodyweight_Walking_Lunge",
+      "names": ["Walking lunge"]
+    },
+    {
+      "datasetId": "Dumbbell_Rear_Lunge",
+      "names": ["Reverse lunge", "Dumbbell reverse lunge"]
+    },
+    {
+      "datasetId": "Dumbbell_Step_Ups",
+      "names": ["Step-up", "Dumbbell step-up"]
+    },
+    {
+      "datasetId": "Butt_Lift_Bridge",
+      "names": ["Glute bridge"]
+    },
+    {
+      "datasetId": "Single_Leg_Glute_Bridge",
+      "names": ["Single-leg glute bridge"]
+    },
+    {
+      "datasetId": "Trap_Bar_Deadlift",
+      "names": ["Trap bar deadlift", "Hex bar deadlift"]
+    },
+    {
+      "datasetId": "Stiff-Legged_Barbell_Deadlift",
+      "names": ["Stiff-leg deadlift", "Stiff-legged deadlift"]
+    },
+    {
+      "datasetId": "Rack_Pulls",
+      "names": ["Rack pull"]
+    },
+    {
+      "datasetId": "Pull_Through",
+      "names": ["Cable pull-through"]
+    },
+    {
+      "datasetId": "Glute_Ham_Raise",
+      "names": ["Glute ham raise"]
+    },
+    {
+      "datasetId": "Thigh_Abductor",
+      "names": ["Hip abduction", "Hip abduction machine"]
+    },
+    {
+      "datasetId": "Arnold_Dumbbell_Press",
+      "names": ["Arnold press"]
+    },
+    {
+      "datasetId": "Push_Press",
+      "names": ["Push press"]
+    },
+    {
+      "datasetId": "Machine_Shoulder_Military_Press",
+      "names": ["Machine shoulder press", "Shoulder press machine", "Shoulder press"]
+    },
+    {
+      "datasetId": "Front_Dumbbell_Raise",
+      "names": ["Front raise", "Dumbbell front raise"]
+    },
+    {
+      "datasetId": "Dumbbell_Flyes",
+      "names": ["Dumbbell fly", "Chest fly"]
+    },
+    {
+      "datasetId": "Decline_Barbell_Bench_Press",
+      "names": ["Decline bench press", "Decline barbell bench press"]
+    },
+    {
+      "datasetId": "T-Bar_Row_with_Handle",
+      "names": ["T-bar row"]
+    },
+    {
+      "datasetId": "Bent_Over_Two-Dumbbell_Row",
+      "names": ["Bent-over dumbbell row"]
+    },
+    {
+      "datasetId": "Dumbbell_Shrug",
+      "names": ["Dumbbell shrug", "Shrug"]
+    },
+    {
+      "datasetId": "Reverse_Machine_Flyes",
+      "names": ["Reverse pec deck", "Reverse fly machine"]
+    },
+    {
+      "datasetId": "Band_Pull_Apart",
+      "names": ["Band pull-apart"]
+    },
+    {
+      "datasetId": "Tricep_Dumbbell_Kickback",
+      "names": ["Triceps kickback", "Tricep kickback"]
+    },
+    {
+      "datasetId": "Standing_Dumbbell_Triceps_Extension",
+      "names": ["Dumbbell overhead triceps extension"]
+    },
+    {
+      "datasetId": "Spider_Curl",
+      "names": ["Spider curl"]
+    },
+    {
+      "datasetId": "Machine_Bicep_Curl",
+      "names": ["Machine biceps curl", "Bicep curl machine"]
+    },
+    {
+      "datasetId": "Calf_Press_On_The_Leg_Press_Machine",
+      "names": ["Leg press calf raise"]
+    },
+    {
+      "datasetId": "One-Arm_Kettlebell_Swings",
+      "names": ["Kettlebell swing"],
+      "approximate": true
+    },
+    {
+      "datasetId": "Clean_and_Jerk",
+      "names": ["Clean and jerk"]
+    },
+    {
+      "datasetId": "Snatch",
+      "names": ["Snatch"]
+    },
+    {
+      "datasetId": "Hang_Clean",
+      "names": ["Hang clean"]
+    },
+    {
+      "datasetId": "Front_Box_Jump",
+      "names": ["Box jump"]
+    },
+    {
+      "datasetId": "Elliptical_Trainer",
+      "names": ["Elliptical", "Elliptical trainer", "Cross trainer"]
+    },
+    {
+      "datasetId": "Stairmaster",
+      "names": ["Stair climber", "Stairmaster", "Stairs"]
+    },
+    {
+      "datasetId": "Walking_Treadmill",
+      "names": ["Walking", "Treadmill walk"]
+    }
   ]
 }

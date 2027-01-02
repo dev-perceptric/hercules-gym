@@ -26,8 +26,16 @@ for (const group of catalog.groups) {
   for (const name of group.names) mediaByName.set(normalizeExerciseName(name), media);
 }
 
-function normalizeExerciseName(name: string): string {
-  return name.trim().toLocaleLowerCase('en-US');
+// People and the AI write the same movement in several ways: "Pull-up",
+// "pull up", "Pull Ups". Case, punctuation and a plural do not tell two
+// exercises apart; every other word does.
+export function normalizeExerciseName(name: string): string {
+  return name
+    .toLocaleLowerCase('en-US')
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+    .map((word) => word.replace(/(ch|sh|ss)es$/, '$1').replace(/([^s])s$/, '$1'))
+    .join(' ');
 }
 
 export function getExerciseMedia(name: string): ExerciseMedia | null {

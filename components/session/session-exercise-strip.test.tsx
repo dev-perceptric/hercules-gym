@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { SessionExerciseStrip, abbreviation } from './session-exercise-strip';
 
@@ -32,6 +32,10 @@ const exercises = [
   },
 ] as never;
 
+// The thumbnail inside the button of one exercise.
+const thumbnail = (name: RegExp) =>
+  within(screen.getByRole('button', { name })).queryByRole('presentation');
+
 describe('SessionExerciseStrip', () => {
   it('shows media, completion state, fallback initials, and selects an exercise', () => {
     const onSelect = vi.fn();
@@ -46,10 +50,12 @@ describe('SessionExerciseStrip', () => {
       />,
     );
 
-    expect(screen.getByRole('presentation')).toHaveAttribute(
+    expect(thumbnail(/Squats/)).toHaveAttribute('src', expect.stringContaining('Barbell_Squat'));
+    expect(thumbnail(/Standing Calf Raise/)).toHaveAttribute(
       'src',
-      expect.stringContaining('Barbell_Squat'),
+      expect.stringContaining('Standing_Calf_Raises'),
     );
+    expect(thumbnail(/Custom Rear Delt Raise/)).not.toBeInTheDocument();
     expect(screen.getByText('CRD')).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Workout exercises' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '1. Squats · Barbell · Completed' })).toHaveAttribute(
@@ -79,19 +85,16 @@ describe('SessionExerciseStrip', () => {
       />,
     );
 
-    fireEvent.error(screen.getByRole('presentation'));
+    fireEvent.error(thumbnail(/Squats/)!);
 
-    expect(screen.queryByRole('presentation')).not.toBeInTheDocument();
+    expect(thumbnail(/Squats/)).not.toBeInTheDocument();
     expect(screen.getByText(abbreviation('Squats · Barbell'))).toBeInTheDocument();
 
     // Back online, the thumbnail is tried again.
     act(() => {
       window.dispatchEvent(new Event('online'));
     });
-    expect(screen.getByRole('presentation')).toHaveAttribute(
-      'src',
-      expect.stringContaining('Barbell_Squat'),
-    );
+    expect(thumbnail(/Squats/)).toHaveAttribute('src', expect.stringContaining('Barbell_Squat'));
   });
 
   it('is always clickable (issue #542, PR1: strip stays usable during rest)', () => {
