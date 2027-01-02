@@ -11,6 +11,7 @@ export const headings = {
   history: 'Cronologia',
   food: 'Cibo',
   meals: 'Pasti',
+  usual: 'Abituali',
   coach: 'Coach',
   chat: 'Chat',
   review: 'Riepilogo',

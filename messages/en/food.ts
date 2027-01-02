@@ -18,6 +18,8 @@ export const food = {
   choosePhoto: 'Gallery',
   manual: 'Manual',
   privacy: 'Your photo is sent to the AI to be read. We never save it.',
+  repeatMeal: 'Add {name}',
+  undo: 'Undo',
   editMeal: 'Edit {name}',
   deleteMeal: 'Delete {name}',
   deleteConfirm: 'Delete {name}?',

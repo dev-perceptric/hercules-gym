@@ -11,6 +11,7 @@ export const headings = {
   history: '历史',
   food: '饮食',
   meals: '餐食',
+  usual: '常吃',
   coach: '教练',
   chat: '聊天',
   review: '回顾',

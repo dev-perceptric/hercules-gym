@@ -93,6 +93,22 @@ describe('saving meals', () => {
     expect(other.meals).toHaveLength(0);
   });
 
+  it('offers the usual meals of the caller only', async () => {
+    const { b } = await seed();
+    for (const [day, name] of [
+      ['2026-12-30', 'Oats'],
+      ['2026-12-31', 'Oats'],
+      ['2026-12-31', 'Soup'],
+      [FRIDAY, 'Lunch'],
+    ]) {
+      await postMeal(jsonReq('POST', meal({ day, name })));
+    }
+    const usual = async () => (await (await getDay(dayReq(`day=${FRIDAY}`))).json()).usual;
+    expect((await usual()).map((m: { name: string }) => m.name)).toEqual(['Oats', 'Soup']);
+    mockUserId.mockResolvedValue(b.id);
+    expect(await usual()).toEqual([]);
+  });
+
   it('refuses bad input and signed-out callers', async () => {
     await seed();
     expect((await postMeal(jsonReq('POST', meal({ day: '2027-02-30' })))).status).toBe(400);

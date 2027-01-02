@@ -45,6 +45,7 @@ import {
   sessionHrTrackSchema,
   sessionMaxHrSchema,
 } from '@/lib/schemas/watch-file';
+import { mealColumns, mealInputSchema } from '@/lib/schemas/meal';
 import { gymWeightListSchema } from '@/lib/schemas/gym';
 import {
   GYM_EQUIPMENT_IMAGE_MIME_TYPES,
@@ -96,6 +97,8 @@ import { IMPORT_KEY_PATTERN, MCP_IMPORT_KEY_MAX_CHARS } from '@/lib/mcp/limits';
 //   and uploaded/external equipment images.
 // - CoachSession, ExerciseGoal, BodyweightEntry, ReadinessCheckin,
 //   Conversation / Message: all user content.
+// - Meal (v19): every logged meal. Restoring an older file, which cannot hold
+//   meals, keeps the ones already in the account.
 //
 // Intentionally excluded:
 // - User.id / email / passwordHash / createdAt (identity + credentials of the
@@ -103,8 +106,9 @@ import { IMPORT_KEY_PATTERN, MCP_IMPORT_KEY_MAX_CHARS } from '@/lib/mcp/limits';
 // - Every row id (regenerated on import; relations re-linked by name).
 // - Program.createdAt / Program.updatedAt and Exercise.createdAt (server-side
 //   bookkeeping with no user-facing meaning; reset to the import time).
+// - FoodProduct (this server's copy of public product data, no user's own).
 
-const VERSION = 18;
+const VERSION = 19;
 
 // Hard cap on the import body size, enforced while reading the stream (the
 // Content-Length header is attacker-controlled). Generous: a decade of daily
@@ -137,6 +141,7 @@ export async function GET() {
       exerciseGoals,
       bodyweightEntries,
       readinessCheckins,
+      meals,
       conversations,
       gyms,
     ] = await Promise.all([
@@ -197,6 +202,10 @@ export async function GET() {
         orderBy: { measuredAt: 'asc' },
       }),
       db.readinessCheckin.findMany({
+        where: { userId },
+        orderBy: { createdAt: 'asc' },
+      }),
+      db.meal.findMany({
         where: { userId },
         orderBy: { createdAt: 'asc' },
       }),
@@ -415,6 +424,12 @@ export async function GET() {
         note: r.note,
         createdAt: r.createdAt.toISOString(),
       })),
+      meals: meals.map((m) => ({
+        day: m.day,
+        name: m.name,
+        items: m.items,
+        createdAt: m.createdAt.toISOString(),
+      })),
       conversations: conversations.map((c) => ({
         title: c.title,
         createdAt: c.createdAt.toISOString(),
@@ -427,7 +442,7 @@ export async function GET() {
       })),
     };
 
-    const filename = `gymcoach-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    const filename = `hercules-gym-backup-${new Date().toISOString().slice(0, 10)}.json`;
     const serialized = JSON.stringify(dump, null, 2);
     if (Buffer.byteLength(serialized, 'utf8') > MAX_BACKUP_BYTES) {
       throw new ApiError(413, BACKUP_TOO_LARGE_MESSAGE);
@@ -799,6 +814,10 @@ const importSchema = z.object({
     )
     .max(20000)
     .optional(),
+  meals: z
+    .array(mealInputSchema.extend({ createdAt: dateString }))
+    .max(50000)
+    .optional(),
   conversations: z
     .array(
       z.object({
@@ -881,6 +900,7 @@ export async function POST(req: Request) {
         await tx.exerciseGoal.deleteMany({ where: { userId } });
         await tx.bodyweightEntry.deleteMany({ where: { userId } });
         await tx.readinessCheckin.deleteMany({ where: { userId } });
+        if (payload.meals) await tx.meal.deleteMany({ where: { userId } });
         await tx.conversation.deleteMany({ where: { userId } });
         // workouts/programExercises cascade via Program.
         await tx.program.deleteMany({ where: { userId } });
@@ -1258,6 +1278,15 @@ export async function POST(req: Request) {
         }));
         if (readinessRows.length > 0) {
           await tx.readinessCheckin.createMany({ data: readinessRows });
+        }
+
+        const mealRows = (payload.meals ?? []).map(({ createdAt, ...meal }) => ({
+          userId,
+          ...mealColumns(meal),
+          createdAt: new Date(createdAt),
+        }));
+        if (mealRows.length > 0) {
+          await tx.meal.createMany({ data: mealRows });
         }
 
         for (const c of payload.conversations ?? []) {

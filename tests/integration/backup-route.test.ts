@@ -13,6 +13,7 @@ const mockUserId = vi.mocked(getCurrentUserId);
 const EQUIPMENT_PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const EQUIPMENT_PNG_BASE64 = 'iVBORw0KGgo=';
 
+import { mealColumns } from '@/lib/schemas/meal';
 import { GET as getBackup, POST as postBackup } from '@/app/api/backup/route';
 
 function actAs(userId: string) {
@@ -113,6 +114,20 @@ async function seedFullUser(email: string) {
     },
   });
   await db.user.update({ where: { id: user.id }, data: { activeGymId: gym.id } });
+  await db.meal.create({
+    data: {
+      userId: user.id,
+      ...mealColumns({
+        day: '2026-06-01',
+        name: 'Lunch',
+        items: [
+          { name: 'Rice', portion: '1 cup', calories: 205, proteinG: 4, carbsG: 45, fatG: 0 },
+          { name: 'Chicken', calories: 250, proteinG: 46, carbsG: 0, fatG: 6 },
+        ],
+      }),
+      createdAt: new Date('2026-06-01T12:30:00.000Z'),
+    },
+  });
   const equipment = await db.gymEquipment.create({
     data: {
       gymId: gym.id,
@@ -325,7 +340,7 @@ describe('GET /api/backup - export completeness (issue #168)', () => {
     expect(res.status).toBe(200);
     const dump = await res.json();
 
-    expect(dump.version).toBe(18);
+    expect(dump.version).toBe(19);
     expect(dump.profile).toMatchObject({
       displayName: 'Julien',
       bodyweight: 82.5,
@@ -342,6 +357,9 @@ describe('GET /api/backup - export completeness (issue #168)', () => {
       deloadUntil: '2026-07-05T00:00:00.000Z',
       activeGymName: 'Basement',
     });
+
+    // v19: logged meals ride along.
+    expect(dump.meals).toMatchObject([{ day: '2026-06-01', name: 'Lunch' }]);
 
     const pullup = dump.exercises.find((e: { name: string }) => e.name === 'Pull-up');
     expect(pullup.usesBodyweight).toBe(true);
@@ -550,6 +568,21 @@ describe('POST /api/backup - restore round trip (issue #168)', () => {
       { block: 1, weight: 60 },
       { block: null, weight: 100 },
     ]);
+  });
+
+  it('keeps the totals of restored meals, and the meals when an old file has none', async () => {
+    const user = await seedFullUser('meals@test.dev');
+    actAs(user.id);
+    const dump = await (await getBackup()).json();
+    const totals = { calories: 455, proteinG: 50, carbsG: 45, fatG: 6 };
+
+    expect((await postBackup(jsonReq({ payload: dump, confirmReplace: true }))).status).toBe(200);
+    expect(await db.meal.findMany({ where: { userId: user.id } })).toMatchObject([totals]);
+
+    const { meals: _meals, ...rest } = dump;
+    const old = { ...rest, version: 18 };
+    expect((await postBackup(jsonReq({ payload: old, confirmReplace: true }))).status).toBe(200);
+    expect(await db.meal.findMany({ where: { userId: user.id } })).toMatchObject([totals]);
   });
 
   it('still restores a version 1 backup (fields and models added in v2 absent)', async () => {
@@ -779,7 +812,7 @@ describe('POST /api/backup - malformed and oversized input (issue #168)', () => 
     await db.set.update({ where: { id: set.id }, data: { watchAvgHr: 131, watchMaxHr: 152 } });
     actAs(user.id);
     const dump = await (await getBackup()).json();
-    expect(dump.version).toBe(18);
+    expect(dump.version).toBe(19);
     const exportedSets = dump.sessions.flatMap(
       (s: { sets: Array<{ watchAvgHr: number | null; watchMaxHr: number | null }> }) => s.sets,
     );
@@ -821,7 +854,7 @@ describe('POST /api/backup - malformed and oversized input (issue #168)', () => 
     await db.session.update({ where: { id: first.id }, data: { importKey: 'sheet-2026-12-01' } });
     actAs(user.id);
     const dump = await (await getBackup()).json();
-    expect(dump.version).toBe(18);
+    expect(dump.version).toBe(19);
     expect(
       dump.sessions.filter((s: { importKey: string | null }) => s.importKey === 'sheet-2026-12-01'),
     ).toHaveLength(1);
@@ -902,7 +935,7 @@ describe('POST /api/backup - malformed and oversized input (issue #168)', () => 
     await seedGeneratedSessions(user.id);
     actAs(user.id);
     const dump = await (await getBackup()).json();
-    expect(dump.version).toBe(18);
+    expect(dump.version).toBe(19);
     const generated = dump.programs.find((p: { kind: string }) => p.kind === 'GENERATED_SESSIONS');
     expect(generated.workouts.map((w: { draftId: string | null }) => w.draftId)).toEqual([
       '3f2b8c1e-6d4a-4b7e-9f1a-2c3d4e5f6a7b',

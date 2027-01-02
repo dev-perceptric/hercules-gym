@@ -11,6 +11,7 @@ export const headings = {
   history: '履歴',
   food: '食事',
   meals: '食事',
+  usual: '定番',
   coach: 'コーチ',
   chat: 'チャット',
   review: 'レビュー',

@@ -13,6 +13,8 @@ import {
   Loader2,
   Moon,
   Pencil,
+  Plus,
+  Repeat,
   Scale,
   ScanBarcode,
   Trash2,
@@ -40,6 +42,9 @@ interface Meal extends Macros, MealEstimate {
 interface DayData {
   day: string;
   meals: Meal[];
+  // Meals eaten often, to log again with one tap. Missing from an answer the
+  // phone kept from an older version of the app.
+  usual?: Meal[];
   plan: DayPlan;
 }
 
@@ -66,6 +71,7 @@ export function FoodView() {
   const [editor, setEditor] = useState<Editor | null>(null);
   // The day the barcode scanner was opened for, or null while it is closed.
   const [barcodeDay, setBarcodeDay] = useState<string | null>(null);
+  const [repeating, setRepeating] = useState(false);
   const cameraRef = useRef<HTMLInputElement>(null);
   const galleryRef = useRef<HTMLInputElement>(null);
   // The day asked for last, so a slow answer never replaces a newer one.
@@ -157,6 +163,39 @@ export function FoodView() {
     setBarcodeDay(null);
     if (wantedDay.current === target.day) await load(target.day);
     return true;
+  }
+
+  // Saved as it was eaten last time, with a way back for a wrong tap.
+  async function repeat(meal: Meal) {
+    if (!day) return;
+    setRepeating(true);
+    try {
+      const res = await fetch('/api/meals', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ day, name: meal.name, items: meal.items }),
+      });
+      if (!res.ok) throw new Error();
+      const { id } = (await res.json()) as { id: string };
+      toast.success(meal.name, {
+        action: { label: t('undo'), onClick: () => void undo(id, day) },
+      });
+      if (wantedDay.current === day) await load(day);
+    } catch {
+      toast.error(t('errors.save'));
+    } finally {
+      setRepeating(false);
+    }
+  }
+
+  async function undo(id: string, from: string) {
+    try {
+      const res = await fetch(`/api/meals/${id}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error();
+    } catch {
+      toast.error(t('errors.delete'));
+    }
+    if (wantedDay.current === from) await load(from);
   }
 
   async function remove(meal: Meal) {
@@ -341,6 +380,33 @@ export function FoodView() {
                 >
                   <Trash2 aria-hidden />
                 </Button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {!!shown?.usual?.length && (
+        <section className="flex flex-col gap-4">
+          <SectionTitle icon={Repeat}>{headings('usual')}</SectionTitle>
+          <ul className="flex flex-col divide-y divide-border">
+            {shown.usual.map((meal) => (
+              <li key={meal.id} className="py-3">
+                <button
+                  type="button"
+                  className="flex min-h-11 w-full items-center gap-4 text-left disabled:opacity-50"
+                  aria-label={t('repeatMeal', { name: meal.name })}
+                  disabled={repeating}
+                  onClick={() => void repeat(meal)}
+                >
+                  <span className="min-w-0 flex-1 truncate font-medium">{meal.name}</span>
+                  <span className="shrink-0 tabular-nums text-muted-foreground">
+                    {format.number(meal.calories)} {t('kcal')}
+                  </span>
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                    <Plus className="size-5" aria-hidden />
+                  </span>
+                </button>
               </li>
             ))}
           </ul>
